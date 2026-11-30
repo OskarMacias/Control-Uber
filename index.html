@@ -487,12 +487,12 @@
             <span class="btn-sub">Pide ODO actual al arrancar hacia el cliente</span>
           </button>
           <button class="btn-action bg-blue" onclick="accionIniciarTrasladoVacio()">
-            <span>🚚 Traslado Vacío a Base / Zona ($0)</span>
-            <span class="btn-sub">Mueve el auto sin cliente sin descontar tu comisión</span>
+            <span>🚚 Traslado Vacío Operativo ($0)</span>
+            <span class="btn-sub">Descuenta su costo operativo (45% Comisión / 55% Crédito)</span>
           </button>
           <button class="btn-action bg-purple" onclick="accionIniciarVueltaPersonal()">
             <span>🟣 Iniciar Vuelta Personal</span>
-            <span class="btn-sub">Pide ODO al salir • Puedes interceptar viaje en camino</span>
+            <span class="btn-sub">Pide ODO al salir • Descuenta 100% de tu comisión</span>
           </button>
         </div>
 
@@ -504,7 +504,7 @@
           </button>
           <button class="btn-action bg-slate" onclick="accionCerrarAcercamientoComoVacio()">
             <span>🚚 Cerrar como Traslado Vacío ($0)</span>
-            <span class="btn-sub">Si el cliente canceló o solo te moviste de zona</span>
+            <span class="btn-sub">Descuenta el costo del tramo en 45% Comisión / 55% Crédito</span>
           </button>
           <button class="btn-action bg-red" onclick="cancelarCiclo()">
             <span>✖ Cancelar sin Guardar</span>
@@ -533,7 +533,11 @@
           </button>
           <button class="btn-action bg-blue" onclick="iniciarRetornoBase()">
             <span>🏠 Regresar Vacío a Base</span>
-            <span class="btn-sub">Continúa abierto hasta que llegues o interceptes viaje</span>
+            <span class="btn-sub">Descuenta el regreso del mismo viaje cobrado</span>
+          </button>
+          <button class="btn-action bg-purple" onclick="iniciarPersonalEnZona()">
+            <span>🟣 Vuelta Personal en Zona (Luego Regreso a Base)</span>
+            <span class="btn-sub">Te cobra solo tu vuelta y deja el viaje abierto para regresar</span>
           </button>
           <button class="btn-action bg-emerald" onclick="quedarEnZona()">
             <span>📍 Quedarme en Zona / Base (Cerrar aquí)</span>
@@ -580,8 +584,8 @@
             <span class="btn-sub">Pide ODO actual, cierra lo personal e inicia acercamiento</span>
           </button>
           <button class="btn-action bg-purple" onclick="accionFinalizarVueltaPersonal()">
-            <span>🏠 Finalizar Vuelta Personal</span>
-            <span class="btn-sub">Pide ODO final y descuenta costo puro de tu comisión</span>
+            <span id="btn-finish-personal-title">🏠 Finalizar Vuelta Personal</span>
+            <span class="btn-sub" id="btn-finish-personal-sub">Pide ODO final y descuenta costo puro de tu comisión</span>
           </button>
         </div>
       </div>
@@ -857,7 +861,7 @@
   <div id="edit-log-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-title">✏️ Editar Movimiento Guardado</div>
-      <div class="modal-desc">Corrige el cobro, los kilómetros o el concepto. Las 4 cajas se ajustarán automáticamente.</div>
+      <div class="modal-desc">Corrige el cobro, los kilómetros o el concepto. Las 4 cajas se ajustarán automáticamente sin desfases.</div>
       <input type="hidden" id="edit-log-index" value="-1">
 
       <div class="form-group">
@@ -962,8 +966,8 @@
             charged: '0.00',
             gas: '26.96',
             maint: '20.43',
-            comm: '0.00',
-            credit: '0.00'
+            comm: '-21.33',
+            credit: '-26.06'
           },
           {
             date: '25/11/26, 3:06 p. m.',
@@ -989,6 +993,7 @@
       odoStart: 53624.0,
       odoPickup: 0,
       odoDrop: 0,
+      odoPersonalStart: 0,
       odoLastMark: 53624.0,
       kmAB: 0,
       kmBC: 0,
@@ -996,7 +1001,8 @@
       secondsTotal: 0,
       waitSeconds: 0,
       fareBase: 0,
-      isEmptyTransfer: false
+      isEmptyTransfer: false,
+      hasPendingReturnTrip: false
     };
 
     let modalContext = {
@@ -1057,7 +1063,7 @@
         WAITING: 'ESPERANDO CLIENTE ($2.50/MIN)',
         RETURN_CLIENT: 'REGRESO CON CLIENTE (50% TARIFA)',
         RETURNING: live.isEmptyTransfer ? 'TRASLADO VACÍO EN CURSO ($0)' : 'REGRESANDO VACÍO A BASE',
-        PERSONAL: 'VUELTA PERSONAL EN CURSO'
+        PERSONAL: live.hasPendingReturnTrip ? 'VUELTA PERSONAL EN ZONA (VIAJE ABIERTO)' : 'VUELTA PERSONAL EN CURSO'
       };
       setPhase(live.phase, badges[live.phase] || 'EN CURSO');
     }
@@ -1213,7 +1219,7 @@
         const totalKmEst = live.kmAB + diff;
         const costPerKm = (state.config.gasPrice / state.config.kml) + state.config.maintPerKm;
         const autoCost = totalKmEst * costPerKm;
-        const net = Math.max(0, fare - autoCost);
+        const net = fare - autoCost;
         const comm = net * (state.config.commPct / 100);
         txt += `<br>Acumulado servicio: <strong>${totalKmEst.toFixed(1)} km</strong> | Tu comisión est.: <strong>$${comm.toFixed(2)}</strong>`;
       }
@@ -1338,22 +1344,28 @@
     }
 
     function accionFinalizarVueltaPersonal() {
+      const ref = live.hasPendingReturnTrip ? live.odoPersonalStart : live.odoStart;
+      const descTxt = live.hasPendingReturnTrip
+        ? `Iniciaste tu diligencia en zona en ${ref.toFixed(1)} km. Pon el odómetro actual para cobrarte solo tu vuelta y continuar el regreso a base:`
+        : `Iniciaste lo personal en ${ref.toFixed(1)} km. Pon el odómetro actual para descontar el costo puro de tu comisión:`;
+
       abrirModalOdo({
         action: 'FINISH_PERSONAL',
-        title: '🏠 Finalizar Vuelta Personal',
-        desc: `Iniciaste lo personal en ${live.odoStart.toFixed(1)} km. Pon el odómetro actual para descontar el costo puro de tu comisión:`,
-        refOdo: live.odoStart,
-        defaultOdo: live.odoStart
+        title: live.hasPendingReturnTrip ? '🟣 Terminar Vuelta en Zona y Regresar a Base' : '🏠 Finalizar Vuelta Personal',
+        desc: descTxt,
+        refOdo: ref,
+        defaultOdo: ref
       });
     }
 
     function accionInterceptarDesdePersonal() {
+      const ref = live.hasPendingReturnTrip ? live.odoPersonalStart : live.odoStart;
       abrirModalOdo({
         action: 'INTERCEPT_FROM_PERSONAL',
         title: '🚕 Cortar Vuelta Personal e Ir por Cliente',
-        desc: `Iniciaste lo personal en ${live.odoStart.toFixed(1)} km. Pon el odómetro donde te salió el viaje (ahí mismo empieza el acercamiento):`,
-        refOdo: live.odoStart,
-        defaultOdo: live.odoStart
+        desc: `Iniciaste lo personal en ${ref.toFixed(1)} km. Pon el odómetro donde te salió el viaje:`,
+        refOdo: ref,
+        defaultOdo: ref
       });
     }
 
@@ -1365,10 +1377,12 @@
         live.odoStart = odo;
         live.odoPickup = 0;
         live.odoDrop = 0;
+        live.odoPersonalStart = 0;
         live.kmAB = 0; live.kmBC = 0; live.kmCA = 0;
         live.secondsTotal = 0; live.waitSeconds = 0;
         live.fareBase = 0;
         live.isEmptyTransfer = false;
+        live.hasPendingReturnTrip = false;
         setPhase('PICKUP', 'YENDO POR CLIENTE (A → B)');
         guardarEstado();
       }
@@ -1376,17 +1390,21 @@
         live.odoStart = odo;
         live.odoPickup = 0;
         live.odoDrop = 0;
+        live.odoPersonalStart = 0;
         live.kmAB = 0; live.kmBC = 0; live.kmCA = 0;
         live.secondsTotal = 0; live.waitSeconds = 0;
         live.fareBase = 0;
         live.isEmptyTransfer = true;
+        live.hasPendingReturnTrip = false;
         setPhase('RETURNING', 'TRASLADO VACÍO EN CURSO ($0)');
         guardarEstado();
       }
       else if (action === 'START_PERSONAL') {
         live.odoStart = odo;
+        live.odoPersonalStart = odo;
         live.kmAB = 0; live.kmBC = 0; live.kmCA = 0;
         live.secondsTotal = 0;
+        live.hasPendingReturnTrip = false;
         setPhase('PERSONAL', 'VUELTA PERSONAL EN CURSO');
         guardarEstado();
       }
@@ -1398,7 +1416,7 @@
       }
       else if (action === 'CLOSE_EMPTY_FROM_PICKUP') {
         live.kmAB = odo - live.odoStart;
-        cerrarServicioCompleto(0, '🚚 Traslado Vacío Operativo ($0)', odo);
+        cerrarServicioCompleto(0, '🚚 Traslado Vacío Operativo ($0)', odo, live.odoStart);
       }
       else if (action === 'DROP_CLIENT') {
         live.odoDrop = odo;
@@ -1416,51 +1434,83 @@
         const waitFee = (live.waitSeconds / 60) * 2.50;
         const returnFare = live.fareBase * 0.50;
         const totalCharged = live.fareBase + waitFee + returnFare;
-        cerrarServicioCompleto(totalCharged, '🔄 Viaje Redondo + Espera', odo);
+        cerrarServicioCompleto(totalCharged, '🔄 Viaje Redondo + Espera', odo, live.odoStart);
       }
       else if (action === 'ARRIVE_BASE') {
         if (live.isEmptyTransfer) {
           live.kmCA = odo - live.odoStart;
-          cerrarServicioCompleto(0, '🚚 Traslado Vacío a Base ($0)', odo);
+          cerrarServicioCompleto(0, '🚚 Traslado Vacío a Base ($0)', odo, live.odoStart);
         } else {
-          live.kmCA = odo - live.odoDrop;
-          cerrarServicioCompleto(live.fareBase, '🚕 Servicio Completo Ida/Vuelta', odo);
+          // Si hubo vuelta personal intermedia en zona, odoLastMark ya es el punto de salida de regreso
+          const refRegreso = live.odoPersonalStart > 0 ? live.odoPersonalStart : live.odoDrop;
+          live.kmCA = odo - refRegreso;
+          cerrarServicioCompleto(live.fareBase, '🚕 Servicio Completo Ida/Vuelta', odo, live.odoStart);
         }
       }
       else if (action === 'INTERCEPT_FROM_RETURN') {
         if (live.isEmptyTransfer) {
           live.kmCA = odo - live.odoStart;
-          cerrarServicioCompleto(0, '🚚 Traslado Vacío previo ($0)', odo);
+          cerrarServicioCompleto(0, '🚚 Traslado Vacío previo ($0)', odo, live.odoStart);
         } else {
-          live.kmCA = odo - live.odoDrop;
-          cerrarServicioCompleto(live.fareBase, '🚕 Servicio (Interceptó nuevo viaje)', odo);
+          const refRegreso = live.odoPersonalStart > 0 ? live.odoPersonalStart : live.odoDrop;
+          live.kmCA = odo - refRegreso;
+          cerrarServicioCompleto(live.fareBase, '🚕 Servicio (Interceptó nuevo viaje)', odo, live.odoStart);
         }
         live.odoStart = odo;
         live.odoPickup = 0;
         live.odoDrop = 0;
+        live.odoPersonalStart = 0;
         live.kmAB = 0; live.kmBC = 0; live.kmCA = 0;
         live.secondsTotal = 0; live.waitSeconds = 0;
         live.fareBase = 0;
         live.isEmptyTransfer = false;
+        live.hasPendingReturnTrip = false;
         setPhase('PICKUP', 'YENDO POR CLIENTE (A → B)');
         guardarEstado();
       }
       else if (action === 'FINISH_PERSONAL') {
-        const kmPers = odo - live.odoStart;
-        cerrarVueltaPersonal(kmPers, odo);
+        if (live.hasPendingReturnTrip) {
+          const kmPers = odo - live.odoPersonalStart;
+          if (kmPers > 0) {
+            registrarVueltaPersonalEnBitacora(kmPers, live.odoPersonalStart, odo);
+          }
+          // Actualizamos punto de partida para el regreso vacío a base
+          live.odoPersonalStart = odo;
+          live.odoLastMark = odo;
+          live.hasPendingReturnTrip = false;
+          setPhase('RETURNING', 'REGRESANDO VACÍO A BASE');
+          guardarEstado();
+        } else {
+          const kmPers = odo - live.odoStart;
+          registrarVueltaPersonalEnBitacora(kmPers, live.odoStart, odo);
+          setPhase('IDLE', 'EN BASE (LISTO)');
+          guardarEstado();
+        }
       }
       else if (action === 'INTERCEPT_FROM_PERSONAL') {
-        const kmPers = odo - live.odoStart;
-        if (kmPers > 0) {
-          cerrarVueltaPersonal(kmPers, odo);
+        if (live.hasPendingReturnTrip) {
+          const kmPers = odo - live.odoPersonalStart;
+          if (kmPers > 0) {
+            registrarVueltaPersonalEnBitacora(kmPers, live.odoPersonalStart, odo);
+          }
+          // Cerramos también el viaje previo en este punto donde interceptó otro cliente
+          live.kmCA = 0;
+          cerrarServicioCompleto(live.fareBase, '🚕 Servicio (Cerrado tras vuelta en zona)', odo, live.odoStart);
+        } else {
+          const kmPers = odo - live.odoStart;
+          if (kmPers > 0) {
+            registrarVueltaPersonalEnBitacora(kmPers, live.odoStart, odo);
+          }
         }
         live.odoStart = odo;
         live.odoPickup = 0;
         live.odoDrop = 0;
+        live.odoPersonalStart = 0;
         live.kmAB = 0; live.kmBC = 0; live.kmCA = 0;
         live.secondsTotal = 0; live.waitSeconds = 0;
         live.fareBase = 0;
         live.isEmptyTransfer = false;
+        live.hasPendingReturnTrip = false;
         setPhase('PICKUP', 'YENDO POR CLIENTE (A → B)');
         guardarEstado();
       }
@@ -1483,7 +1533,17 @@
         PERSONAL: 'controls-personal'
       };
       document.getElementById(map[newPhase]).classList.remove('hidden');
-      document.getElementById('cycle-summary').classList.toggle('hidden', newPhase === 'IDLE' || newPhase === 'PERSONAL');
+      document.getElementById('cycle-summary').classList.toggle('hidden', newPhase === 'IDLE' || (newPhase === 'PERSONAL' && !live.hasPendingReturnTrip));
+
+      if (newPhase === 'PERSONAL') {
+        document.getElementById('btn-finish-personal-title').textContent = live.hasPendingReturnTrip
+          ? '🟣 Terminar Vuelta en Zona y Regresar a Base'
+          : '🏠 Finalizar Vuelta Personal';
+        document.getElementById('btn-finish-personal-sub').textContent = live.hasPendingReturnTrip
+          ? 'Te cobra solo tu vuelta personal y continúa el regreso a base'
+          : 'Pide ODO final y descuenta costo puro de tu comisión';
+      }
+
       actualizarResumenTramosUI();
     }
 
@@ -1499,20 +1559,29 @@
     }
 
     function iniciarRetornoBase() {
+      live.odoPersonalStart = 0;
       setPhase('RETURNING', 'REGRESANDO VACÍO A BASE');
+      guardarSesionEnCurso();
+    }
+
+    function iniciarPersonalEnZona() {
+      live.odoPersonalStart = live.odoDrop;
+      live.hasPendingReturnTrip = true;
+      setPhase('PERSONAL', 'VUELTA PERSONAL EN ZONA (VIAJE ABIERTO)');
       guardarSesionEnCurso();
     }
 
     function quedarEnZona() {
       live.kmCA = 0;
-      cerrarServicioCompleto(live.fareBase, '🚕 Servicio (Cerrado en Zona)', live.odoDrop);
+      cerrarServicioCompleto(live.fareBase, '🚕 Servicio (Cerrado en Zona)', live.odoDrop, live.odoStart);
     }
 
-    function cerrarServicioCompleto(totalCobrado, tipoEtiqueta, odoFinal) {
+    // FÓRMULA DE BALANCE CERO: Gasolina + Taller + Comisión + Crédito === Total Cobrado (sin dinero volando)
+    function cerrarServicioCompleto(totalCobrado, tipoEtiqueta, odoFinal, odoInicioRef) {
       const totalKm = live.kmAB + live.kmBC + live.kmCA;
       const gasCost = totalKm * (state.config.gasPrice / state.config.kml);
       const maintCost = totalKm * state.config.maintPerKm;
-      const netFree = Math.max(0, totalCobrado - gasCost - maintCost);
+      const netFree = totalCobrado - gasCost - maintCost;
       const comm = netFree * (state.config.commPct / 100);
       const credit = netFree - comm;
 
@@ -1527,7 +1596,7 @@
         timestamp: Date.now(),
         type: `${tipoEtiqueta} (${mins} min)`,
         km: totalKm.toFixed(2),
-        odoRange: `${live.odoStart.toFixed(1)} → ${odoFinal.toFixed(1)}`,
+        odoRange: `${odoInicioRef.toFixed(1)} → ${odoFinal.toFixed(1)}`,
         charged: totalCobrado.toFixed(2),
         gas: gasCost.toFixed(2),
         maint: maintCost.toFixed(2),
@@ -1537,11 +1606,13 @@
 
       live.fareBase = 0;
       live.isEmptyTransfer = false;
+      live.hasPendingReturnTrip = false;
+      live.odoPersonalStart = 0;
       setPhase('IDLE', 'EN BASE (LISTO)');
       guardarEstado();
     }
 
-    function cerrarVueltaPersonal(kmPers, odoFinal) {
+    function registrarVueltaPersonalEnBitacora(kmPers, odoIni, odoFin) {
       const gasCost = kmPers * (state.config.gasPrice / state.config.kml);
       const maintCost = kmPers * state.config.maintPerKm;
       const totalDiscount = gasCost + maintCost;
@@ -1556,22 +1627,21 @@
         timestamp: Date.now(),
         type: `🟣 Vuelta Personal (${mins} min • Descuento Comisión)`,
         km: kmPers.toFixed(2),
-        odoRange: `${live.odoStart.toFixed(1)} → ${odoFinal.toFixed(1)}`,
+        odoRange: `${odoIni.toFixed(1)} → ${odoFin.toFixed(1)}`,
         charged: '0.00',
         gas: gasCost.toFixed(2),
         maint: maintCost.toFixed(2),
         comm: (-totalDiscount).toFixed(2),
         credit: '0.00'
       });
-
-      setPhase('IDLE', 'EN BASE (LISTO)');
-      guardarEstado();
     }
 
     function cancelarCiclo() {
       if (confirm('¿Cancelar el movimiento actual sin guardar?')) {
         live.fareBase = 0;
         live.isEmptyTransfer = false;
+        live.hasPendingReturnTrip = false;
+        live.odoPersonalStart = 0;
         setPhase('IDLE', 'EN BASE (LISTO)');
         guardarSesionEnCurso();
       }
@@ -1659,7 +1729,7 @@
         };
       }
 
-      const netFree = Math.max(0, nuevoMonto - gasCost - maintCost);
+      const netFree = nuevoMonto - gasCost - maintCost;
       const comm = netFree * (state.config.commPct / 100);
       const credit = netFree - comm;
 
@@ -1703,20 +1773,17 @@
         return;
       }
 
-      // 1. Revertir impacto anterior en las 4 cajas
       state.vaults.gas -= (parseFloat(item.gas) || 0);
       state.vaults.maint -= (parseFloat(item.maint) || 0);
       state.vaults.comm -= (parseFloat(item.comm) || 0);
       state.vaults.credit -= (parseFloat(item.credit) || 0);
 
-      // 2. Calcular nuevo reparto y aplicarlo
       const nuevoReparto = calcularRepartoMovimiento(item, nuevoTipo, nuevoMonto, nuevosKm);
       state.vaults.gas += parseFloat(nuevoReparto.gas);
       state.vaults.maint += parseFloat(nuevoReparto.maint);
       state.vaults.comm += parseFloat(nuevoReparto.comm);
       state.vaults.credit += parseFloat(nuevoReparto.credit);
 
-      // 3. Actualizar registro en bitácora
       state.history[idx] = {
         ...item,
         type: nuevoTipo,
@@ -2085,7 +2152,7 @@
     }
 
     function reiniciarTodo() {
-      if (confirm('¿Restaurar al corte base real de hoy (ODO 53,624 km, carga de $334.45 y traslado de 22.7 km)?')) {
+      if (confirm('¿Restaurar al corte base real de hoy (ODO 53,624 km)?')) {
         const currentFirebase = state.config.firebaseUrl;
         state = obtenerEstadoBaseReal();
         state.config.firebaseUrl = currentFirebase;
