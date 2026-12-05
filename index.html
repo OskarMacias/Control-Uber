@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Toyota Corolla HEV • Flotilla</title>
+  <title>Toyota Corolla HEV • Flotilla Pro</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icon-512.png">
   <link rel="apple-touch-icon" href="./icon-512.png">
@@ -147,6 +147,7 @@
       align-items: center;
       margin-bottom: 12px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .card-title {
@@ -179,8 +180,13 @@
       background: rgba(16, 185, 129, 0.08);
       border: 1px solid rgba(16, 185, 129, 0.35);
       border-radius: 12px;
-      padding: 12px 10px;
+      padding: 11px 9px;
       text-align: center;
+    }
+
+    .earn-box.blue-box {
+      background: rgba(59, 130, 246, 0.08);
+      border-color: rgba(59, 130, 246, 0.35);
     }
 
     .earn-label {
@@ -192,11 +198,15 @@
       letter-spacing: 0.4px;
     }
 
+    .earn-box.blue-box .earn-label { color: #93c5fd; }
+
     .earn-val {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       color: #34d399;
     }
+
+    .earn-box.blue-box .earn-val { color: #60a5fa; }
 
     .earn-sub {
       font-size: 11px;
@@ -208,7 +218,7 @@
       width: 100%;
       border: none;
       border-radius: 14px;
-      padding: 15px;
+      padding: 14px;
       font-size: 15px;
       font-weight: 800;
       color: #fff;
@@ -226,6 +236,7 @@
     .btn-sub { font-size: 12px; font-weight: 500; opacity: 0.92; }
 
     .bg-emerald { background: linear-gradient(135deg, #059669, #10b981); }
+    .bg-teal { background: linear-gradient(135deg, #0d9488, #14b8a6); }
     .bg-blue { background: linear-gradient(135deg, #2563eb, #3b82f6); }
     .bg-amber { background: linear-gradient(135deg, #d97706, #f59e0b); color: #111827; }
     .bg-purple { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
@@ -248,6 +259,7 @@
 
     input:focus, select:focus { border-color: var(--emerald); }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
     .vault-grid {
       display: grid;
@@ -317,8 +329,43 @@
       color: #fff;
     }
 
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--emerald);
+      color: #6ee7b7;
+    }
+
     .log-item { border-bottom: 1px solid var(--border); padding: 10px 0; font-size: 13px; }
     .log-item:last-child { border-bottom: none; }
+
+    .pay-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .pay-cash { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .pay-bank { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
 
     .bottom-nav {
       position: fixed;
@@ -374,13 +421,13 @@
 
     .modal-box {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       background: #111827;
       border: 1px solid #4b5563;
       border-radius: 18px;
       padding: 18px;
       box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
     }
 
@@ -394,8 +441,74 @@
     .modal-desc {
       font-size: 13px;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       line-height: 1.4;
+    }
+
+    .quick-km-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .km-chip {
+      background: #1f2937;
+      border: 1px solid #4b5563;
+      color: #e5e7eb;
+      padding: 7px 4px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .km-chip:active {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .gps-btn {
+      width: 100%;
+      margin-top: 8px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid var(--blue);
+      color: #93c5fd;
+      padding: 8px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pay-toggle-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pay-opt-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pay-opt-btn.selected-cash {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--emerald);
+      color: #6ee7b7;
+    }
+
+    .pay-opt-btn.selected-bank {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: var(--blue);
+      color: #93c5fd;
     }
 
     .modal-calc-hint {
@@ -417,7 +530,7 @@
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR CON EMBLEMA TOYOTA -->
+  <!-- BARRA SUPERIOR -->
   <header class="topbar">
     <div class="brand-wrap">
       <div class="toyota-badge" title="Toyota Corolla HEV">
@@ -430,7 +543,7 @@
       <div>
         <div class="brand-title">COROLLA HEV • 2022</div>
         <div style="font-size:11px; color:var(--text-muted);" id="odo-display" onclick="calibrarOdometro()">
-          ODO Tablero: <strong id="odo-val" style="color:#fff;">53,624.0</strong> km ✎
+          ODO Tablero: <strong id="odo-val" style="color:#fff;">55,785.0</strong> km ✎
         </div>
       </div>
     </div>
@@ -441,21 +554,21 @@
 
   <main class="app-container">
 
-    <!-- COLUMNA 1: CONTROL POR SELLOS DE ODÓMETRO REAL + GANANCIA DÍA / SEMANA -->
+    <!-- COLUMNA 1: CONTROL DE RUTA Y TABLERO OPERATIVO -->
     <section id="sec-ruta" class="tab-section active">
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Control por Odómetro (ODO)</span>
+          <span class="card-title">Control Rápido por Odómetro</span>
           <span class="badge-phase" id="phase-badge">EN BASE (LISTO)</span>
         </div>
 
         <div class="odo-strip">
           <div class="tele-box">
             <div class="tele-label">Último ODO Sellado</div>
-            <div class="tele-val" id="card-odo-last" style="color:#93c5fd;">53,624.0</div>
+            <div class="tele-val" id="card-odo-last" style="color:#93c5fd;">55,785.0</div>
           </div>
           <div class="tele-box">
-            <div class="tele-label">Tiempo en Curso</div>
+            <div class="tele-label">Tiempo / GPS Tramo</div>
             <div class="tele-val" id="live-time">00:00</div>
           </div>
         </div>
@@ -464,7 +577,7 @@
         <div id="cycle-summary" class="hidden" style="background:var(--bg-input); padding:11px; border-radius:12px; font-size:12px; margin-bottom:12px; border:1px solid var(--border);">
           <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
             <span style="color:var(--text-muted);">ODO Salida Base:</span>
-            <strong id="sum-odo-start" style="color:#fff;">53,624.0 km</strong>
+            <strong id="sum-odo-start" style="color:#fff;">55,785.0 km</strong>
           </div>
           <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
             <span style="color:var(--text-muted);">Acercamiento (A → B):</span>
@@ -482,17 +595,21 @@
 
         <!-- FASE 0: EN BASE (LISTO) -->
         <div id="controls-idle">
+          <button class="btn-action bg-teal" onclick="accionViajeRapido()">
+            <span>⚡ Viaje Rápido (1 Solo Paso)</span>
+            <span class="btn-sub">Para viajes al momento: ODO final + Cobro + Propina y listo</span>
+          </button>
           <button class="btn-action bg-emerald" onclick="accionIniciarAcercamiento()">
             <span>🟢 Salir de Base (Ir por Cliente)</span>
-            <span class="btn-sub">Pide ODO actual al arrancar hacia el cliente</span>
+            <span class="btn-sub">Para viajes programados o con acercamiento largo</span>
           </button>
           <button class="btn-action bg-blue" onclick="accionIniciarTrasladoVacio()">
             <span>🚚 Traslado Vacío Operativo ($0)</span>
-            <span class="btn-sub">Descuenta su costo operativo (45% Comisión / 55% Crédito)</span>
+            <span class="btn-sub">Descuenta costo operativo (45% Comisión / 55% Crédito)</span>
           </button>
           <button class="btn-action bg-purple" onclick="accionIniciarVueltaPersonal()">
             <span>🟣 Iniciar Vuelta Personal</span>
-            <span class="btn-sub">Pide ODO al salir • Descuenta 100% de tu comisión</span>
+            <span class="btn-sub">Descuenta 100% de tu comisión libre</span>
           </button>
         </div>
 
@@ -515,7 +632,7 @@
         <div id="controls-trip" class="hidden">
           <button class="btn-action bg-emerald" onclick="accionDejeCliente()">
             <span>🏁 Dejé al Cliente</span>
-            <span class="btn-sub">Pide ODO al dejar y cuánto cobraste por el viaje</span>
+            <span class="btn-sub">Pide ODO final, tarifa, propina y forma de pago</span>
           </button>
           <button class="btn-action bg-red" onclick="cancelarCiclo()">
             <span>✖ Cancelar sin Guardar</span>
@@ -590,23 +707,58 @@
         </div>
       </div>
 
-      <!-- TARJETA: TU GANANCIA LIBRE (HOY Y SEMANA LUNES-DOMINGO) -->
+      <!-- TARJETA: TU GANANCIA LIBRE Y CORTE DE CARTERA HOY -->
       <div class="card">
         <div class="card-header">
-          <span class="card-title">👨‍✈️ Tu Ganancia Libre (Dinero Tuyo)</span>
+          <span class="card-title">👨‍✈️ Ganancia Libre y Cartera Hoy</span>
           <span style="font-size:11px; color:var(--emerald); font-weight:700;" id="week-range-badge">Lun → Dom</span>
         </div>
 
-        <div class="row-2">
+        <div class="row-2" style="margin-bottom:10px;">
           <div class="earn-box">
-            <div class="earn-label">Ganancia de Hoy</div>
+            <div class="earn-label">Tu Ganancia Hoy</div>
             <div class="earn-val" id="earn-today">$0.00</div>
-            <div class="earn-sub" id="earn-today-sub">0 viajes hoy</div>
+            <div class="earn-sub" id="earn-today-sub">0 servicios hoy</div>
           </div>
           <div class="earn-box">
             <div class="earn-label">Semana (Lun – Dom)</div>
             <div class="earn-val" id="earn-week">$0.00</div>
             <div class="earn-sub" id="earn-week-sub">Corte al domingo</div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="earn-box blue-box">
+            <div class="earn-label">💵 Efectivo Hoy</div>
+            <div class="earn-val" id="cash-today">$0.00</div>
+            <div class="earn-sub">Billetes cobrados hoy</div>
+          </div>
+          <div class="earn-box blue-box">
+            <div class="earn-label">💳 Transferencia Hoy</div>
+            <div class="earn-val" id="bank-today">$0.00</div>
+            <div class="earn-sub">Depósitos en cuenta hoy</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TARJETA: RENTABILIDAD POR KM Y RENDIMIENTO -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📊 Rentabilidad Operativa (Servicios Pagados)</span>
+          <span style="font-size:11px; color:var(--text-muted);" id="perf-sample-label">Histórico</span>
+        </div>
+        <div class="row-3">
+          <div class="tele-box">
+            <div class="tele-label">Ingreso / km</div>
+            <div class="tele-val" id="stat-rev-km" style="color:#34d399; font-size:15px;">$0.00</div>
+          </div>
+          <div class="tele-box">
+            <div class="tele-label">Costo Auto / km</div>
+            <div class="tele-val" id="stat-cost-km" style="color:#fbbf24; font-size:15px;">$2.01</div>
+          </div>
+          <div class="tele-box">
+            <div class="tele-label">Utilidad / km</div>
+            <div class="tele-val" id="stat-net-km" style="color:#60a5fa; font-size:15px;">$0.00</div>
           </div>
         </div>
       </div>
@@ -619,7 +771,7 @@
       <section id="sec-bovedas" class="tab-section">
         <div class="card">
           <div class="card-header">
-            <span class="card-title" id="active-month-label">Meta Mensual Crédito (Diciembre)</span>
+            <span class="card-title" id="active-month-label">Meta Mensual Crédito</span>
             <strong style="color:var(--emerald);" id="credit-goal-text">$0 / $7,783.09</strong>
           </div>
           <div class="progress-wrap">
@@ -633,11 +785,11 @@
           <div class="loan-card">
             <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
               <strong style="color:#60a5fa;">Préstamo 1 (Inicia 1 Dic • 6 meses)</strong>
-              <span id="loan1-count" style="font-weight:700;">Pagos: 0 / 6</span>
+              <span id="loan1-count" style="font-weight:700;">Pagos: 1 / 6</span>
             </div>
             <div style="display:flex; justify-content:space-between; color:var(--text-muted);">
               <span>Letra: <strong>$7,783.09</strong>/mes</span>
-              <span>Saldo: <strong id="loan1-bal" style="color:#fff;">$46,698.54</strong></span>
+              <span>Saldo: <strong id="loan1-bal" style="color:#fff;">$38,915.45</strong></span>
             </div>
           </div>
 
@@ -659,19 +811,19 @@
           <div class="vault-grid" style="margin-top:12px; margin-bottom:0;">
             <div class="vault-box">
               <div class="vault-name">⛽ Caja Gasolina</div>
-              <div class="vault-amount" style="color:#60a5fa;" id="v-gas">-$307.49</div>
+              <div class="vault-amount" style="color:#60a5fa;" id="v-gas">-$238.60</div>
             </div>
             <div class="vault-box">
               <div class="vault-name">🔧 Taller / Llantas</div>
-              <div class="vault-amount" style="color:#fbbf24;" id="v-maint">$20.43</div>
+              <div class="vault-amount" style="color:#fbbf24;" id="v-maint">$1,805.53</div>
             </div>
             <div class="vault-box">
               <div class="vault-name">👨‍✈️ Tu Comisión Libre</div>
-              <div class="vault-amount" style="color:#34d399;" id="v-comm">$0.00</div>
+              <div class="vault-amount" style="color:#34d399;" id="v-comm">$3,117.09</div>
             </div>
             <div class="vault-box">
               <div class="vault-name">🏦 Bóveda Crédito</div>
-              <div class="vault-amount" style="color:#a78bfa;" id="v-credit">$0.00</div>
+              <div class="vault-amount" style="color:#a78bfa;" id="v-credit">-$2,168.98</div>
             </div>
           </div>
         </div>
@@ -680,16 +832,16 @@
         <div class="card">
           <div class="card-header">
             <span class="card-title">⛽ Registrar Carga de Gasolina</span>
-            <span style="font-size:11px; color:var(--emerald);" id="current-kml-badge">20.0 km/L</span>
+            <span style="font-size:11px; color:var(--emerald);" id="current-kml-badge">21.65 km/L</span>
           </div>
           <div class="row-2">
             <div class="form-group">
               <label>Pesos Pagados ($)</label>
-              <input type="number" id="fuel-pesos" placeholder="Ej. 334.45" oninput="previsualizarGasolina()">
+              <input type="number" id="fuel-pesos" placeholder="Ej. 725.87" oninput="previsualizarGasolina()">
             </div>
             <div class="form-group">
               <label>Litros Cargados (L)</label>
-              <input type="number" id="fuel-liters" placeholder="Ej. 14.082" step="0.001" oninput="previsualizarGasolina()">
+              <input type="number" id="fuel-liters" placeholder="Ej. 30.257" step="0.001" oninput="previsualizarGasolina()">
             </div>
           </div>
           <div class="row-2">
@@ -732,17 +884,26 @@
           </button>
         </div>
 
-        <!-- Historial y Exportación con Edición Individual -->
+        <!-- Historial y Exportación con Filtros y Edición Individual -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Bitácora Reciente (Toca ✏️ para editar)</span>
+            <span class="card-title">Bitácora (<span id="history-count-label">83</span> mov.)</span>
             <div style="display:flex; gap:6px;">
               <button class="mini-btn bg-blue" onclick="exportarCSV()">📥 CSV</button>
               <button class="mini-btn bg-red" onclick="reiniciarTodo()">🗑️ Reset</button>
             </div>
           </div>
-          <div id="history-list" style="max-height:340px; overflow-y:auto;">
-            <div style="color:var(--text-muted); font-size:12px;">Sin movimientos registrados aún.</div>
+
+          <div class="filter-bar">
+            <button class="filter-chip active" onclick="cambiarFiltroBitacora('ALL', this)">Todos</button>
+            <button class="filter-chip" onclick="cambiarFiltroBitacora('TODAY', this)">Hoy</button>
+            <button class="filter-chip" onclick="cambiarFiltroBitacora('YESTERDAY', this)">Ayer</button>
+            <button class="filter-chip" onclick="cambiarFiltroBitacora('WEEK', this)">Semana</button>
+            <button class="filter-chip" onclick="cambiarFiltroBitacora('SERVICES', this)">Solo Viajes</button>
+          </div>
+
+          <div id="history-list" style="max-height:380px; overflow-y:auto;">
+            <div style="color:var(--text-muted); font-size:12px;">Cargando movimientos...</div>
           </div>
         </div>
       </section>
@@ -822,7 +983,7 @@
     </div>
   </main>
 
-  <!-- MODAL DE SELLO DE ODÓMETRO Y COBRO -->
+  <!-- MODAL DE SELLO DE ODÓMETRO, BOTONES +KM, GPS, COBRO, PROPINA Y PAGO -->
   <div id="odo-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-title" id="modal-title">Registrar Odómetro</div>
@@ -831,6 +992,28 @@
       <div class="form-group">
         <label id="modal-odo-label">Odómetro Total del Tablero (ODO)</label>
         <input type="number" id="modal-odo-input" step="0.1" inputmode="decimal" oninput="actualizarVistaPreviaModal()">
+        <div class="quick-km-grid">
+          <button type="button" class="km-chip" onclick="sumarKmModal(1)">+1 km</button>
+          <button type="button" class="km-chip" onclick="sumarKmModal(2)">+2 km</button>
+          <button type="button" class="km-chip" onclick="sumarKmModal(5)">+5 km</button>
+          <button type="button" class="km-chip" onclick="sumarKmModal(10)">+10 km</button>
+          <button type="button" class="km-chip" onclick="sumarKmModal(25)">+25 km</button>
+        </div>
+        <button type="button" class="gps-btn" id="btn-gps-fill" onclick="aplicarGpsAlModal()">
+          🛰️ Calcular distancia recorrida por GPS
+        </button>
+      </div>
+
+      <!-- DETECCIÓN AUTOMÁTICA DE HUECO DE ODÓMETRO -->
+      <div id="modal-gap-section" class="hidden" style="background:rgba(245,158,11,0.12); border:1px solid var(--amber); border-radius:10px; padding:10px; margin-bottom:12px;">
+        <div style="font-size:12px; font-weight:700; color:#fcd34d; margin-bottom:6px;" id="modal-gap-title">
+          ⚠️ Detectamos 0.0 km sin registrar antes de arrancar:
+        </div>
+        <select id="modal-gap-type">
+          <option value="PERSONAL">🟣 Registrarlos como Vuelta Personal (100% mi comisión)</option>
+          <option value="EMPTY">🚚 Registrarlos como Traslado Vacío Operativo (45% / 55%)</option>
+          <option value="IGNORE">⏭️ Ignorar hueco (solo ajustar odómetro)</option>
+        </select>
       </div>
 
       <div id="modal-fare-section" class="hidden">
@@ -840,9 +1023,22 @@
             <option value="">-- Escribir monto manual abajo --</option>
           </select>
         </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Tarifa Cobrada ($)</label>
+            <input type="number" id="modal-fare-input" placeholder="Ej. 300" step="5" inputmode="decimal" oninput="actualizarVistaPreviaModal()">
+          </div>
+          <div class="form-group">
+            <label>Propina Extra ($)</label>
+            <input type="number" id="modal-tip-input" placeholder="0" step="5" inputmode="decimal" oninput="actualizarVistaPreviaModal()">
+          </div>
+        </div>
         <div class="form-group">
-          <label>Monto Cobrado al Cliente ($ MXN)</label>
-          <input type="number" id="modal-fare-input" placeholder="Ej. 300" step="5" inputmode="decimal" oninput="actualizarVistaPreviaModal()">
+          <label>Método de Pago</label>
+          <div class="pay-toggle-row">
+            <button type="button" class="pay-opt-btn selected-cash" id="btn-pay-cash" onclick="seleccionarMetodoPago('cash')">💵 Efectivo</button>
+            <button type="button" class="pay-opt-btn" id="btn-pay-bank" onclick="seleccionarMetodoPago('bank')">💳 Transferencia</button>
+          </div>
         </div>
       </div>
 
@@ -880,8 +1076,22 @@
         </div>
       </div>
 
+      <div class="row-2">
+        <div class="form-group">
+          <label>Propina ($)</label>
+          <input type="number" id="edit-log-tip" step="0.01" inputmode="decimal" oninput="previsualizarEdicionLog()">
+        </div>
+        <div class="form-group">
+          <label>Método de Pago</label>
+          <select id="edit-log-pay">
+            <option value="cash">💵 Efectivo</option>
+            <option value="bank">💳 Transferencia</option>
+          </select>
+        </div>
+      </div>
+
       <div class="form-group">
-        <label>Rango Odómetro (Ej. 53790.0 → 53860.0)</label>
+        <label>Rango Odómetro (Ej. 55719.0 → 55785.0)</label>
         <input type="text" id="edit-log-odo">
       </div>
 
@@ -921,17 +1131,19 @@
       });
     }
 
-    const STORAGE_KEY = 'corolla_hev_flotilla_v14';
-    const LIVE_SESSION_KEY = 'corolla_hev_live_session_v14';
+    const STORAGE_KEY = 'corolla_hev_flotilla_v15';
+    const LIVE_SESSION_KEY = 'corolla_hev_live_session_v15';
+
+    const HISTORIAL_RESPALDO_DIC5 = [{"date": "05/12/26, 12:13 a.m.", "timestamp": 1796429580000, "type": "🚕 Servicio Completo Ida/Vuelta (6 min)", "km": "66.00", "odoRange": "55719.0 → 55785.0", "charged": "450.00", "gas": "73.13", "maint": "59.40", "comm": "142.86", "credit": "174.61", "payMethod": "cash", "tip": "0.00"}, {"date": "04/12/26, 8:42 p.m.", "timestamp": 1796416920000, "type": "🚕 Servicio Completo Ida/Vuelta (10 min)", "km": "67.00", "odoRange": "55641.0 → 55719.0", "charged": "350.00", "gas": "74.24", "maint": "60.30", "comm": "96.96", "credit": "118.50", "payMethod": "cash", "tip": "0.00"}, {"date": "04/12/26, 8:41 p.m.", "timestamp": 1796416860000, "type": "🟣 Vuelta Personal (10 min • Descuento Comisión)", "km": "11.00", "odoRange": "55672.0 → 55683.0", "charged": "0.00", "gas": "12.19", "maint": "9.90", "comm": "-22.09", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "04/12/26, 7:34 p.m.", "timestamp": 1796412840000, "type": "⛽ Carga Gasolina (30.257L @ $23.99/L) • Calibrado a 21.65 km/L", "km": "0", "odoRange": "55693.0", "charged": "0.00", "gas": "-725.87", "maint": "0.00", "comm": "0.00", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "04/12/26, 5:20 p.m.", "timestamp": 1796404800000, "type": "🟣 Vuelta Personal (2 min • Descuento Comisión)", "km": "12.00", "odoRange": "55629.0 → 55641.0", "charged": "0.00", "gas": "13.55", "maint": "10.80", "comm": "-24.35", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "04/12/26, 5:01 p.m.", "timestamp": 1796403660000, "type": "🚕 Servicio Completo Ida/Vuelta (6 min)", "km": "7.00", "odoRange": "55622.0 → 55629.0", "charged": "160.00", "gas": "7.90", "maint": "6.30", "comm": "65.61", "credit": "80.19", "payMethod": "cash", "tip": "0.00"}, {"date": "04/12/26, 3:18 p.m.", "timestamp": 1796397480000, "type": "🚕 Servicio Completo Ida/Vuelta (8 min)", "km": "137.00", "odoRange": "55485.0 → 55622.0", "charged": "80.00", "gas": "154.66", "maint": "123.30", "comm": "-89.08", "credit": "-108.88", "payMethod": "cash", "tip": "0.00"}, {"date": "04/12/26, 5:55 a.m.", "timestamp": 1796363700000, "type": "🚕 Servicio Completo Ida/Vuelta (2 min)", "km": "35.00", "odoRange": "55450.0 → 55485.0", "charged": "200.00", "gas": "39.51", "maint": "31.50", "comm": "58.04", "credit": "70.94", "payMethod": "cash", "tip": "0.00"}, {"date": "03/12/26, 5:48 p.m.", "timestamp": 1796320080000, "type": "🚕 Servicio (Interceptó nuevo viaje) (9 min)", "km": "52.00", "odoRange": "55398.0 → 55450.0", "charged": "350.00", "gas": "58.70", "maint": "46.80", "comm": "110.02", "credit": "134.47", "payMethod": "cash", "tip": "0.00"}, {"date": "03/12/26, 3:18 p.m.", "timestamp": 1796311080000, "type": "🟣 Vuelta Personal (2 min • Descuento Comisión)", "km": "63.00", "odoRange": "55335.0 → 55398.0", "charged": "0.00", "gas": "71.12", "maint": "56.70", "comm": "-127.82", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "03/12/26, 1:19 p.m.", "timestamp": 1796303940000, "type": "🚕 Servicio Completo Ida/Vuelta (9 min)", "km": "6.00", "odoRange": "55329.0 → 55335.0", "charged": "100.00", "gas": "6.77", "maint": "5.40", "comm": "39.52", "credit": "48.30", "payMethod": "cash", "tip": "0.00"}, {"date": "03/12/26, 12:15 p.m.", "timestamp": 1796300100000, "type": "🚕 Servicio Completo Ida/Vuelta (7 min)", "km": "9.00", "odoRange": "55320.0 → 55329.0", "charged": "150.00", "gas": "10.16", "maint": "8.10", "comm": "59.28", "credit": "72.46", "payMethod": "cash", "tip": "0.00"}, {"date": "03/12/26, 9:18 a.m.", "timestamp": 1796289480000, "type": "🟣 Vuelta Personal (2 min • Descuento Comisión)", "km": "2.00", "odoRange": "55318.0 → 55320.0", "charged": "0.00", "gas": "2.26", "maint": "1.80", "comm": "-4.06", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "02/12/26, 8:04 p.m.", "timestamp": 1796241840000, "type": "🚕 Servicio Completo Ida/Vuelta (9 min)", "km": "36.00", "odoRange": "55282.0 → 55318.0", "charged": "350.00", "gas": "40.64", "maint": "32.40", "comm": "124.63", "credit": "152.33", "payMethod": "cash", "tip": "0.00"}, {"date": "02/12/26, 6:46 p.m.", "timestamp": 1796237160000, "type": "🚕 Servicio (Interceptó nuevo viaje) (4 min)", "km": "2.00", "odoRange": "55280.0 → 55282.0", "charged": "100.00", "gas": "2.26", "maint": "1.80", "comm": "43.17", "credit": "52.77", "payMethod": "cash", "tip": "0.00"}, {"date": "02/12/26, 6:32 p.m.", "timestamp": 1796236320000, "type": "🔄 Viaje Redondo + Espera (1 min)", "km": "3.00", "odoRange": "55277.0 → 55280.0", "charged": "100.00", "gas": "3.39", "maint": "2.70", "comm": "42.26", "credit": "51.65", "payMethod": "cash", "tip": "0.00"}, {"date": "02/12/26, 6:18 p.m.", "timestamp": 1796235480000, "type": "🚕 Servicio (Cerrado en Zona) (6 min)", "km": "40.00", "odoRange": "55237.0 → 55277.0", "charged": "600.00", "gas": "45.16", "maint": "36.00", "comm": "233.48", "credit": "285.36", "payMethod": "cash", "tip": "0.00"}, {"date": "02/12/26, 3:28 p.m.", "timestamp": 1796225280000, "type": "🚕 Servicio (Interceptó nuevo viaje) (4 min)", "km": "40.00", "odoRange": "55197.0 → 55237.0", "charged": "500.00", "gas": "45.16", "maint": "36.00", "comm": "188.48", "credit": "230.36", "payMethod": "cash", "tip": "0.00"}, {"date": "02/12/26, 2:30 p.m.", "timestamp": 1796221800000, "type": "🚕 Servicio (Cerrado en Zona) (5 min)", "km": "3.00", "odoRange": "55194.0 → 55197.0", "charged": "80.00", "gas": "3.39", "maint": "2.70", "comm": "33.26", "credit": "40.65", "payMethod": "cash", "tip": "0.00"}, {"date": "02/12/26, 12:14 p.m.", "timestamp": 1796213640000, "type": "🚕 Servicio Completo Ida/Vuelta (10 min)", "km": "8.00", "odoRange": "55186.0 → 55194.0", "charged": "100.00", "gas": "9.03", "maint": "7.20", "comm": "37.70", "credit": "46.07", "payMethod": "cash", "tip": "0.00"}, {"date": "02/12/26, 11:41 a.m.", "timestamp": 1796211660000, "type": "🟣 Vuelta Personal (4 min • Descuento Comisión)", "km": "70.00", "odoRange": "55116.0 → 55186.0", "charged": "0.00", "gas": "79.03", "maint": "63.00", "comm": "-142.03", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "02/12/26, 6:51 a.m.", "timestamp": 1796194260000, "type": "🏦 Pago Mensualidad Crédito ($7783.09)", "km": "0", "odoRange": "55116.0", "charged": "0.00", "gas": "0.00", "maint": "0.00", "comm": "0.00", "credit": "-7783.09", "payMethod": "cash", "tip": "0.00"}, {"date": "02/12/26, 6:44 a.m.", "timestamp": 1796193840000, "type": "🚕 Servicio Completo Ida/Vuelta (10 min)", "km": "57.00", "odoRange": "55059.0 → 55116.0", "charged": "500.00", "gas": "64.35", "maint": "51.30", "comm": "172.96", "credit": "211.39", "payMethod": "cash", "tip": "0.00"}, {"date": "02/12/26, 5:25 a.m.", "timestamp": 1796189100000, "type": "🚚 Traslado Vacío a Base ($0) (2 min)", "km": "0", "odoRange": "55059.0 → 55059.0", "charged": "0.00", "gas": "0.00", "maint": "0.00", "comm": "0.00", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "01/12/26, 11:36 p.m.", "timestamp": 1796168160000, "type": "🚕 Servicio Completo Ida/Vuelta (6 min)", "km": "2.00", "odoRange": "55057.0 → 55059.0", "charged": "100.00", "gas": "2.26", "maint": "1.80", "comm": "43.17", "credit": "52.77", "payMethod": "cash", "tip": "0.00"}, {"date": "01/12/26, 8:10 p.m.", "timestamp": 1796155800000, "type": "🟣 Vuelta Personal (8 min • Descuento Comisión)", "km": "65.00", "odoRange": "54992.0 → 55057.0", "charged": "0.00", "gas": "73.38", "maint": "58.50", "comm": "-131.88", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "01/12/26, 3:35 p.m.", "timestamp": 1796139300000, "type": "⛽ Carga Gasolina (31.287L @ $23.99/L) • Calibrado a 21.25 km/L", "km": "0", "odoRange": "55038.0", "charged": "0.00", "gas": "-750.58", "maint": "0.00", "comm": "0.00", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "01/12/26, 2:51 p.m.", "timestamp": 1796136660000, "type": "🔧 Lavado", "km": "0", "odoRange": "54992.0", "charged": "0.00", "gas": "0.00", "maint": "-140.00", "comm": "0.00", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "01/12/26, 11:43 a.m.", "timestamp": 1796125380000, "type": "🚕 Servicio Completo Ida/Vuelta (8 min)", "km": "5.00", "odoRange": "54987.0 → 54992.0", "charged": "80.00", "gas": "5.42", "maint": "4.50", "comm": "31.53", "credit": "38.54", "payMethod": "cash", "tip": "0.00"}, {"date": "01/12/26, 11:18 a.m.", "timestamp": 1796123880000, "type": "🚕 Servicio Completo Ida/Vuelta (9 min)", "km": "4.00", "odoRange": "54983.0 → 54987.0", "charged": "80.00", "gas": "4.34", "maint": "3.60", "comm": "32.43", "credit": "39.63", "payMethod": "cash", "tip": "0.00"}, {"date": "01/12/26, 10:25 a.m.", "timestamp": 1796120700000, "type": "🚕 Servicio Completo Ida/Vuelta (4 min)", "km": "4.00", "odoRange": "54979.0 → 54983.0", "charged": "80.00", "gas": "4.34", "maint": "3.60", "comm": "32.43", "credit": "39.63", "payMethod": "cash", "tip": "0.00"}, {"date": "01/12/26, 10:03 a.m.", "timestamp": 1796119380000, "type": "🟣 Vuelta Personal (3 min • Descuento Comisión)", "km": "4.00", "odoRange": "54975.0 → 54979.0", "charged": "0.00", "gas": "4.34", "maint": "3.60", "comm": "-7.94", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "01/12/26, 6:55 a.m.", "timestamp": 1796108100000, "type": "🟣 Vuelta Personal (1 min • Descuento Comisión)", "km": "70.00", "odoRange": "54905.0 → 54975.0", "charged": "0.00", "gas": "75.92", "maint": "63.00", "comm": "-138.92", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "30/11/26, 6:16 p.m.", "timestamp": 1796062560000, "type": "🟣 Vuelta Personal (2 min • Descuento Comisión)", "km": "5.00", "odoRange": "54900.0 → 54905.0", "charged": "0.00", "gas": "5.42", "maint": "4.50", "comm": "-9.92", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "30/11/26, 5:11 p.m.", "timestamp": 1796058660000, "type": "🚕 Servicio Completo Ida/Vuelta (7 min)", "km": "9.00", "odoRange": "54891.0 → 54900.0", "charged": "80.00", "gas": "9.76", "maint": "8.10", "comm": "27.96", "credit": "34.18", "payMethod": "cash", "tip": "0.00"}, {"date": "30/11/26, 3:11 p.m.", "timestamp": 1796051460000, "type": "🚚 Traslado Vacío a Base ($0) (6 min)", "km": "10.00", "odoRange": "54881.0 → 54891.0", "charged": "0.00", "gas": "10.85", "maint": "9.00", "comm": "-8.93", "credit": "-10.91", "payMethod": "cash", "tip": "0.00"}, {"date": "30/11/26, 2:40 p.m.", "timestamp": 1796049600000, "type": "🔄 Viaje Redondo + Espera (14 min)", "km": "52.00", "odoRange": "54829.0 → 54881.0", "charged": "905.04", "gas": "56.40", "maint": "46.80", "comm": "360.83", "credit": "441.02", "payMethod": "cash", "tip": "0.00"}, {"date": "30/11/26, 12:32 p.m.", "timestamp": 1796041920000, "type": "🚚 Traslado Vacío a Base ($0) (7 min)", "km": "34.00", "odoRange": "54795.0 → 54829.0", "charged": "0.00", "gas": "36.87", "maint": "30.60", "comm": "-30.36", "credit": "-37.11", "payMethod": "cash", "tip": "0.00"}, {"date": "30/11/26, 11:39 a.m.", "timestamp": 1796038740000, "type": "🟣 Vuelta Personal (3 min • Descuento Comisión)", "km": "4.00", "odoRange": "54791.0 → 54795.0", "charged": "0.00", "gas": "4.34", "maint": "3.60", "comm": "-7.94", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "30/11/26, 10:44 a.m.", "timestamp": 1796035440000, "type": "🚕 Servicio (Cerrado en Zona) (8 min)", "km": "28.00", "odoRange": "54763.0 → 54791.0", "charged": "400.00", "gas": "30.37", "maint": "25.20", "comm": "154.99", "credit": "189.44", "payMethod": "cash", "tip": "0.00"}, {"date": "30/11/26, 10:01 a.m.", "timestamp": 1796032860000, "type": "🟣 Vuelta Personal (12 min • Descuento Comisión)", "km": "71.00", "odoRange": "54692.0 → 54763.0", "charged": "0.00", "gas": "77.00", "maint": "63.90", "comm": "-140.90", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "30/11/26, 7:57 a.m.", "timestamp": 1796025420000, "type": "🚕 Servicio Completo Ida/Vuelta (7 min)", "km": "14.00", "odoRange": "54678.0 → 54692.0", "charged": "150.00", "gas": "15.18", "maint": "12.60", "comm": "55.00", "credit": "67.22", "payMethod": "cash", "tip": "0.00"}, {"date": "30/11/26, 7:15 a.m.", "timestamp": 1796022900000, "type": "🟣 Vuelta Personal (3 min • Descuento Comisión)", "km": "2.00", "odoRange": "54676.0 → 54678.0", "charged": "0.00", "gas": "2.17", "maint": "1.80", "comm": "-3.97", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "30/11/26, 1:18 a.m.", "timestamp": 1796001480000, "type": "🚕 Servicio Completo Ida/Vuelta (13 min)", "km": "52.00", "odoRange": "54624.0 → 54676.0", "charged": "700.00", "gas": "56.40", "maint": "46.80", "comm": "268.56", "credit": "328.24", "payMethod": "cash", "tip": "0.00"}, {"date": "29/11/26, 2:19 p.m.", "timestamp": 1795961940000, "type": "🚕 Servicio Completo Ida/Vuelta (17 min)", "km": "10.00", "odoRange": "54614.0 → 54624.0", "charged": "80.00", "gas": "10.85", "maint": "9.00", "comm": "27.07", "credit": "33.09", "payMethod": "cash", "tip": "0.00"}, {"date": "29/11/26, 1:31 p.m.", "timestamp": 1795959060000, "type": "🚕 Servicio (Interceptó nuevo viaje) (3 min)", "km": "5.00", "odoRange": "54609.0 → 54614.0", "charged": "80.00", "gas": "5.42", "maint": "4.50", "comm": "31.53", "credit": "38.54", "payMethod": "cash", "tip": "0.00"}, {"date": "29/11/26, 1:08 p.m.", "timestamp": 1795957680000, "type": "🚕 Servicio Completo Ida/Vuelta (11 min)", "km": "48.00", "odoRange": "54561.0 → 54609.0", "charged": "400.00", "gas": "52.06", "maint": "43.20", "comm": "137.13", "credit": "167.61", "payMethod": "cash", "tip": "0.00"}, {"date": "29/11/26, 11:19 a.m.", "timestamp": 1795951140000, "type": "🚕 Servicio (Interceptó nuevo viaje) (5 min)", "km": "35.00", "odoRange": "54526.0 → 54561.0", "charged": "450.00", "gas": "37.96", "maint": "31.50", "comm": "171.24", "credit": "209.30", "payMethod": "cash", "tip": "0.00"}, {"date": "29/11/26, 8:38 a.m.", "timestamp": 1795941480000, "type": "🚕 Servicio Completo Ida/Vuelta (23 min)", "km": "63.00", "odoRange": "54463.0 → 54526.0", "charged": "500.00", "gas": "68.33", "maint": "56.70", "comm": "168.74", "credit": "206.24", "payMethod": "cash", "tip": "0.00"}, {"date": "29/11/26, 6:53 a.m.", "timestamp": 1795935180000, "type": "🚕 Servicio (Interceptó nuevo viaje) (13 min)", "km": "5.00", "odoRange": "54458.0 → 54463.0", "charged": "80.00", "gas": "5.42", "maint": "4.50", "comm": "31.53", "credit": "38.54", "payMethod": "cash", "tip": "0.00"}, {"date": "28/11/26, 11:10 p.m.", "timestamp": 1795907400000, "type": "🚕 Servicio Completo Ida/Vuelta (15 min)", "km": "35.00", "odoRange": "54423.0 → 54458.0", "charged": "500.00", "gas": "37.96", "maint": "31.50", "comm": "193.74", "credit": "236.80", "payMethod": "cash", "tip": "0.00"}, {"date": "28/11/26, 10:09 p.m.", "timestamp": 1795903740000, "type": "🚕 Servicio (Interceptó nuevo viaje) (3 min)", "km": "31.00", "odoRange": "54392.0 → 54423.0", "charged": "0.00", "gas": "33.62", "maint": "27.90", "comm": "-27.68", "credit": "-33.84", "payMethod": "cash", "tip": "0.00"}, {"date": "28/11/26, 9:24 p.m.", "timestamp": 1795901040000, "type": "🚕 Servicio (Interceptó nuevo viaje) (27 min)", "km": "59.00", "odoRange": "54333.0 → 54392.0", "charged": "800.00", "gas": "63.99", "maint": "53.10", "comm": "307.31", "credit": "375.60", "payMethod": "cash", "tip": "0.00"}, {"date": "28/11/26, 8:58 p.m.", "timestamp": 1795899480000, "type": "⛽ Carga Gasolina (34.852L @ $23.99/L) • Calibrado a 22.12 km/L", "km": "0", "odoRange": "54373.0", "charged": "0.00", "gas": "-836.00", "maint": "0.00", "comm": "0.00", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "28/11/26, 7:40 p.m.", "timestamp": 1795894800000, "type": "🚕 Servicio (Interceptó nuevo viaje) (5 min)", "km": "54.00", "odoRange": "54279.0 → 54333.0", "charged": "400.00", "gas": "64.13", "maint": "48.60", "comm": "129.27", "credit": "158.00", "payMethod": "cash", "tip": "0.00"}, {"date": "28/11/26, 6:16 p.m.", "timestamp": 1795889760000, "type": "🚕 Servicio (Interceptó nuevo viaje) (5 min)", "km": "11.00", "odoRange": "54268.0 → 54279.0", "charged": "80.00", "gas": "13.06", "maint": "9.90", "comm": "25.67", "credit": "31.37", "payMethod": "cash", "tip": "0.00"}, {"date": "28/11/26, 5:58 p.m.", "timestamp": 1795888680000, "type": "🚕 Servicio (Interceptó nuevo viaje) (7 min)", "km": "9.00", "odoRange": "54259.0 → 54268.0", "charged": "150.00", "gas": "10.69", "maint": "8.10", "comm": "59.05", "credit": "72.17", "payMethod": "cash", "tip": "0.00"}, {"date": "28/11/26, 5:16 p.m.", "timestamp": 1795886160000, "type": "🚕 Servicio (Interceptó nuevo viaje) (21 min)", "km": "2.00", "odoRange": "54257.0 → 54259.0", "charged": "50.00", "gas": "2.38", "maint": "1.80", "comm": "20.62", "credit": "25.20", "payMethod": "cash", "tip": "0.00"}, {"date": "28/11/26, 4:05 p.m.", "timestamp": 1795881900000, "type": "🚕 Servicio (Interceptó nuevo viaje) (5 min)", "km": "5.00", "odoRange": "54252.0 → 54257.0", "charged": "80.00", "gas": "5.94", "maint": "4.50", "comm": "31.30", "credit": "38.26", "payMethod": "cash", "tip": "0.00"}, {"date": "28/11/26, 3:18 p.m.", "timestamp": 1795879080000, "type": "🚕 Servicio Completo Ida/Vuelta (4 min)", "km": "19.00", "odoRange": "54233.0 → 54252.0", "charged": "0.00", "gas": "20.61", "maint": "17.10", "comm": "-16.97", "credit": "-20.74", "payMethod": "cash", "tip": "0.00"}, {"date": "28/11/26, 2:48 p.m.", "timestamp": 1795877280000, "type": "🚕 Servicio Completo Ida/Vuelta (11 min)", "km": "4.00", "odoRange": "54229.0 → 54233.0", "charged": "80.00", "gas": "4.75", "maint": "3.60", "comm": "32.24", "credit": "39.41", "payMethod": "cash", "tip": "0.00"}, {"date": "28/11/26, 12:23 p.m.", "timestamp": 1795868580000, "type": "🟣 Vuelta Personal (0 min • Descuento Comisión)", "km": "6.00", "odoRange": "54223.0 → 54229.0", "charged": "0.00", "gas": "6.51", "maint": "5.40", "comm": "-11.91", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "28/11/26, 8:30 a.m.", "timestamp": 1795854600000, "type": "🟣 Vuelta Personal (4 min • Descuento Comisión)", "km": "185.00", "odoRange": "54038.0 → 54223.0", "charged": "0.00", "gas": "200.64", "maint": "166.50", "comm": "-367.14", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "27/11/26, 9:37 a.m.", "timestamp": 1795772220000, "type": "🚚 Traslado Vacío a Base ($0) (0 min)", "km": "0", "odoRange": "54038.0 → 54038.0", "charged": "0.00", "gas": "0.00", "maint": "0.00", "comm": "0.00", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "27/11/26, 9:37 a.m.", "timestamp": 1795772220000, "type": "🟣 Vuelta Personal (46 min • Descuento Comisión)", "km": "74.00", "odoRange": "53964.0 → 54038.0", "charged": "0.00", "gas": "80.26", "maint": "66.60", "comm": "-146.86", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "27/11/26, 7:00 a.m.", "timestamp": 1795762800000, "type": "🚕 Servicio Completo Ida/Vuelta (10 min)", "km": "50.00", "odoRange": "53914.0 → 53964.0", "charged": "350.00", "gas": "59.38", "maint": "45.00", "comm": "110.53", "credit": "135.09", "payMethod": "cash", "tip": "0.00"}, {"date": "26/11/26, 7:02 p.m.", "timestamp": 1795719720000, "type": "🟣 Vuelta Personal (7 min • Descuento Comisión)", "km": "3.00", "odoRange": "53911.0 → 53914.0", "charged": "0.00", "gas": "3.25", "maint": "2.70", "comm": "-5.95", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "26/11/26, 6:25 p.m.", "timestamp": 1795717500000, "type": "🚕 Servicio Completo Ida/Vuelta (7 min)", "km": "26.00", "odoRange": "53885.0 → 53911.0", "charged": "250.00", "gas": "30.88", "maint": "23.40", "comm": "88.08", "credit": "107.65", "payMethod": "cash", "tip": "0.00"}, {"date": "26/11/26, 5:41 p.m.", "timestamp": 1795714860000, "type": "🚕 Servicio Completo Ida/Vuelta (9 min)", "km": "9.00", "odoRange": "53876.0 → 53885.0", "charged": "50.00", "gas": "10.69", "maint": "8.10", "comm": "14.05", "credit": "17.17", "payMethod": "cash", "tip": "0.00"}, {"date": "26/11/26, 5:06 p.m.", "timestamp": 1795712760000, "type": "🟣 Vuelta Personal (5 min • Descuento Comisión)", "km": "3.00", "odoRange": "53873.0 → 53876.0", "charged": "0.00", "gas": "3.25", "maint": "2.70", "comm": "-5.95", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "26/11/26, 4:54 p.m.", "timestamp": 1795712040000, "type": "🚕 Servicio (Cerrado en Zona) (8 min)", "km": "4.00", "odoRange": "53869.0 → 53873.0", "charged": "80.00", "gas": "4.75", "maint": "3.60", "comm": "32.24", "credit": "39.41", "payMethod": "cash", "tip": "0.00"}, {"date": "26/11/26, 4:39 p.m.", "timestamp": 1795711140000, "type": "🟣 Vuelta Personal (8 min • Descuento Comisión)", "km": "1.00", "odoRange": "53868.0 → 53869.0", "charged": "0.00", "gas": "1.08", "maint": "0.90", "comm": "-1.98", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "26/11/26, 1:50 p.m.", "timestamp": 1795701000000, "type": "🚕 Servicio Completo Ida/Vuelta (8 min)", "km": "7.00", "odoRange": "53861.0 → 53868.0", "charged": "80.00", "gas": "8.31", "maint": "6.30", "comm": "29.42", "credit": "35.96", "payMethod": "cash", "tip": "0.00"}, {"date": "26/11/26, 12:41 p.m.", "timestamp": 1795696860000, "type": "🚚 Traslado Vacío a Base ($0) (2 min)", "km": "1.00", "odoRange": "53860.0 → 53861.0", "charged": "0.00", "gas": "1.08", "maint": "0.90", "comm": "-0.89", "credit": "-1.09", "payMethod": "cash", "tip": "0.00"}, {"date": "26/11/26, 12:36 p.m.", "timestamp": 1795696560000, "type": "🔄 Viaje Redondo + Espera (21 min)", "km": "70.00", "odoRange": "53790.0 → 53860.0", "charged": "900.00", "gas": "83.13", "maint": "63.00", "comm": "339.24", "credit": "414.63", "payMethod": "cash", "tip": "0.00"}, {"date": "26/11/26, 9:53 a.m.", "timestamp": 1795686780000, "type": "🟣 Vuelta Personal (0 min • Descuento Comisión)", "km": "33.00", "odoRange": "53757.0 → 53790.0", "charged": "0.00", "gas": "35.79", "maint": "29.70", "comm": "-65.49", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "26/11/26, 8:08 a.m.", "timestamp": 1795680480000, "type": "🟣 Vuelta Personal (7 min • Descuento Comisión)", "km": "8.00", "odoRange": "53749.0 → 53757.0", "charged": "0.00", "gas": "8.68", "maint": "7.20", "comm": "-15.88", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "26/11/26, 7:22 a.m.", "timestamp": 1795677720000, "type": "🟣 Vuelta Personal (11 min • Descuento Comisión)", "km": "34.00", "odoRange": "53715.0 → 53749.0", "charged": "0.00", "gas": "36.87", "maint": "30.60", "comm": "-67.47", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "25/11/26, 10:36 p.m.", "timestamp": 1795646160000, "type": "🟣 Vuelta Personal (0 min • Descuento Comisión)", "km": "13.00", "odoRange": "53702.0 → 53715.0", "charged": "0.00", "gas": "14.10", "maint": "11.70", "comm": "-25.80", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}, {"date": "25/11/26, 10:35 p.m.", "timestamp": 1795646100000, "type": "🚕 Servicio Completo Ida/Vuelta (2 min)", "km": "24.00", "odoRange": "53678.0 → 53702.0", "charged": "500.00", "gas": "28.50", "maint": "21.60", "comm": "202.45", "credit": "247.44", "payMethod": "cash", "tip": "0.00"}, {"date": "25/11/26, 10:29 p.m.", "timestamp": 1795645740000, "type": "🚕 Servicio (Cerrado en Zona) (3 min)", "km": "32.00", "odoRange": "53624.0 → 53656.0", "charged": "400.00", "gas": "38.00", "maint": "28.80", "comm": "149.94", "credit": "183.26", "payMethod": "cash", "tip": "0.00"}, {"date": "25/11/26, 3:47 p. m.", "timestamp": 1795621620000, "type": "🚚 Traslado Vacío Operativo (40 min) - El Diez → Villa Juárez", "km": "22.70", "odoRange": "53602.0 → 53624.0", "charged": "0.00", "gas": "24.62", "maint": "20.43", "comm": "-20.27", "credit": "-24.78", "payMethod": "cash", "tip": "0.00"}, {"date": "25/11/26, 3:06 p. m.", "timestamp": 1795619160000, "type": "⛽ Carga Tanque Lleno El Diez (14.082L @ $23.75/L)", "km": "0", "odoRange": "53602.0", "charged": "0.00", "gas": "-334.45", "maint": "0.00", "comm": "0.00", "credit": "0.00", "payMethod": "cash", "tip": "0.00"}];
 
     function obtenerEstadoBaseReal() {
       return {
-        odometer: 53624.0,
-        lastFullOdo: 53602.0,
+        odometer: 55785.0,
+        lastFullOdo: 55693.0,
         updatedAt: Date.now(),
         config: {
-          gasPrice: 23.75,
-          kml: 20.0,
+          gasPrice: 23.99,
+          kml: 21.65,
           maintPerKm: 0.90,
           commPct: 45,
           firebaseUrl: ''
@@ -939,16 +1151,16 @@
         loans: {
           loan1Monthly: 7783.09,
           loan1TotalMonths: 6,
-          loan1PaidMonths: 0,
+          loan1PaidMonths: 1,
           loan2Monthly: 5297.95,
           loan2TotalMonths: 60,
           loan2PaidMonths: 0
         },
         vaults: {
-          gas: -307.49,
-          maint: 20.43,
-          comm: 0.00,
-          credit: 0.00
+          gas: -238.60,
+          maint: 1805.53,
+          comm: 3117.09,
+          credit: -2168.98
         },
         routes: [
           { name: 'Villa Juárez ↔ Ley del Valle', km: 22, price: 300 },
@@ -956,75 +1168,95 @@
           { name: 'Villa Juárez ↔ Centro Culiacán', km: 27, price: 360 },
           { name: 'Villa Juárez ↔ Aeropuerto Culiacán', km: 24, price: 330 }
         ],
-        history: [
-          {
-            date: '25/11/26, 3:47 p. m.',
-            timestamp: new Date(2026, 10, 25, 15, 47).getTime(),
-            type: '🚚 Traslado Vacío Operativo (40 min) - El Diez → Villa Juárez',
-            km: '22.70',
-            odoRange: '53602.0 → 53624.0',
-            charged: '0.00',
-            gas: '26.96',
-            maint: '20.43',
-            comm: '-21.33',
-            credit: '-26.06'
-          },
-          {
-            date: '25/11/26, 3:06 p. m.',
-            timestamp: new Date(2026, 10, 25, 15, 6).getTime(),
-            type: '⛽ Carga Tanque Lleno El Diez (14.082L @ $23.75/L)',
-            km: '0',
-            odoRange: '53602.0',
-            charged: '0.00',
-            gas: '-334.45',
-            maint: '0.00',
-            comm: '0.00',
-            credit: '0.00'
-          }
-        ],
+        history: JSON.parse(JSON.stringify(HISTORIAL_RESPALDO_DIC5)),
         pendingSync: false
       };
     }
 
     let state = obtenerEstadoBaseReal();
+    let currentFilter = 'ALL';
 
     let live = {
       phase: 'IDLE',
-      odoStart: 53624.0,
+      odoStart: 55785.0,
       odoPickup: 0,
       odoDrop: 0,
       odoPersonalStart: 0,
-      odoLastMark: 53624.0,
+      odoLastMark: 55785.0,
       kmAB: 0,
       kmBC: 0,
       kmCA: 0,
       secondsTotal: 0,
       waitSeconds: 0,
       fareBase: 0,
+      tipBase: 0,
+      payMethod: 'cash',
       isEmptyTransfer: false,
-      hasPendingReturnTrip: false
+      hasPendingReturnTrip: false,
+      gpsStartCoords: null,
+      gpsKmTramo: 0,
+      gpsWatchId: null
     };
 
     let modalContext = {
       action: null,
       refOdo: 0,
       askFare: false,
-      allowEqualOdo: true
+      allowEqualOdo: true,
+      checkStartGap: false,
+      payMethod: 'cash'
     };
 
+    // GPS EN SEGUNDO PLANO DURANTE TRAMOS ACTIVOS
+    function iniciarRastreoGps() {
+      live.gpsKmTramo = 0;
+      live.gpsStartCoords = null;
+      if (!('geolocation' in navigator)) return;
+      if (live.gpsWatchId !== null) {
+        navigator.geolocation.clearWatch(live.gpsWatchId);
+      }
+      live.gpsWatchId = navigator.geolocation.watchPosition((pos) => {
+        const { latitude, longitude, accuracy } = pos.coords;
+        if (accuracy && accuracy > 80) return;
+        if (live.gpsStartCoords) {
+          const d = calcularDistanciaHaversine(live.gpsStartCoords.lat, live.gpsStartCoords.lon, latitude, longitude);
+          if (d > 0.015 && d < 5) {
+            live.gpsKmTramo += d;
+            live.gpsStartCoords = { lat: latitude, lon: longitude };
+          }
+        } else {
+          live.gpsStartCoords = { lat: latitude, lon: longitude };
+        }
+      }, () => {}, { enableHighAccuracy: true, maximumAge: 5000, timeout: 10000 });
+    }
+
+    function detenerRastreoGps() {
+      if (live.gpsWatchId !== null && 'geolocation' in navigator) {
+        navigator.geolocation.clearWatch(live.gpsWatchId);
+        live.gpsWatchId = null;
+      }
+    }
+
+    function calcularDistanciaHaversine(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
     function guardarSesionEnCurso() {
-      localStorage.setItem(LIVE_SESSION_KEY, JSON.stringify(live));
+      const copyLive = { ...live, gpsWatchId: null };
+      localStorage.setItem(LIVE_SESSION_KEY, JSON.stringify(copyLive));
     }
 
     function cargarEstado() {
-      const savedV14 = localStorage.getItem(STORAGE_KEY);
-      const savedV13 = localStorage.getItem('corolla_hev_flotilla_v13');
-      const savedV12 = localStorage.getItem('corolla_hev_flotilla_v12');
-      const raw = savedV14 || savedV13 || savedV12;
-
-      if (raw) {
+      const savedV15 = localStorage.getItem(STORAGE_KEY);
+      if (savedV15) {
         try {
-          const parsed = JSON.parse(raw);
+          const parsed = JSON.parse(savedV15);
           state = {
             ...state,
             ...parsed,
@@ -1032,19 +1264,29 @@
             loans: { ...state.loans, ...(parsed.loans || {}) },
             vaults: { ...state.vaults, ...(parsed.vaults || {}) }
           };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) { console.error(e); }
       } else {
+        // Conserva URL de Firebase si ya la tenía en v14
+        const prevV14 = localStorage.getItem('corolla_hev_flotilla_v14');
+        if (prevV14) {
+          try {
+            const p14 = JSON.parse(prevV14);
+            if (p14 && p14.config && p14.config.firebaseUrl) {
+              state.config.firebaseUrl = p14.config.firebaseUrl;
+            }
+          } catch (e) {}
+        }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       }
 
-      const savedLive = localStorage.getItem(LIVE_SESSION_KEY) || localStorage.getItem('corolla_hev_live_session_v13');
+      const savedLive = localStorage.getItem(LIVE_SESSION_KEY);
       if (savedLive) {
         try {
           const parsedLive = JSON.parse(savedLive);
-          live = { ...live, ...parsedLive };
+          live = { ...live, ...parsedLive, gpsWatchId: null };
           if (live.phase !== 'IDLE') {
             restaurarFaseVisual();
+            iniciarRastreoGps();
           }
         } catch (e) { console.error(e); }
       } else {
@@ -1100,7 +1342,7 @@
       return null;
     }
 
-    function calcularGananciasDiaYSemana() {
+    function calcularMetricasOperativas() {
       const ahora = new Date();
       const inicioHoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate(), 0, 0, 0, 0);
 
@@ -1111,20 +1353,42 @@
 
       let gananciaHoy = 0;
       let viajesHoy = 0;
+      let efectivoHoy = 0;
+      let bancoHoy = 0;
       let gananciaSemana = 0;
       let viajesSemana = 0;
+
+      let totalKmServicios = 0;
+      let totalCobradoServicios = 0;
+      let totalCostoServicios = 0;
 
       state.history.forEach(item => {
         const comm = parseFloat(item.comm) || 0;
         const charged = parseFloat(item.charged) || 0;
-        if (comm === 0 && charged === 0) return;
+        const tip = parseFloat(item.tip) || 0;
+        const km = parseFloat(item.km) || 0;
+        const gas = parseFloat(item.gas) || 0;
+        const maint = parseFloat(item.maint) || 0;
+
+        if (charged > 0 && km > 0) {
+          totalKmServicios += km;
+          totalCobradoServicios += (charged + tip);
+          totalCostoServicios += (gas + maint);
+        }
 
         const fechaMov = obtenerFechaMovimiento(item);
         if (!fechaMov) return;
 
         if (fechaMov >= inicioHoy) {
           gananciaHoy += comm;
-          if (charged > 0) viajesHoy++;
+          if (charged > 0) {
+            viajesHoy++;
+            if (item.payMethod === 'bank') {
+              bancoHoy += (charged + tip);
+            } else {
+              efectivoHoy += (charged + tip);
+            }
+          }
         }
         if (fechaMov >= inicioLunes && fechaMov <= finDomingo) {
           gananciaSemana += comm;
@@ -1133,12 +1397,21 @@
       });
 
       const fmt = (f) => f.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
+      const revKm = totalKmServicios > 0 ? totalCobradoServicios / totalKmServicios : 0;
+      const costKm = (state.config.gasPrice / state.config.kml) + state.config.maintPerKm;
+      const netKm = totalKmServicios > 0 ? (totalCobradoServicios - totalCostoServicios) / totalKmServicios : 0;
+
       return {
         gananciaHoy,
         viajesHoy,
+        efectivoHoy,
+        bancoHoy,
         gananciaSemana,
         viajesSemana,
-        rangoSemanaTexto: `Lun ${fmt(inicioLunes)} – Dom ${fmt(finDomingo)}`
+        rangoSemanaTexto: `Lun ${fmt(inicioLunes)} – Dom ${fmt(finDomingo)}`,
+        revKm,
+        costKm,
+        netKm
       };
     }
 
@@ -1147,7 +1420,8 @@
         live.secondsTotal++;
         const mins = String(Math.floor(live.secondsTotal / 60)).padStart(2, '0');
         const secs = String(live.secondsTotal % 60).padStart(2, '0');
-        document.getElementById('live-time').textContent = `${mins}:${secs}`;
+        const gpsTag = live.gpsKmTramo > 0 ? ` • ${live.gpsKmTramo.toFixed(1)}km` : '';
+        document.getElementById('live-time').textContent = `${mins}:${secs}${gpsTag}`;
 
         if (live.phase === 'WAITING') {
           live.waitSeconds++;
@@ -1160,16 +1434,26 @@
       }
     }, 1000);
 
-    function abrirModalOdo({ action, title, desc, refOdo, defaultOdo, askFare = false, allowEqualOdo = true }) {
-      modalContext = { action, refOdo, askFare, allowEqualOdo };
+    function abrirModalOdo({ action, title, desc, refOdo, defaultOdo, askFare = false, allowEqualOdo = true, checkStartGap = false }) {
+      modalContext = { action, refOdo, askFare, allowEqualOdo, checkStartGap, payMethod: 'cash' };
       document.getElementById('modal-title').textContent = title;
       document.getElementById('modal-desc').textContent = desc;
       document.getElementById('modal-odo-input').value = defaultOdo !== undefined ? defaultOdo : refOdo;
+      document.getElementById('modal-gap-section').classList.add('hidden');
+
+      const gpsBtn = document.getElementById('btn-gps-fill');
+      if (live.gpsKmTramo > 0.1) {
+        gpsBtn.textContent = `🛰️ Sumar +${live.gpsKmTramo.toFixed(1)} km medidos por GPS`;
+      } else {
+        gpsBtn.textContent = `🛰️ Medir distancia actual con GPS`;
+      }
 
       const fareSec = document.getElementById('modal-fare-section');
       if (askFare) {
         fareSec.classList.remove('hidden');
         document.getElementById('modal-fare-input').value = '';
+        document.getElementById('modal-tip-input').value = '';
+        seleccionarMetodoPago('cash');
         const sel = document.getElementById('modal-route-select');
         sel.innerHTML = '<option value="">-- Escribir monto manual abajo --</option>';
         state.routes.forEach((r, idx) => {
@@ -1188,6 +1472,35 @@
       }, 100);
     }
 
+    function sumarKmModal(kmToAdd) {
+      const inp = document.getElementById('modal-odo-input');
+      const cur = parseFloat(inp.value) || modalContext.refOdo;
+      inp.value = (cur + kmToAdd).toFixed(1);
+      actualizarVistaPreviaModal();
+    }
+
+    function aplicarGpsAlModal() {
+      const inp = document.getElementById('modal-odo-input');
+      if (live.gpsKmTramo > 0.1) {
+        inp.value = (modalContext.refOdo + live.gpsKmTramo).toFixed(1);
+        actualizarVistaPreviaModal();
+      } else if ('geolocation' in navigator) {
+        navigator.geolocation.getCurrentPosition((pos) => {
+          alert(`🛰️ GPS activo (precisión ${Math.round(pos.coords.accuracy)} m). Usa los botones +1/+5/+10 km o escribe el odómetro del tablero.`);
+        }, () => {
+          alert('No se pudo obtener ubicación GPS. Activa la ubicación del teléfono.');
+        });
+      }
+    }
+
+    function seleccionarMetodoPago(method) {
+      modalContext.payMethod = method;
+      const btnCash = document.getElementById('btn-pay-cash');
+      const btnBank = document.getElementById('btn-pay-bank');
+      btnCash.className = method === 'cash' ? 'pay-opt-btn selected-cash' : 'pay-opt-btn';
+      btnBank.className = method === 'bank' ? 'pay-opt-btn selected-bank' : 'pay-opt-btn';
+    }
+
     function cerrarModal() {
       document.getElementById('odo-modal').classList.add('hidden');
     }
@@ -1197,6 +1510,10 @@
       const r = state.routes[parseInt(idx)];
       if (r) {
         document.getElementById('modal-fare-input').value = r.price;
+        const inp = document.getElementById('modal-odo-input');
+        if (parseFloat(inp.value) === modalContext.refOdo && r.km > 0) {
+          inp.value = (modalContext.refOdo + r.km).toFixed(1);
+        }
         actualizarVistaPreviaModal();
       }
     }
@@ -1204,6 +1521,8 @@
     function actualizarVistaPreviaModal() {
       const val = parseFloat(document.getElementById('modal-odo-input').value);
       const hint = document.getElementById('modal-calc-hint');
+      const gapSec = document.getElementById('modal-gap-section');
+
       if (isNaN(val)) {
         hint.textContent = 'Escribe el kilometraje que ves en el tablero.';
         return;
@@ -1211,17 +1530,27 @@
       const diff = val - modalContext.refOdo;
       if (diff < 0) {
         hint.innerHTML = `<span style="color:#f87171;">⚠️ No puede ser menor a ${modalContext.refOdo.toFixed(1)} km.</span>`;
+        gapSec.classList.add('hidden');
         return;
       }
+
+      if (modalContext.checkStartGap && diff > 0.2) {
+        gapSec.classList.remove('hidden');
+        document.getElementById('modal-gap-title').textContent = `⚠️ Avanzaste +${diff.toFixed(1)} km desde el último cierre (${modalContext.refOdo.toFixed(1)} → ${val.toFixed(1)}):`;
+      } else {
+        gapSec.classList.add('hidden');
+      }
+
       let txt = `Odómetro anterior: <strong>${modalContext.refOdo.toFixed(1)}</strong> → Tramo: <strong>+${diff.toFixed(1)} km</strong>`;
       if (modalContext.askFare) {
         const fare = parseFloat(document.getElementById('modal-fare-input').value) || 0;
-        const totalKmEst = live.kmAB + diff;
+        const tip = parseFloat(document.getElementById('modal-tip-input').value) || 0;
+        const totalKmEst = (modalContext.action === 'EXPRESS_TRIP' ? 0 : live.kmAB) + diff;
         const costPerKm = (state.config.gasPrice / state.config.kml) + state.config.maintPerKm;
         const autoCost = totalKmEst * costPerKm;
         const net = fare - autoCost;
-        const comm = net * (state.config.commPct / 100);
-        txt += `<br>Acumulado servicio: <strong>${totalKmEst.toFixed(1)} km</strong> | Tu comisión est.: <strong>$${comm.toFixed(2)}</strong>`;
+        const comm = (net * (state.config.commPct / 100)) + tip;
+        txt += `<br>Distancia: <strong>${totalKmEst.toFixed(1)} km</strong> | Tu ganancia libre (con propina): <strong>$${comm.toFixed(2)}</strong>`;
       }
       hint.innerHTML = txt;
     }
@@ -1238,27 +1567,77 @@
       }
 
       let fareVal = 0;
+      let tipVal = 0;
       if (modalContext.askFare) {
         const rawFare = document.getElementById('modal-fare-input').value.trim();
         fareVal = rawFare === '' ? 0 : parseFloat(rawFare);
-        if (isNaN(fareVal) || fareVal < 0) {
-          alert('Ingresa un monto de cobro válido (0 o mayor).');
+        const rawTip = document.getElementById('modal-tip-input').value.trim();
+        tipVal = rawTip === '' ? 0 : parseFloat(rawTip);
+        if (isNaN(fareVal) || fareVal < 0 || isNaN(tipVal) || tipVal < 0) {
+          alert('Ingresa montos válidos (0 o mayor).');
           return;
         }
       }
 
+      // Resolver hueco de odómetro si estaba iniciando jornada
+      if (modalContext.checkStartGap && (odoVal - modalContext.refOdo) > 0.2) {
+        const gapAction = document.getElementById('modal-gap-type').value;
+        const gapKm = odoVal - modalContext.refOdo;
+        if (gapAction === 'PERSONAL') {
+          registrarVueltaPersonalEnBitacora(gapKm, modalContext.refOdo, odoVal, '🟣 Vuelta Personal (Hueco ODO)');
+        } else if (gapAction === 'EMPTY') {
+          const gasCost = gapKm * (state.config.gasPrice / state.config.kml);
+          const maintCost = gapKm * state.config.maintPerKm;
+          const netFree = -(gasCost + maintCost);
+          const comm = netFree * (state.config.commPct / 100);
+          const credit = netFree - comm;
+          state.vaults.gas += gasCost;
+          state.vaults.maint += maintCost;
+          state.vaults.comm += comm;
+          state.vaults.credit += credit;
+          state.history.unshift({
+            date: new Date().toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }),
+            timestamp: Date.now(),
+            type: '🚚 Traslado Vacío (Hueco ODO)',
+            km: gapKm.toFixed(2),
+            odoRange: `${modalContext.refOdo.toFixed(1)} → ${odoVal.toFixed(1)}`,
+            charged: '0.00',
+            gas: gasCost.toFixed(2),
+            maint: maintCost.toFixed(2),
+            comm: comm.toFixed(2),
+            credit: credit.toFixed(2),
+            payMethod: 'cash',
+            tip: '0.00'
+          });
+        }
+      }
+
       const act = modalContext.action;
+      const payMethod = modalContext.payMethod;
       cerrarModal();
-      procesarTransicionOdo(act, odoVal, fareVal);
+      procesarTransicionOdo(act, odoVal, fareVal, tipVal, payMethod);
+    }
+
+    function accionViajeRapido() {
+      abrirModalOdo({
+        action: 'EXPRESS_TRIP',
+        title: '⚡ Viaje Rápido (1 Solo Paso)',
+        desc: `Último ODO: ${state.odometer.toFixed(1)} km. Selecciona ruta o toca +km, pon tarifa, propina y cierra en un toque:`,
+        refOdo: state.odometer,
+        defaultOdo: state.odometer,
+        askFare: true,
+        allowEqualOdo: false
+      });
     }
 
     function accionIniciarAcercamiento() {
       abrirModalOdo({
         action: 'START_PICKUP',
         title: '🟢 Salir de Base (Ir por Cliente)',
-        desc: 'Confirma el odómetro total (ODO) que tiene el Corolla en este momento al arrancar:',
+        desc: 'Confirma el odómetro total (ODO) que tiene el Corolla al arrancar:',
         refOdo: state.odometer,
-        defaultOdo: state.odometer
+        defaultOdo: state.odometer,
+        checkStartGap: true
       });
     }
 
@@ -1266,9 +1645,10 @@
       abrirModalOdo({
         action: 'START_EMPTY',
         title: '🚚 Traslado Vacío Operativo ($0)',
-        desc: 'Ingresa el odómetro total (ODO) con el que sales a moverte sin cliente:',
+        desc: 'Ingresa el odómetro total (ODO) con el que sales sin cliente:',
         refOdo: state.odometer,
-        defaultOdo: state.odometer
+        defaultOdo: state.odometer,
+        checkStartGap: true
       });
     }
 
@@ -1278,7 +1658,8 @@
         title: '🟣 Iniciar Vuelta Personal',
         desc: 'Ingresa el odómetro total (ODO) al iniciar tu recorrido personal:',
         refOdo: state.odometer,
-        defaultOdo: state.odometer
+        defaultOdo: state.odometer,
+        checkStartGap: true
       });
     }
 
@@ -1306,7 +1687,7 @@
       abrirModalOdo({
         action: 'DROP_CLIENT',
         title: '🏁 Dejé al Cliente',
-        desc: `Recogiste al cliente en ${live.odoPickup.toFixed(1)} km. Pon el odómetro actual y cuánto cobraste:`,
+        desc: `Recogiste al cliente en ${live.odoPickup.toFixed(1)} km. Pon ODO final, tarifa, propina y método de pago:`,
         refOdo: live.odoPickup,
         defaultOdo: live.odoPickup,
         askFare: true
@@ -1369,20 +1750,31 @@
       });
     }
 
-    function procesarTransicionOdo(action, odo, fare) {
+    function procesarTransicionOdo(action, odo, fare, tip = 0, payMethod = 'cash') {
+      const odoInicioExpress = state.odometer;
       state.odometer = odo;
       live.odoLastMark = odo;
 
-      if (action === 'START_PICKUP') {
+      if (action === 'EXPRESS_TRIP') {
+        live.kmAB = 0;
+        live.kmBC = odo - odoInicioExpress;
+        live.kmCA = 0;
+        live.secondsTotal = 0;
+        live.tipBase = tip;
+        live.payMethod = payMethod;
+        cerrarServicioCompleto(fare, '⚡ Viaje Rápido (Cerrado en Zona)', odo, odoInicioExpress, tip, payMethod);
+      }
+      else if (action === 'START_PICKUP') {
         live.odoStart = odo;
         live.odoPickup = 0;
         live.odoDrop = 0;
         live.odoPersonalStart = 0;
         live.kmAB = 0; live.kmBC = 0; live.kmCA = 0;
         live.secondsTotal = 0; live.waitSeconds = 0;
-        live.fareBase = 0;
+        live.fareBase = 0; live.tipBase = 0; live.payMethod = 'cash';
         live.isEmptyTransfer = false;
         live.hasPendingReturnTrip = false;
+        iniciarRastreoGps();
         setPhase('PICKUP', 'YENDO POR CLIENTE (A → B)');
         guardarEstado();
       }
@@ -1393,9 +1785,10 @@
         live.odoPersonalStart = 0;
         live.kmAB = 0; live.kmBC = 0; live.kmCA = 0;
         live.secondsTotal = 0; live.waitSeconds = 0;
-        live.fareBase = 0;
+        live.fareBase = 0; live.tipBase = 0; live.payMethod = 'cash';
         live.isEmptyTransfer = true;
         live.hasPendingReturnTrip = false;
+        iniciarRastreoGps();
         setPhase('RETURNING', 'TRASLADO VACÍO EN CURSO ($0)');
         guardarEstado();
       }
@@ -1405,25 +1798,33 @@
         live.kmAB = 0; live.kmBC = 0; live.kmCA = 0;
         live.secondsTotal = 0;
         live.hasPendingReturnTrip = false;
+        iniciarRastreoGps();
         setPhase('PERSONAL', 'VUELTA PERSONAL EN CURSO');
         guardarEstado();
       }
       else if (action === 'PICKUP_CLIENT') {
         live.odoPickup = odo;
         live.kmAB = odo - live.odoStart;
+        iniciarRastreoGps();
         setPhase('TRIP', 'CON CLIENTE EN RUTA (B → C)');
         guardarEstado();
       }
       else if (action === 'CLOSE_EMPTY_FROM_PICKUP') {
         live.kmAB = odo - live.odoStart;
-        cerrarServicioCompleto(0, '🚚 Traslado Vacío Operativo ($0)', odo, live.odoStart);
+        detenerRastreoGps();
+        cerrarServicioCompleto(0, '🚚 Traslado Vacío Operativo ($0)', odo, live.odoStart, 0, 'cash');
       }
       else if (action === 'DROP_CLIENT') {
         live.odoDrop = odo;
         live.kmBC = odo - live.odoPickup;
         live.fareBase = fare;
+        live.tipBase = tip;
+        live.payMethod = payMethod;
+        iniciarRastreoGps();
+        const tipTxt = tip > 0 ? ` + $${tip.toFixed(2)} propina` : '';
+        const payTxt = payMethod === 'bank' ? '💳 Transferencia' : '💵 Efectivo';
         document.getElementById('post-drop-info').innerHTML = `
-          Cobro registrado: <strong>$${fare.toFixed(2)} MXN</strong> • Tramo cliente: <strong>${live.kmBC.toFixed(1)} km</strong> (Acercamiento: ${live.kmAB.toFixed(1)} km)
+          Cobro: <strong>$${fare.toFixed(2)}${tipTxt}</strong> (${payTxt}) • Tramo cliente: <strong>${live.kmBC.toFixed(1)} km</strong>
         `;
         setPhase('POST_DROP', 'CLIENTE EN DESTINO (ELIGE ACCIÓN)');
         guardarEstado();
@@ -1434,27 +1835,28 @@
         const waitFee = (live.waitSeconds / 60) * 2.50;
         const returnFare = live.fareBase * 0.50;
         const totalCharged = live.fareBase + waitFee + returnFare;
-        cerrarServicioCompleto(totalCharged, '🔄 Viaje Redondo + Espera', odo, live.odoStart);
+        detenerRastreoGps();
+        cerrarServicioCompleto(totalCharged, '🔄 Viaje Redondo + Espera', odo, live.odoStart, live.tipBase, live.payMethod);
       }
       else if (action === 'ARRIVE_BASE') {
+        detenerRastreoGps();
         if (live.isEmptyTransfer) {
           live.kmCA = odo - live.odoStart;
-          cerrarServicioCompleto(0, '🚚 Traslado Vacío a Base ($0)', odo, live.odoStart);
+          cerrarServicioCompleto(0, '🚚 Traslado Vacío a Base ($0)', odo, live.odoStart, 0, 'cash');
         } else {
-          // Si hubo vuelta personal intermedia en zona, odoLastMark ya es el punto de salida de regreso
           const refRegreso = live.odoPersonalStart > 0 ? live.odoPersonalStart : live.odoDrop;
           live.kmCA = odo - refRegreso;
-          cerrarServicioCompleto(live.fareBase, '🚕 Servicio Completo Ida/Vuelta', odo, live.odoStart);
+          cerrarServicioCompleto(live.fareBase, '🚕 Servicio Completo Ida/Vuelta', odo, live.odoStart, live.tipBase, live.payMethod);
         }
       }
       else if (action === 'INTERCEPT_FROM_RETURN') {
         if (live.isEmptyTransfer) {
           live.kmCA = odo - live.odoStart;
-          cerrarServicioCompleto(0, '🚚 Traslado Vacío previo ($0)', odo, live.odoStart);
+          cerrarServicioCompleto(0, '🚚 Traslado Vacío previo ($0)', odo, live.odoStart, 0, 'cash');
         } else {
           const refRegreso = live.odoPersonalStart > 0 ? live.odoPersonalStart : live.odoDrop;
           live.kmCA = odo - refRegreso;
-          cerrarServicioCompleto(live.fareBase, '🚕 Servicio (Interceptó nuevo viaje)', odo, live.odoStart);
+          cerrarServicioCompleto(live.fareBase, '🚕 Servicio (Interceptó nuevo viaje)', odo, live.odoStart, live.tipBase, live.payMethod);
         }
         live.odoStart = odo;
         live.odoPickup = 0;
@@ -1462,9 +1864,10 @@
         live.odoPersonalStart = 0;
         live.kmAB = 0; live.kmBC = 0; live.kmCA = 0;
         live.secondsTotal = 0; live.waitSeconds = 0;
-        live.fareBase = 0;
+        live.fareBase = 0; live.tipBase = 0; live.payMethod = 'cash';
         live.isEmptyTransfer = false;
         live.hasPendingReturnTrip = false;
+        iniciarRastreoGps();
         setPhase('PICKUP', 'YENDO POR CLIENTE (A → B)');
         guardarEstado();
       }
@@ -1474,15 +1877,16 @@
           if (kmPers > 0) {
             registrarVueltaPersonalEnBitacora(kmPers, live.odoPersonalStart, odo);
           }
-          // Actualizamos punto de partida para el regreso vacío a base
           live.odoPersonalStart = odo;
           live.odoLastMark = odo;
           live.hasPendingReturnTrip = false;
+          iniciarRastreoGps();
           setPhase('RETURNING', 'REGRESANDO VACÍO A BASE');
           guardarEstado();
         } else {
           const kmPers = odo - live.odoStart;
           registrarVueltaPersonalEnBitacora(kmPers, live.odoStart, odo);
+          detenerRastreoGps();
           setPhase('IDLE', 'EN BASE (LISTO)');
           guardarEstado();
         }
@@ -1493,9 +1897,8 @@
           if (kmPers > 0) {
             registrarVueltaPersonalEnBitacora(kmPers, live.odoPersonalStart, odo);
           }
-          // Cerramos también el viaje previo en este punto donde interceptó otro cliente
           live.kmCA = 0;
-          cerrarServicioCompleto(live.fareBase, '🚕 Servicio (Cerrado tras vuelta en zona)', odo, live.odoStart);
+          cerrarServicioCompleto(live.fareBase, '🚕 Servicio (Cerrado tras vuelta en zona)', odo, live.odoStart, live.tipBase, live.payMethod);
         } else {
           const kmPers = odo - live.odoStart;
           if (kmPers > 0) {
@@ -1508,9 +1911,10 @@
         live.odoPersonalStart = 0;
         live.kmAB = 0; live.kmBC = 0; live.kmCA = 0;
         live.secondsTotal = 0; live.waitSeconds = 0;
-        live.fareBase = 0;
+        live.fareBase = 0; live.tipBase = 0; live.payMethod = 'cash';
         live.isEmptyTransfer = false;
         live.hasPendingReturnTrip = false;
+        iniciarRastreoGps();
         setPhase('PICKUP', 'YENDO POR CLIENTE (A → B)');
         guardarEstado();
       }
@@ -1554,12 +1958,14 @@
     }
 
     function iniciarRegresoCliente() {
+      iniciarRastreoGps();
       setPhase('RETURN_CLIENT', 'REGRESO CON CLIENTE (50% TARIFA)');
       guardarSesionEnCurso();
     }
 
     function iniciarRetornoBase() {
       live.odoPersonalStart = 0;
+      iniciarRastreoGps();
       setPhase('RETURNING', 'REGRESANDO VACÍO A BASE');
       guardarSesionEnCurso();
     }
@@ -1567,44 +1973,52 @@
     function iniciarPersonalEnZona() {
       live.odoPersonalStart = live.odoDrop;
       live.hasPendingReturnTrip = true;
+      iniciarRastreoGps();
       setPhase('PERSONAL', 'VUELTA PERSONAL EN ZONA (VIAJE ABIERTO)');
       guardarSesionEnCurso();
     }
 
     function quedarEnZona() {
       live.kmCA = 0;
-      cerrarServicioCompleto(live.fareBase, '🚕 Servicio (Cerrado en Zona)', live.odoDrop, live.odoStart);
+      detenerRastreoGps();
+      cerrarServicioCompleto(live.fareBase, '🚕 Servicio (Cerrado en Zona)', live.odoDrop, live.odoStart, live.tipBase, live.payMethod);
     }
 
-    // FÓRMULA DE BALANCE CERO: Gasolina + Taller + Comisión + Crédito === Total Cobrado (sin dinero volando)
-    function cerrarServicioCompleto(totalCobrado, tipoEtiqueta, odoFinal, odoInicioRef) {
+    // BALANCE CERO + PROPINA 100% PARA CHOFER + MÉTODO DE PAGO
+    function cerrarServicioCompleto(totalCobrado, tipoEtiqueta, odoFinal, odoInicioRef, tipAmount = 0, payMethod = 'cash') {
       const totalKm = live.kmAB + live.kmBC + live.kmCA;
       const gasCost = totalKm * (state.config.gasPrice / state.config.kml);
       const maintCost = totalKm * state.config.maintPerKm;
       const netFree = totalCobrado - gasCost - maintCost;
-      const comm = netFree * (state.config.commPct / 100);
-      const credit = netFree - comm;
+      const commBase = netFree * (state.config.commPct / 100);
+      const commTotal = commBase + tipAmount;
+      const credit = netFree - commBase;
 
       state.vaults.gas += gasCost;
       state.vaults.maint += maintCost;
-      state.vaults.comm += comm;
+      state.vaults.comm += commTotal;
       state.vaults.credit += credit;
 
       const mins = Math.round(live.secondsTotal / 60);
+      const tipTag = tipAmount > 0 ? ` • Propina $${tipAmount.toFixed(0)}` : '';
       state.history.unshift({
         date: new Date().toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }),
         timestamp: Date.now(),
-        type: `${tipoEtiqueta} (${mins} min)`,
+        type: `${tipoEtiqueta} (${mins} min)${tipTag}`,
         km: totalKm.toFixed(2),
         odoRange: `${odoInicioRef.toFixed(1)} → ${odoFinal.toFixed(1)}`,
         charged: totalCobrado.toFixed(2),
         gas: gasCost.toFixed(2),
         maint: maintCost.toFixed(2),
-        comm: comm.toFixed(2),
-        credit: credit.toFixed(2)
+        comm: commTotal.toFixed(2),
+        credit: credit.toFixed(2),
+        payMethod: payMethod,
+        tip: tipAmount.toFixed(2)
       });
 
       live.fareBase = 0;
+      live.tipBase = 0;
+      live.payMethod = 'cash';
       live.isEmptyTransfer = false;
       live.hasPendingReturnTrip = false;
       live.odoPersonalStart = 0;
@@ -1612,7 +2026,7 @@
       guardarEstado();
     }
 
-    function registrarVueltaPersonalEnBitacora(kmPers, odoIni, odoFin) {
+    function registrarVueltaPersonalEnBitacora(kmPers, odoIni, odoFin, customLabel = null) {
       const gasCost = kmPers * (state.config.gasPrice / state.config.kml);
       const maintCost = kmPers * state.config.maintPerKm;
       const totalDiscount = gasCost + maintCost;
@@ -1625,20 +2039,24 @@
       state.history.unshift({
         date: new Date().toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }),
         timestamp: Date.now(),
-        type: `🟣 Vuelta Personal (${mins} min • Descuento Comisión)`,
+        type: customLabel || `🟣 Vuelta Personal (${mins} min • Descuento Comisión)`,
         km: kmPers.toFixed(2),
         odoRange: `${odoIni.toFixed(1)} → ${odoFin.toFixed(1)}`,
         charged: '0.00',
         gas: gasCost.toFixed(2),
         maint: maintCost.toFixed(2),
         comm: (-totalDiscount).toFixed(2),
-        credit: '0.00'
+        credit: '0.00',
+        payMethod: 'cash',
+        tip: '0.00'
       });
     }
 
     function cancelarCiclo() {
       if (confirm('¿Cancelar el movimiento actual sin guardar?')) {
+        detenerRastreoGps();
         live.fareBase = 0;
+        live.tipBase = 0;
         live.isEmptyTransfer = false;
         live.hasPendingReturnTrip = false;
         live.odoPersonalStart = 0;
@@ -1656,6 +2074,8 @@
       document.getElementById('edit-log-type').value = item.type;
       document.getElementById('edit-log-km').value = parseFloat(item.km) || 0;
       document.getElementById('edit-log-odo').value = item.odoRange || '';
+      document.getElementById('edit-log-tip').value = parseFloat(item.tip) || 0;
+      document.getElementById('edit-log-pay').value = item.payMethod || 'cash';
 
       const esGasolina = String(item.type).includes('⛽') || (parseFloat(item.gas) < 0 && parseFloat(item.charged) === 0);
       const esTaller = String(item.type).includes('🔧') || (parseFloat(item.maint) < 0 && parseFloat(item.charged) === 0);
@@ -1679,40 +2099,22 @@
       document.getElementById('edit-log-modal').classList.add('hidden');
     }
 
-    function calcularRepartoMovimiento(item, nuevoTipo, nuevoMonto, nuevosKm) {
+    function calcularRepartoMovimiento(item, nuevoTipo, nuevoMonto, nuevosKm, nuevaPropina = 0) {
       const esVueltaPersonal = String(nuevoTipo).includes('Vuelta Personal') || String(nuevoTipo).includes('🟣');
       const esGasolina = String(nuevoTipo).includes('⛽') || (parseFloat(item.gas) < 0 && parseFloat(item.charged) === 0);
       const esTaller = String(nuevoTipo).includes('🔧') || (parseFloat(item.maint) < 0 && parseFloat(item.charged) === 0);
       const esPagoCredito = String(nuevoTipo).includes('🏦 Pago Mensualidad');
 
       if (esPagoCredito) {
-        return {
-          charged: '0.00',
-          gas: '0.00',
-          maint: '0.00',
-          comm: '0.00',
-          credit: item.credit
-        };
+        return { charged: '0.00', gas: '0.00', maint: '0.00', comm: '0.00', credit: item.credit };
       }
 
       if (esGasolina) {
-        return {
-          charged: '0.00',
-          gas: (-Math.abs(nuevoMonto)).toFixed(2),
-          maint: '0.00',
-          comm: '0.00',
-          credit: '0.00'
-        };
+        return { charged: '0.00', gas: (-Math.abs(nuevoMonto)).toFixed(2), maint: '0.00', comm: '0.00', credit: '0.00' };
       }
 
       if (esTaller) {
-        return {
-          charged: '0.00',
-          gas: '0.00',
-          maint: (-Math.abs(nuevoMonto)).toFixed(2),
-          comm: '0.00',
-          credit: '0.00'
-        };
+        return { charged: '0.00', gas: '0.00', maint: (-Math.abs(nuevoMonto)).toFixed(2), comm: '0.00', credit: '0.00' };
       }
 
       const gasCost = nuevosKm * (state.config.gasPrice / state.config.kml);
@@ -1730,14 +2132,15 @@
       }
 
       const netFree = nuevoMonto - gasCost - maintCost;
-      const comm = netFree * (state.config.commPct / 100);
-      const credit = netFree - comm;
+      const commBase = netFree * (state.config.commPct / 100);
+      const commTotal = commBase + nuevaPropina;
+      const credit = netFree - commBase;
 
       return {
         charged: nuevoMonto.toFixed(2),
         gas: gasCost.toFixed(2),
         maint: maintCost.toFixed(2),
-        comm: comm.toFixed(2),
+        comm: commTotal.toFixed(2),
         credit: credit.toFixed(2)
       };
     }
@@ -1750,8 +2153,9 @@
       const nuevoTipo = document.getElementById('edit-log-type').value;
       const nuevoMonto = parseFloat(document.getElementById('edit-log-charged').value) || 0;
       const nuevosKm = parseFloat(document.getElementById('edit-log-km').value) || 0;
+      const nuevaPropina = parseFloat(document.getElementById('edit-log-tip').value) || 0;
 
-      const calc = calcularRepartoMovimiento(item, nuevoTipo, nuevoMonto, nuevosKm);
+      const calc = calcularRepartoMovimiento(item, nuevoTipo, nuevoMonto, nuevosKm, nuevaPropina);
       document.getElementById('edit-log-preview').innerHTML = `
         Nuevo reparto: ⛽ $${calc.gas} | 🔧 $${calc.maint}<br>
         👨‍✈️ Comisión: <strong>$${calc.comm}</strong> | 🏦 Crédito: <strong>$${calc.credit}</strong>
@@ -1766,6 +2170,8 @@
       const nuevoTipo = document.getElementById('edit-log-type').value.trim() || item.type;
       const nuevoMonto = parseFloat(document.getElementById('edit-log-charged').value);
       const nuevosKm = parseFloat(document.getElementById('edit-log-km').value);
+      const nuevaPropina = parseFloat(document.getElementById('edit-log-tip').value) || 0;
+      const nuevoPago = document.getElementById('edit-log-pay').value;
       const nuevoOdo = document.getElementById('edit-log-odo').value.trim();
 
       if (isNaN(nuevoMonto) || nuevoMonto < 0 || isNaN(nuevosKm) || nuevosKm < 0) {
@@ -1778,7 +2184,7 @@
       state.vaults.comm -= (parseFloat(item.comm) || 0);
       state.vaults.credit -= (parseFloat(item.credit) || 0);
 
-      const nuevoReparto = calcularRepartoMovimiento(item, nuevoTipo, nuevoMonto, nuevosKm);
+      const nuevoReparto = calcularRepartoMovimiento(item, nuevoTipo, nuevoMonto, nuevosKm, nuevaPropina);
       state.vaults.gas += parseFloat(nuevoReparto.gas);
       state.vaults.maint += parseFloat(nuevoReparto.maint);
       state.vaults.comm += parseFloat(nuevoReparto.comm);
@@ -1793,7 +2199,9 @@
         gas: nuevoReparto.gas,
         maint: nuevoReparto.maint,
         comm: nuevoReparto.comm,
-        credit: nuevoReparto.credit
+        credit: nuevoReparto.credit,
+        tip: nuevaPropina.toFixed(2),
+        payMethod: nuevoPago
       };
 
       cerrarModalEdicionLog();
@@ -1832,10 +2240,10 @@
 
       if (p1Activo && !p2Activo) {
         meta = l.loan1Monthly;
-        etiqueta = 'Meta Diciembre (Solo Préstamo 1)';
+        etiqueta = 'Meta Mensual (Solo Préstamo 1)';
       } else if (p1Activo && p2Activo) {
         meta = l.loan1Monthly + l.loan2Monthly;
-        etiqueta = `Meta Mes (Préstamo 1 + Préstamo 2)`;
+        etiqueta = 'Meta Mes (Préstamo 1 + Préstamo 2)';
       } else if (!p1Activo && p2Activo) {
         meta = l.loan2Monthly;
         etiqueta = 'Meta Mensual (Solo Préstamo 2)';
@@ -1871,7 +2279,9 @@
         gas: '0.00',
         maint: '0.00',
         comm: '0.00',
-        credit: (-meta).toFixed(2)
+        credit: (-meta).toFixed(2),
+        payMethod: 'bank',
+        tip: '0.00'
       });
 
       guardarEstado();
@@ -1953,13 +2363,15 @@
         gas: (-pesos).toFixed(2),
         maint: '0.00',
         comm: '0.00',
-        credit: '0.00'
+        credit: '0.00',
+        payMethod: 'cash',
+        tip: '0.00'
       });
 
       document.getElementById('fuel-pesos').value = '';
       document.getElementById('fuel-liters').value = '';
       guardarEstado();
-      alert('Carga registrada localmente. Si no tienes Wi-Fi ahorita, se subirá a la nube en cuanto te conectes.');
+      alert('Carga registrada y descontada de Caja Gasolina.');
     }
 
     function registrarMantenimiento() {
@@ -1980,7 +2392,9 @@
         gas: '0.00',
         maint: (-cost).toFixed(2),
         comm: '0.00',
-        credit: '0.00'
+        credit: '0.00',
+        payMethod: 'cash',
+        tip: '0.00'
       });
       document.getElementById('maint-desc').value = '';
       document.getElementById('maint-cost').value = '';
@@ -2040,8 +2454,8 @@
     }
 
     function guardarConfig() {
-      state.config.gasPrice = parseFloat(document.getElementById('cfg-gas-price').value) || 23.75;
-      state.config.kml = parseFloat(document.getElementById('cfg-kml').value) || 20;
+      state.config.gasPrice = parseFloat(document.getElementById('cfg-gas-price').value) || 23.99;
+      state.config.kml = parseFloat(document.getElementById('cfg-kml').value) || 21.65;
       state.config.maintPerKm = parseFloat(document.getElementById('cfg-maint-km').value) || 0.90;
       state.config.commPct = parseFloat(document.getElementById('cfg-comm-pct').value) || 45;
       state.config.firebaseUrl = document.getElementById('cfg-firebase-url').value.trim().replace(/\/$/, '');
@@ -2139,10 +2553,17 @@
       }
     }, 15000);
 
+    function cambiarFiltroBitacora(filter, el) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      actualizarUI();
+    }
+
     function exportarCSV() {
-      let csv = 'Fecha,Tipo,Km,Odometro,Cobrado,Gasolina,Taller,Comision,Credito\n';
+      let csv = 'Fecha,Tipo,Km,Odometro,Cobrado,Propina,MetodoPago,Gasolina,Taller,Comision,Credito\n';
       state.history.forEach(h => {
-        csv += `"${h.date}","${h.type}",${h.km},"${h.odoRange}",${h.charged},${h.gas},${h.maint},${h.comm},${h.credit}\n`;
+        csv += `"${h.date}","${h.type}",${h.km},"${h.odoRange}",${h.charged},${h.tip || '0.00'},"${h.payMethod || 'cash'}",${h.gas},${h.maint},${h.comm},${h.credit}\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
@@ -2152,7 +2573,7 @@
     }
 
     function reiniciarTodo() {
-      if (confirm('¿Restaurar al corte base real de hoy (ODO 53,624 km)?')) {
+      if (confirm('¿Restaurar al respaldo completo del 5 de Diciembre (83 movimientos • ODO 55,785.0 km)?')) {
         const currentFirebase = state.config.firebaseUrl;
         state = obtenerEstadoBaseReal();
         state.config.firebaseUrl = currentFirebase;
@@ -2167,12 +2588,19 @@
       document.getElementById('fuel-odo').value = state.odometer.toFixed(1);
       actualizarResumenTramosUI();
 
-      const { gananciaHoy, viajesHoy, gananciaSemana, viajesSemana, rangoSemanaTexto } = calcularGananciasDiaYSemana();
-      document.getElementById('week-range-badge').textContent = rangoSemanaTexto;
-      document.getElementById('earn-today').textContent = '$' + gananciaHoy.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('earn-today-sub').textContent = `${viajesHoy} ${viajesHoy === 1 ? 'servicio hoy' : 'servicios hoy'}`;
-      document.getElementById('earn-week').textContent = '$' + gananciaSemana.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('earn-week-sub').textContent = `${viajesSemana} ${viajesSemana === 1 ? 'servicio' : 'servicios'} • Corte Dom`;
+      const m = calcularMetricasOperativas();
+      document.getElementById('week-range-badge').textContent = m.rangoSemanaTexto;
+      document.getElementById('earn-today').textContent = '$' + m.gananciaHoy.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('earn-today-sub').textContent = `${m.viajesHoy} ${m.viajesHoy === 1 ? 'servicio hoy' : 'servicios hoy'}`;
+      document.getElementById('earn-week').textContent = '$' + m.gananciaSemana.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('earn-week-sub').textContent = `${m.viajesSemana} ${m.viajesSemana === 1 ? 'servicio' : 'servicios'} • Corte Dom`;
+
+      document.getElementById('cash-today').textContent = '$' + m.efectivoHoy.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('bank-today').textContent = '$' + m.bancoHoy.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      document.getElementById('stat-rev-km').textContent = '$' + m.revKm.toFixed(2);
+      document.getElementById('stat-cost-km').textContent = '$' + m.costKm.toFixed(2);
+      document.getElementById('stat-net-km').textContent = '$' + m.netKm.toFixed(2);
 
       document.getElementById('v-gas').textContent = '$' + state.vaults.gas.toFixed(2);
       document.getElementById('v-maint').textContent = '$' + state.vaults.maint.toFixed(2);
@@ -2226,28 +2654,53 @@
         `;
       });
 
+      const ahora = new Date();
+      const inicioHoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate(), 0, 0, 0, 0);
+      const inicioAyer = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() - 1, 0, 0, 0, 0);
+      const diaSem = ahora.getDay();
+      const diffLun = diaSem === 0 ? -6 : 1 - diaSem;
+      const inicioSemana = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + diffLun, 0, 0, 0, 0);
+
+      const filtrados = state.history.map((h, originalIdx) => ({ h, originalIdx })).filter(({ h }) => {
+        if (currentFilter === 'ALL') return true;
+        if (currentFilter === 'SERVICES') return parseFloat(h.charged) > 0;
+        const f = obtenerFechaMovimiento(h);
+        if (!f) return true;
+        if (currentFilter === 'TODAY') return f >= inicioHoy;
+        if (currentFilter === 'YESTERDAY') return f >= inicioAyer && f < inicioHoy;
+        if (currentFilter === 'WEEK') return f >= inicioSemana;
+        return true;
+      });
+
+      document.getElementById('history-count-label').textContent = `${filtrados.length}/${state.history.length}`;
+
       const hList = document.getElementById('history-list');
-      if (state.history.length === 0) {
-        hList.innerHTML = '<div style="color:var(--text-muted); font-size:12px;">Sin movimientos registrados aún.</div>';
+      if (filtrados.length === 0) {
+        hList.innerHTML = '<div style="color:var(--text-muted); font-size:12px;">Sin movimientos en este filtro.</div>';
       } else {
-        hList.innerHTML = state.history.map((h, idx) => `
-          <div class="log-item">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-              <strong>${h.type}</strong>
-              <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                <span style="color:var(--emerald); font-weight:700;">$${h.charged}</span>
-                <button class="mini-btn bg-blue" style="padding:3px 7px; font-size:11px;" onclick="abrirModalEdicionLog(${idx})" title="Editar registro">✏️</button>
-                <button class="mini-btn bg-red" style="padding:3px 7px; font-size:11px;" onclick="eliminarRegistroBitacora(${idx})" title="Eliminar registro">🗑️</button>
+        hList.innerHTML = filtrados.map(({ h, originalIdx }) => {
+          const payBadge = parseFloat(h.charged) > 0
+            ? (h.payMethod === 'bank' ? '<span class="pay-badge pay-bank">💳 Transf</span>' : '<span class="pay-badge pay-cash">💵 Efectivo</span>')
+            : '';
+          return `
+            <div class="log-item">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <strong>${h.type}${payBadge}</strong>
+                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                  <span style="color:var(--emerald); font-weight:700;">$${h.charged}</span>
+                  <button class="mini-btn bg-blue" style="padding:3px 7px; font-size:11px;" onclick="abrirModalEdicionLog(${originalIdx})" title="Editar registro">✏️</button>
+                  <button class="mini-btn bg-red" style="padding:3px 7px; font-size:11px;" onclick="eliminarRegistroBitacora(${originalIdx})" title="Eliminar registro">🗑️</button>
+                </div>
+              </div>
+              <div style="font-size:11px; color:var(--text-muted); margin:3px 0;">
+                ${h.date} • ${h.km} km (ODO: ${h.odoRange})
+              </div>
+              <div style="font-size:11px;">
+                ⛽ $${h.gas} | 🔧 $${h.maint} | 👨‍✈️ $${h.comm} | 🏦 $${h.credit}
               </div>
             </div>
-            <div style="font-size:11px; color:var(--text-muted); margin:3px 0;">
-              ${h.date} • ${h.km} km (ODO: ${h.odoRange})
-            </div>
-            <div style="font-size:11px;">
-              ⛽ $${h.gas} | 🔧 $${h.maint} | 👨‍✈️ $${h.comm} | 🏦 $${h.credit}
-            </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
     }
 
