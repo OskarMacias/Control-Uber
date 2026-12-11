@@ -646,7 +646,7 @@
           </div>
           <button class="btn-action bg-amber" onclick="iniciarEsperaRedondo()">
             <span>⏳ Esperar Cliente (Viaje Redondo)</span>
-            <span class="btn-sub">Suma $2.50/min espera + 50% tarifa de regreso</span>
+            <span class="btn-sub">Suma $2.50/min espera + tarifa de regreso ajustable</span>
           </button>
           <button class="btn-action bg-blue" onclick="iniciarRetornoBase()">
             <span>🏠 Regresar Vacío a Base</span>
@@ -665,12 +665,13 @@
         <!-- FASE 4: ESPERANDO CLIENTE -->
         <div id="controls-waiting" class="hidden">
           <div style="text-align:center; padding:10px; background:var(--bg-input); border-radius:10px; margin-bottom:10px;">
-            <div style="font-size:12px; color:var(--amber);">Tiempo de espera acumulado:</div>
+            <div style="font-size:12px; color:var(--amber);">Tiempo de espera acumulado (<span id="wait-clock-live">00:00</span>):</div>
             <div style="font-size:22px; font-weight:800;" id="wait-fee-live">$0.00 MXN</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Al cerrar el viaje podrás elegir si cobrarlo o perdonarlo</div>
           </div>
           <button class="btn-action bg-emerald" onclick="iniciarRegresoCliente()">
-            <span>🔄 Iniciar Regreso con Cliente (50% tarifa)</span>
-            <span class="btn-sub">Parte desde este mismo ODO de regreso</span>
+            <span>🔄 Iniciar Regreso con Cliente</span>
+            <span class="btn-sub">Parte desde este mismo ODO (al final eliges 50%, 100% o monto)</span>
           </button>
         </div>
 
@@ -678,7 +679,7 @@
         <div id="controls-return-client" class="hidden">
           <button class="btn-action bg-emerald" onclick="accionFinalizarViajeRedondo()">
             <span>🏁 Dejé al Cliente (Finalizar Viaje Redondo)</span>
-            <span class="btn-sub">Pide ODO final, suma espera + regreso y reparte</span>
+            <span class="btn-sub">Elige 50% o 100% regreso, si cobras espera y propina</span>
           </button>
         </div>
 
@@ -1016,6 +1017,41 @@
         </select>
       </div>
 
+      <!-- AJUSTES DE VIAJE REDONDO (50% / 100% Y ESPERA OPCIONAL) -->
+      <div id="modal-round-section" class="hidden" style="background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.35); border-radius:12px; padding:11px; margin-bottom:12px;">
+        <div style="font-size:12px; font-weight:700; color:#93c5fd; margin-bottom:8px;">🔄 Ajuste de Viaje Redondo</div>
+        <div class="form-group" style="margin-bottom:8px;">
+          <label>Tarifa de Regreso</label>
+          <div class="pay-toggle-row">
+            <button type="button" class="pay-opt-btn selected-bank" id="btn-ret-50" onclick="seleccionarTipoRegreso('50')">50% Regreso</button>
+            <button type="button" class="pay-opt-btn" id="btn-ret-100" onclick="seleccionarTipoRegreso('100')">100% Completo</button>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:8px;">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:#f9fafb; margin-bottom:0;">
+            <input type="checkbox" id="modal-charge-wait" checked style="width:18px; height:18px;" onchange="recalcularTotalRedondoModal()">
+            <span id="modal-wait-label">Cobrar tiempo de espera (+$0.00)</span>
+          </label>
+        </div>
+        <div class="row-2">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Total Final Cobrado ($)</label>
+            <input type="number" id="modal-round-total-input" step="5" inputmode="decimal" oninput="actualizarVistaPreviaModal()">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Propina Extra ($)</label>
+            <input type="number" id="modal-round-tip-input" placeholder="0" step="5" inputmode="decimal" oninput="actualizarVistaPreviaModal()">
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:8px; margin-bottom:0;">
+          <label>Método de Pago</label>
+          <div class="pay-toggle-row">
+            <button type="button" class="pay-opt-btn selected-cash" id="btn-rpay-cash" onclick="seleccionarMetodoPago('cash')">💵 Efectivo</button>
+            <button type="button" class="pay-opt-btn" id="btn-rpay-bank" onclick="seleccionarMetodoPago('bank')">💳 Transferencia</button>
+          </div>
+        </div>
+      </div>
+
       <div id="modal-fare-section" class="hidden">
         <div class="form-group">
           <label>Tarifa Fija Rápida (Opcional)</label>
@@ -1202,9 +1238,11 @@
       action: null,
       refOdo: 0,
       askFare: false,
+      isRoundTrip: false,
       allowEqualOdo: true,
       checkStartGap: false,
-      payMethod: 'cash'
+      payMethod: 'cash',
+      returnMode: '50'
     };
 
     // GPS EN SEGUNDO PLANO DURANTE TRAMOS ACTIVOS
@@ -1303,10 +1341,18 @@
         TRIP: 'CON CLIENTE EN RUTA (B → C)',
         POST_DROP: 'CLIENTE EN DESTINO (ELIGE ACCIÓN)',
         WAITING: 'ESPERANDO CLIENTE ($2.50/MIN)',
-        RETURN_CLIENT: 'REGRESO CON CLIENTE (50% TARIFA)',
+        RETURN_CLIENT: 'REGRESO CON CLIENTE (VIAJE REDONDO)',
         RETURNING: live.isEmptyTransfer ? 'TRASLADO VACÍO EN CURSO ($0)' : 'REGRESANDO VACÍO A BASE',
         PERSONAL: live.hasPendingReturnTrip ? 'VUELTA PERSONAL EN ZONA (VIAJE ABIERTO)' : 'VUELTA PERSONAL EN CURSO'
       };
+      if (live.phase === 'WAITING' && live.waitSeconds > 0) {
+        const wMins = String(Math.floor(live.waitSeconds / 60)).padStart(2, '0');
+        const wSecs = String(live.waitSeconds % 60).padStart(2, '0');
+        const wClock = document.getElementById('wait-clock-live');
+        if (wClock) wClock.textContent = `${wMins}:${wSecs}`;
+        const waitFee = (live.waitSeconds / 60) * 2.50;
+        document.getElementById('wait-fee-live').textContent = '$' + waitFee.toFixed(2) + ' MXN';
+      }
       setPhase(live.phase, badges[live.phase] || 'EN CURSO');
     }
 
@@ -1425,6 +1471,10 @@
 
         if (live.phase === 'WAITING') {
           live.waitSeconds++;
+          const wMins = String(Math.floor(live.waitSeconds / 60)).padStart(2, '0');
+          const wSecs = String(live.waitSeconds % 60).padStart(2, '0');
+          const wClock = document.getElementById('wait-clock-live');
+          if (wClock) wClock.textContent = `${wMins}:${wSecs}`;
           const waitFee = (live.waitSeconds / 60) * 2.50;
           document.getElementById('wait-fee-live').textContent = '$' + waitFee.toFixed(2) + ' MXN';
         }
@@ -1434,8 +1484,8 @@
       }
     }, 1000);
 
-    function abrirModalOdo({ action, title, desc, refOdo, defaultOdo, askFare = false, allowEqualOdo = true, checkStartGap = false }) {
-      modalContext = { action, refOdo, askFare, allowEqualOdo, checkStartGap, payMethod: 'cash' };
+    function abrirModalOdo({ action, title, desc, refOdo, defaultOdo, askFare = false, isRoundTrip = false, allowEqualOdo = true, checkStartGap = false }) {
+      modalContext = { action, refOdo, askFare, isRoundTrip, allowEqualOdo, checkStartGap, payMethod: live.payMethod || 'cash', returnMode: '50' };
       document.getElementById('modal-title').textContent = title;
       document.getElementById('modal-desc').textContent = desc;
       document.getElementById('modal-odo-input').value = defaultOdo !== undefined ? defaultOdo : refOdo;
@@ -1446,6 +1496,21 @@
         gpsBtn.textContent = `🛰️ Sumar +${live.gpsKmTramo.toFixed(1)} km medidos por GPS`;
       } else {
         gpsBtn.textContent = `🛰️ Medir distancia actual con GPS`;
+      }
+
+      const roundSec = document.getElementById('modal-round-section');
+      if (isRoundTrip) {
+        roundSec.classList.remove('hidden');
+        const waitMins = Math.floor(live.waitSeconds / 60);
+        const waitSecs = live.waitSeconds % 60;
+        const waitFee = (live.waitSeconds / 60) * 2.50;
+        document.getElementById('modal-wait-label').textContent = `Cobrar tiempo de espera (${waitMins}m ${waitSecs}s • +$${waitFee.toFixed(2)})`;
+        document.getElementById('modal-charge-wait').checked = true;
+        document.getElementById('modal-round-tip-input').value = live.tipBase > 0 ? live.tipBase : '';
+        seleccionarTipoRegreso('50');
+        seleccionarMetodoPago(live.payMethod || 'cash');
+      } else {
+        roundSec.classList.add('hidden');
       }
 
       const fareSec = document.getElementById('modal-fare-section');
@@ -1472,6 +1537,23 @@
       }, 100);
     }
 
+    function seleccionarTipoRegreso(mode) {
+      modalContext.returnMode = mode;
+      document.getElementById('btn-ret-50').className = mode === '50' ? 'pay-opt-btn selected-bank' : 'pay-opt-btn';
+      document.getElementById('btn-ret-100').className = mode === '100' ? 'pay-opt-btn selected-bank' : 'pay-opt-btn';
+      recalcularTotalRedondoModal();
+    }
+
+    function recalcularTotalRedondoModal() {
+      const base = parseFloat(live.fareBase) || 0;
+      const returnPart = modalContext.returnMode === '100' ? base : (base * 0.50);
+      const includeWait = document.getElementById('modal-charge-wait').checked;
+      const waitFee = includeWait ? ((live.waitSeconds / 60) * 2.50) : 0;
+      const total = base + returnPart + waitFee;
+      document.getElementById('modal-round-total-input').value = total.toFixed(2);
+      actualizarVistaPreviaModal();
+    }
+
     function sumarKmModal(kmToAdd) {
       const inp = document.getElementById('modal-odo-input');
       const cur = parseFloat(inp.value) || modalContext.refOdo;
@@ -1495,10 +1577,14 @@
 
     function seleccionarMetodoPago(method) {
       modalContext.payMethod = method;
-      const btnCash = document.getElementById('btn-pay-cash');
-      const btnBank = document.getElementById('btn-pay-bank');
-      btnCash.className = method === 'cash' ? 'pay-opt-btn selected-cash' : 'pay-opt-btn';
-      btnBank.className = method === 'bank' ? 'pay-opt-btn selected-bank' : 'pay-opt-btn';
+      ['btn-pay-cash', 'btn-rpay-cash'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.className = method === 'cash' ? 'pay-opt-btn selected-cash' : 'pay-opt-btn';
+      });
+      ['btn-pay-bank', 'btn-rpay-bank'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.className = method === 'bank' ? 'pay-opt-btn selected-bank' : 'pay-opt-btn';
+      });
     }
 
     function cerrarModal() {
@@ -1551,6 +1637,15 @@
         const net = fare - autoCost;
         const comm = (net * (state.config.commPct / 100)) + tip;
         txt += `<br>Distancia: <strong>${totalKmEst.toFixed(1)} km</strong> | Tu ganancia libre (con propina): <strong>$${comm.toFixed(2)}</strong>`;
+      } else if (modalContext.isRoundTrip) {
+        const totalRound = parseFloat(document.getElementById('modal-round-total-input').value) || 0;
+        const tipRound = parseFloat(document.getElementById('modal-round-tip-input').value) || 0;
+        const totalKmRound = (live.kmAB || 0) + (live.kmBC || 0) + diff;
+        const costPerKm = (state.config.gasPrice / state.config.kml) + state.config.maintPerKm;
+        const autoCost = totalKmRound * costPerKm;
+        const net = totalRound - autoCost;
+        const comm = (net * (state.config.commPct / 100)) + tipRound;
+        txt += `<br>Distancia total ida/vuelta: <strong>${totalKmRound.toFixed(1)} km</strong> | Tu ganancia libre: <strong>$${comm.toFixed(2)}</strong>`;
       }
       hint.innerHTML = txt;
     }
@@ -1572,6 +1667,15 @@
         const rawFare = document.getElementById('modal-fare-input').value.trim();
         fareVal = rawFare === '' ? 0 : parseFloat(rawFare);
         const rawTip = document.getElementById('modal-tip-input').value.trim();
+        tipVal = rawTip === '' ? 0 : parseFloat(rawTip);
+        if (isNaN(fareVal) || fareVal < 0 || isNaN(tipVal) || tipVal < 0) {
+          alert('Ingresa montos válidos (0 o mayor).');
+          return;
+        }
+      } else if (modalContext.isRoundTrip) {
+        const rawTotal = document.getElementById('modal-round-total-input').value.trim();
+        fareVal = rawTotal === '' ? 0 : parseFloat(rawTotal);
+        const rawTip = document.getElementById('modal-round-tip-input').value.trim();
         tipVal = rawTip === '' ? 0 : parseFloat(rawTip);
         if (isNaN(fareVal) || fareVal < 0 || isNaN(tipVal) || tipVal < 0) {
           alert('Ingresa montos válidos (0 o mayor).');
@@ -1698,9 +1802,10 @@
       abrirModalOdo({
         action: 'FINISH_ROUND_TRIP',
         title: '🏁 Finalizar Viaje Redondo',
-        desc: `Saliste de regreso en ${live.odoDrop.toFixed(1)} km. Pon el odómetro final al dejar al cliente:`,
+        desc: `Saliste de regreso en ${live.odoDrop.toFixed(1)} km (Ida base: $${(live.fareBase || 0).toFixed(2)}). Ajusta regreso, espera y ODO final:`,
         refOdo: live.odoDrop,
-        defaultOdo: live.odoDrop
+        defaultOdo: live.odoDrop,
+        isRoundTrip: true
       });
     }
 
@@ -1832,11 +1937,9 @@
       else if (action === 'FINISH_ROUND_TRIP') {
         const kmRegreso = odo - live.odoDrop;
         live.kmCA = kmRegreso;
-        const waitFee = (live.waitSeconds / 60) * 2.50;
-        const returnFare = live.fareBase * 0.50;
-        const totalCharged = live.fareBase + waitFee + returnFare;
+        const etiqueta = live.waitSeconds > 0 ? '🔄 Viaje Redondo + Espera' : '🔄 Viaje Redondo';
         detenerRastreoGps();
-        cerrarServicioCompleto(totalCharged, '🔄 Viaje Redondo + Espera', odo, live.odoStart, live.tipBase, live.payMethod);
+        cerrarServicioCompleto(fare, etiqueta, odo, live.odoStart, tip, payMethod);
       }
       else if (action === 'ARRIVE_BASE') {
         detenerRastreoGps();
@@ -1959,7 +2062,7 @@
 
     function iniciarRegresoCliente() {
       iniciarRastreoGps();
-      setPhase('RETURN_CLIENT', 'REGRESO CON CLIENTE (50% TARIFA)');
+      setPhase('RETURN_CLIENT', 'REGRESO CON CLIENTE (VIAJE REDONDO)');
       guardarSesionEnCurso();
     }
 
