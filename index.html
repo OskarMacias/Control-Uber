@@ -184,6 +184,64 @@
       text-align: center;
     }
 
+    .earn-box.clickable-box {
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .earn-box.clickable-box:active {
+      transform: scale(0.97);
+      background: rgba(16, 185, 129, 0.16);
+    }
+
+    .week-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+
+    .week-nav-btn {
+      background: #374151;
+      color: #f9fafb;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .week-nav-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .week-day-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .week-day-row.is-today {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.10);
+    }
+
+    .week-day-row.is-empty {
+      opacity: 0.55;
+    }
+
     .earn-box.blue-box {
       background: rgba(59, 130, 246, 0.08);
       border-color: rgba(59, 130, 246, 0.35);
@@ -646,7 +704,7 @@
           </div>
           <button class="btn-action bg-amber" onclick="iniciarEsperaRedondo()">
             <span>⏳ Esperar Cliente (Viaje Redondo)</span>
-            <span class="btn-sub">Suma $2.50/min espera + tarifa de regreso ajustable</span>
+            <span class="btn-sub">Suma $2.50/min espera + 50% tarifa de regreso</span>
           </button>
           <button class="btn-action bg-blue" onclick="iniciarRetornoBase()">
             <span>🏠 Regresar Vacío a Base</span>
@@ -721,10 +779,10 @@
             <div class="earn-val" id="earn-today">$0.00</div>
             <div class="earn-sub" id="earn-today-sub">0 servicios hoy</div>
           </div>
-          <div class="earn-box">
-            <div class="earn-label">Semana (Lun – Dom)</div>
+          <div class="earn-box clickable-box" onclick="abrirModalDesgloseSemanal()" title="Toca para ver el desglose por día">
+            <div class="earn-label">Semana (Lun – Dom) 📅</div>
             <div class="earn-val" id="earn-week">$0.00</div>
-            <div class="earn-sub" id="earn-week-sub">Corte al domingo</div>
+            <div class="earn-sub" id="earn-week-sub">Corte al domingo • Ver días</div>
           </div>
         </div>
 
@@ -1017,7 +1075,6 @@
         </select>
       </div>
 
-      <!-- AJUSTES DE VIAJE REDONDO (50% / 100% Y ESPERA OPCIONAL) -->
       <div id="modal-round-section" class="hidden" style="background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.35); border-radius:12px; padding:11px; margin-bottom:12px;">
         <div style="font-size:12px; font-weight:700; color:#93c5fd; margin-bottom:8px;">🔄 Ajuste de Viaje Redondo</div>
         <div class="form-group" style="margin-bottom:8px;">
@@ -1142,6 +1199,32 @@
     </div>
   </div>
 
+  <!-- MODAL DESGLOSE DIARIO POR SEMANA -->
+  <div id="weekly-breakdown-modal" class="modal-backdrop hidden" onclick="if(event.target===this) cerrarModalDesgloseSemanal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <div class="modal-title" style="margin:0;">📅 Ganancias por Día</div>
+        <button class="week-nav-btn" style="padding:4px 10px;" onclick="cerrarModalDesgloseSemanal()">✕</button>
+      </div>
+      <div class="modal-desc" style="margin-bottom:10px;">Desglose diario de ganancia libre, efectivo y transferencias.</div>
+
+      <div class="week-nav-bar">
+        <button class="week-nav-btn" onclick="cambiarSemanaModal(-1)">◀ Ant.</button>
+        <div style="text-align:center;">
+          <div id="modal-week-label" style="font-size:13px; font-weight:800; color:#34d399;">Lun – Dom</div>
+          <div id="modal-week-total-sub" style="font-size:11px; color:#9ca3af;">Total semana: $0.00</div>
+        </div>
+        <button class="week-nav-btn" id="btn-next-week" onclick="cambiarSemanaModal(1)">Sig. ▶</button>
+      </div>
+
+      <div id="weekly-days-list" style="max-height:54vh; overflow-y:auto; padding-right:2px;"></div>
+
+      <div class="modal-btns" style="margin-top:12px;">
+        <button class="btn-action bg-slate" style="padding:12px; font-size:14px; margin:0; width:100%;" onclick="cerrarModalDesgloseSemanal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- NAVEGACIÓN INFERIOR MÓVIL -->
   <nav class="bottom-nav">
     <button class="nav-item active" onclick="cambiarTab('ruta', this)">
@@ -1238,11 +1321,9 @@
       action: null,
       refOdo: 0,
       askFare: false,
-      isRoundTrip: false,
       allowEqualOdo: true,
       checkStartGap: false,
-      payMethod: 'cash',
-      returnMode: '50'
+      payMethod: 'cash'
     };
 
     // GPS EN SEGUNDO PLANO DURANTE TRAMOS ACTIVOS
@@ -1459,6 +1540,125 @@
         costKm,
         netKm
       };
+    }
+
+    let modalWeekOffset = 0;
+
+    function abrirModalDesgloseSemanal() {
+      modalWeekOffset = 0;
+      renderizarModalDesgloseSemanal();
+      document.getElementById('weekly-breakdown-modal').classList.remove('hidden');
+    }
+
+    function cerrarModalDesgloseSemanal() {
+      document.getElementById('weekly-breakdown-modal').classList.add('hidden');
+    }
+
+    function cambiarSemanaModal(delta) {
+      if (modalWeekOffset + delta > 0) return;
+      modalWeekOffset += delta;
+      renderizarModalDesgloseSemanal();
+    }
+
+    function renderizarModalDesgloseSemanal() {
+      const ahora = new Date();
+      const inicioHoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate(), 0, 0, 0, 0);
+
+      const diaSemana = ahora.getDay();
+      const diffLunes = (diaSemana === 0 ? -6 : 1 - diaSemana) + (modalWeekOffset * 7);
+      const inicioLunes = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + diffLunes, 0, 0, 0, 0);
+      const finDomingo = new Date(inicioLunes.getFullYear(), inicioLunes.getMonth(), inicioLunes.getDate() + 6, 23, 59, 59, 999);
+
+      const nombresDias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+      const diasData = [];
+
+      for (let i = 0; i < 7; i++) {
+        const dStart = new Date(inicioLunes.getFullYear(), inicioLunes.getMonth(), inicioLunes.getDate() + i, 0, 0, 0, 0);
+        const dEnd = new Date(inicioLunes.getFullYear(), inicioLunes.getMonth(), inicioLunes.getDate() + i, 23, 59, 59, 999);
+        diasData.push({
+          nombre: nombresDias[i],
+          fecha: dStart,
+          start: dStart,
+          end: dEnd,
+          ganancia: 0,
+          servicios: 0,
+          efectivo: 0,
+          banco: 0,
+          km: 0,
+          esHoy: dStart.getTime() === inicioHoy.getTime()
+        });
+      }
+
+      let totalSemana = 0;
+      let totalServiciosSemana = 0;
+
+      state.history.forEach(item => {
+        const fechaMov = obtenerFechaMovimiento(item);
+        if (!fechaMov || fechaMov < inicioLunes || fechaMov > finDomingo) return;
+
+        const comm = parseFloat(item.comm) || 0;
+        const charged = parseFloat(item.charged) || 0;
+        const tip = parseFloat(item.tip) || 0;
+        const km = parseFloat(item.km) || 0;
+
+        for (let i = 0; i < 7; i++) {
+          if (fechaMov >= diasData[i].start && fechaMov <= diasData[i].end) {
+            diasData[i].ganancia += comm;
+            totalSemana += comm;
+            if (charged > 0) {
+              diasData[i].servicios++;
+              totalServiciosSemana++;
+              diasData[i].km += km;
+              if (item.payMethod === 'bank') {
+                diasData[i].banco += (charged + tip);
+              } else {
+                diasData[i].efectivo += (charged + tip);
+              }
+            }
+            break;
+          }
+        }
+      });
+
+      const fmt = (f) => f.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
+      const fmtMoney = (n) => '$' + n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      document.getElementById('modal-week-label').textContent = `Lun ${fmt(inicioLunes)} – Dom ${fmt(finDomingo)}`;
+      document.getElementById('modal-week-total-sub').textContent = `Total semana: ${fmtMoney(totalSemana)} (${totalServiciosSemana} ${totalServiciosSemana === 1 ? 'servicio' : 'servicios'})`;
+      document.getElementById('btn-next-week').disabled = (modalWeekOffset >= 0);
+
+      const listEl = document.getElementById('weekly-days-list');
+      listEl.innerHTML = diasData.map(d => {
+        const sinMov = d.servicios === 0 && Math.abs(d.ganancia) < 0.01;
+        const rowClass = `week-day-row${d.esHoy ? ' is-today' : ''}${sinMov ? ' is-empty' : ''}`;
+        const badgeHoy = d.esHoy ? `<span style="background:#10b981; color:#052e16; font-size:10px; font-weight:800; padding:1px 6px; border-radius:6px; margin-left:6px;">HOY</span>` : '';
+        const colorGan = d.ganancia < 0 ? '#f87171' : (sinMov ? '#9ca3af' : '#34d399');
+
+        let detalleCartera = 'Sin servicios registrados';
+        if (d.servicios > 0) {
+          const partes = [`${d.servicios} ${d.servicios === 1 ? 'serv.' : 'servs.'}`];
+          if (d.efectivo > 0) partes.push(`💵 ${fmtMoney(d.efectivo)}`);
+          if (d.banco > 0) partes.push(`💳 ${fmtMoney(d.banco)}`);
+          detalleCartera = partes.join(' • ');
+        } else if (Math.abs(d.ganancia) >= 0.01) {
+          detalleCartera = 'Solo ajustes / vueltas personales';
+        }
+
+        return `
+          <div class="${rowClass}">
+            <div>
+              <div style="font-size:13px; font-weight:800; color:#f9fafb;">
+                ${d.nombre} <span style="color:#9ca3af; font-weight:600; font-size:12px;">(${fmt(d.fecha)})</span>${badgeHoy}
+              </div>
+              <div style="font-size:11px; color:#9ca3af; margin-top:3px;">${detalleCartera}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:15px; font-weight:800; color:${colorGan};">${fmtMoney(d.ganancia)}</div>
+              <div style="font-size:10px; color:#9ca3af;">Ganancia libre</div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     setInterval(() => {
@@ -2696,7 +2896,7 @@
       document.getElementById('earn-today').textContent = '$' + m.gananciaHoy.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       document.getElementById('earn-today-sub').textContent = `${m.viajesHoy} ${m.viajesHoy === 1 ? 'servicio hoy' : 'servicios hoy'}`;
       document.getElementById('earn-week').textContent = '$' + m.gananciaSemana.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('earn-week-sub').textContent = `${m.viajesSemana} ${m.viajesSemana === 1 ? 'servicio' : 'servicios'} • Corte Dom`;
+      document.getElementById('earn-week-sub').textContent = `${m.viajesSemana} ${m.viajesSemana === 1 ? 'servicio' : 'servicios'} • Ver días ▸`;
 
       document.getElementById('cash-today').textContent = '$' + m.efectivoHoy.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       document.getElementById('bank-today').textContent = '$' + m.bancoHoy.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
