@@ -3,46 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Control de Préstamos y Abonos</title>
+  <title>Corolla HEV — Control Total</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #0b0f17; color: #e2e8f0; padding: 16px; display: flex; justify-content: center; }
-    .app { width: 100%; max-width: 460px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0a0e17; color: #e2e8f0; padding: 14px; display: flex; justify-content: center; }
+    .app { width: 100%; max-width: 520px; padding-bottom: 40px; }
+
+    .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px; }
+    .header-title { font-size: 16px; font-weight: 700; color: #f8fafc; letter-spacing: 0.3px; }
+    .header-sub { font-size: 11px; color: #64748b; }
+    .badge-odo { background: #1e293b; border: 1px solid #334155; color: #38bdf8; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 99px; }
 
     .card {
       background: #131926;
       border: 1px solid #243045;
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 14px;
     }
 
-    .titulo { font-size: 13px; color: #94a3b8; font-weight: 600; letter-spacing: 0.4px; margin-bottom: 6px; }
-    .meta-monto { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
-    .meta-monto span.verde { color: #10b981; }
-    .meta-monto span.gris { color: #cbd5e1; }
+    .card-title { font-size: 12px; color: #94a3b8; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; text-transform: uppercase; }
+    .meta-monto { font-size: 21px; font-weight: 700; margin-bottom: 8px; }
+    .verde { color: #10b981; }
+    .azul { color: #38bdf8; }
+    .amarillo { color: #f59e0b; }
+    .morado { color: #c084fc; }
+    .rojo { color: #ef4444; }
+    .gris { color: #cbd5e1; }
 
     .barra-fondo { background: #1e293b; height: 8px; border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
-    .barra-progreso { background: #10b981; height: 100%; width: 0%; transition: width 0.3s ease; }
-    .barra-info { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
+    .barra-progreso { background: linear-gradient(90deg, #10b981, #34d399); height: 100%; width: 0%; transition: width 0.3s ease; }
+    .barra-info { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-bottom: 12px; }
 
     .prestamo {
       background: #1a2234;
       border: 1px solid #2c3a55;
       border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
     }
     .prestamo-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .prestamo-nombre { font-size: 14px; font-weight: 600; color: #60a5fa; }
-    .prestamo-pagos { font-size: 13px; font-weight: 700; color: #f8fafc; text-align: right; }
-    .prestamo-detalles {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-top: 4px;
-    }
+    .prestamo-nombre { font-size: 13px; font-weight: 700; color: #60a5fa; }
+    .prestamo-pagos { font-size: 12px; font-weight: 700; color: #f8fafc; text-align: right; }
+    .prestamo-detalles { font-size: 11.5px; color: #cbd5e1; margin-top: 4px; display: flex; justify-content: space-between; }
     .prestamo-extra {
       margin-top: 6px;
       padding-top: 6px;
@@ -54,69 +57,124 @@
       flex-wrap: wrap;
       gap: 4px;
     }
-    .badge-fin { color: #34d399; font-weight: 600; }
+    .badge-fin { color: #34d399; font-weight: 700; }
 
     .panel-pago {
-      background: #161b26;
+      background: #0f1522;
       border: 1px solid #2a3244;
       border-radius: 12px;
-      padding: 12px;
-      margin-top: 12px;
+      padding: 11px;
+      margin-top: 10px;
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 9px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 9px; }
+
+    .caja {
+      background: #161f30;
+      border: 1px solid #26334a;
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .caja-label { font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    .caja-valor { font-size: 19px; font-weight: 700; }
+
     label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
-    select, input {
+    select, input[type="number"], input[type="text"] {
       width: 100%;
       background: #0f172a;
       color: #fff;
       border: 1px solid #334155;
       border-radius: 8px;
-      padding: 10px;
-      font-size: 14px;
+      padding: 9px 10px;
+      font-size: 13.5px;
       outline: none;
     }
-    select:focus, input:focus { border-color: #9333ea; }
+    select:focus, input:focus { border-color: #60a5fa; }
+
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #cbd5e1; margin-top: 22px; }
+    .check-row input { width: 17px; height: 17px; accent-color: #2563eb; }
 
     button {
       width: 100%;
-      background: #9333ea;
-      color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 12px;
-      font-size: 14px;
-      font-weight: 600;
+      padding: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
+      color: #fff;
     }
-    button:active { opacity: 0.9; }
-    button.btn-reset {
-      margin-top: 10px;
+    button:active { opacity: 0.88; }
+    .btn-morado { background: linear-gradient(90deg, #9333ea, #7c3aed); }
+    .btn-azul { background: #2563eb; }
+    .btn-verde { background: #059669; }
+    .btn-naranja { background: #d97706; }
+    .btn-rojo { background: #dc2626; }
+    .btn-sm { width: auto; padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
+
+    .filtros { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .filtro-btn {
+      width: auto;
       background: #1e293b;
-      color: #94a3b8;
-      font-size: 12px;
-      padding: 8px;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
     }
+    .filtro-btn.active { background: #10b981; color: #052e16; border-color: #10b981; }
+
+    .mov-item {
+      border-bottom: 1px solid #1e293b;
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .mov-item:last-child { border-bottom: none; }
+    .mov-info { flex: 1; }
+    .mov-tipo { font-size: 12.5px; font-weight: 600; color: #f1f5f9; }
+    .mov-meta { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .mov-cajas { font-size: 11px; color: #cbd5e1; margin-top: 3px; }
+    .mov-der { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+    .mov-cobro { font-size: 13px; font-weight: 700; color: #38bdf8; }
+    .btn-del { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); padding: 3px 7px; border-radius: 6px; font-size: 11px; width: auto; }
 
     .aviso {
       margin-top: 10px;
       background: #0f172a;
       border-left: 3px solid #10b981;
-      padding: 10px;
+      padding: 9px 11px;
       border-radius: 8px;
       font-size: 12px;
       line-height: 1.45;
       color: #cbd5e1;
       display: none;
     }
+    .hint { font-size: 11px; color: #64748b; margin-top: 6px; }
   </style>
 </head>
 <body>
   <div class="app">
+    <div class="header-bar">
+      <div>
+        <div class="header-title">🚗 Corolla HEV 2022</div>
+        <div class="header-sub">Control de Viajes, Cajas y Préstamos</div>
+      </div>
+      <div class="badge-odo" id="badgeOdo">ODO: 57994.0 km</div>
+    </div>
+
+    <!-- META MES Y PRÉSTAMOS -->
     <div class="card">
-      <div class="titulo">META MES (PRÉSTAMO 1 + PRÉSTAMO 2)</div>
+      <div class="card-title">
+        <span>Meta Mes (Préstamo 1 + Préstamo 2)</span>
+      </div>
       <div class="meta-monto">
-        <span class="verde" id="metaAbonado">$0.00</span> /
-        <span class="gris" id="metaTotal">$13,081.04</span>
+        <span class="verde" id="metaBoveda">$0.00</span>
+        <span class="gris">/ <span id="metaTotal">$13,081.04</span></span>
       </div>
       <div class="barra-fondo">
         <div class="barra-progreso" id="barraProgreso"></div>
@@ -126,10 +184,9 @@
         <span id="metaFaltan">Faltan $13,081.04</span>
       </div>
 
-      <!-- Tarjetas de préstamos -->
       <div id="listaPrestamos"></div>
 
-      <!-- Formulario de abono automático -->
+      <!-- Formulario Abono Automático -->
       <div class="panel-pago">
         <div class="grid-2">
           <div>
@@ -144,60 +201,212 @@
             <input id="pagoMonto" type="number" step="0.01" placeholder="Ej. 6000" />
           </div>
         </div>
-        <button onclick="registrarAbonoAutomatico()">✅ Registrar Abono</button>
+        <button class="btn-morado" onclick="registrarAbonoAutomatico()">✅ Registrar Abono (Mes vigente + sobrante al final)</button>
         <div id="avisoPago" class="aviso"></div>
       </div>
 
-      <button class="btn-reset" onclick="reiniciarDatos()">Restaurar valores iniciales</button>
+      <!-- Las 4 Cajas -->
+      <div class="grid-2" style="margin-top:12px; margin-bottom:0;">
+        <div class="caja">
+          <div class="caja-label">⛽ Caja Gasolina</div>
+          <div class="caja-valor azul" id="cajaGas">$0.00</div>
+        </div>
+        <div class="caja">
+          <div class="caja-label">🔧 Taller / Llantas</div>
+          <div class="caja-valor amarillo" id="cajaTaller">$0.00</div>
+        </div>
+        <div class="caja">
+          <div class="caja-label">💰 Tu Comisión Libre</div>
+          <div class="caja-valor verde" id="cajaComision">$0.00</div>
+        </div>
+        <div class="caja">
+          <div class="caja-label">🏦 Bóveda Crédito</div>
+          <div class="caja-valor morado" id="cajaCredito">$0.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGISTRAR VIAJE / VUELTA PERSONAL -->
+    <div class="card">
+      <div class="card-title">
+        <span>🚕 Registrar Viaje / Movimiento</span>
+        <span style="color:#38bdf8; font-size:11px;" id="costoPorKmInfo">Gas: $1.05/km · Taller: $0.90/km</span>
+      </div>
+      <div style="margin-bottom:9px;">
+        <label for="vTipo">Tipo de movimiento</label>
+        <select id="vTipo" onchange="toggleCamposViaje()">
+          <option value="🚕 Servicio Completo Ida/Vuelta">🚕 Servicio Completo Ida/Vuelta</option>
+          <option value="⚡ Viaje Rápido (Cerrado en Zona)">⚡ Viaje Rápido (Cerrado en Zona)</option>
+          <option value="🔄 Viaje Redondo + Espera">🔄 Viaje Redondo + Espera</option>
+          <option value="🟣 Vuelta Personal (Descuento Comisión)">🟣 Vuelta Personal (Descuento Comisión)</option>
+          <option value="🚚 Traslado Vacío Operativo">🚚 Traslado Vacío Operativo</option>
+        </select>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="vOdoFinal">Odómetro Final (km)</label>
+          <input id="vOdoFinal" type="number" step="0.1" placeholder="Ej. 58025.0" />
+        </div>
+        <div>
+          <label for="vMin">Minutos (opcional)</label>
+          <input id="vMin" type="number" step="1" placeholder="Ej. 15" value="0" />
+        </div>
+      </div>
+      <div class="grid-3" id="camposCobro">
+        <div>
+          <label for="vCobrado">Cobrado ($)</label>
+          <input id="vCobrado" type="number" step="0.01" placeholder="Ej. 350" value="0" />
+        </div>
+        <div>
+          <label for="vPropina">Propina ($)</label>
+          <input id="vPropina" type="number" step="0.01" placeholder="0" value="0" />
+        </div>
+        <div>
+          <label for="vMetodo">Pago</label>
+          <select id="vMetodo">
+            <option value="cash">Efectivo</option>
+            <option value="bank">Banco</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-verde" onclick="registrarViaje()">Guardar Movimiento y Repartir Cajas</button>
+    </div>
+
+    <!-- REGISTRAR CARGA DE GASOLINA -->
+    <div class="card">
+      <div class="card-title">
+        <span>⛽ Registrar Carga de Gasolina</span>
+        <span class="verde" id="infoRendimiento">22.95 km/L • $23.99/L</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="gPesos">Pesos Pagados ($)</label>
+          <input id="gPesos" type="number" step="0.01" placeholder="Ej. 725.87" />
+        </div>
+        <div>
+          <label for="gLitros">Litros Cargados (L)</label>
+          <input id="gLitros" type="number" step="0.001" placeholder="Ej. 30.257" />
+        </div>
+      </div>
+      <div class="grid-2" style="align-items:center;">
+        <div>
+          <label for="gOdo">Odómetro Actual (ODO)</label>
+          <input id="gOdo" type="number" step="0.1" placeholder="57994.0" />
+        </div>
+        <div class="check-row">
+          <input id="gLleno" type="checkbox" checked />
+          <label for="gLleno" style="margin:0; cursor:pointer;">¿Tanque Lleno?</label>
+        </div>
+      </div>
+      <button class="btn-azul" onclick="registrarGasolina()">Guardar Ticket y Descontar de Caja Gasolina</button>
+      <div class="hint">Ingresa pesos y litros para calcular $/L y rendimiento real.</div>
+    </div>
+
+    <!-- REGISTRAR GASTO DE TALLER / LLANTAS -->
+    <div class="card">
+      <div class="card-title"><span>🔧 Registrar Gasto de Taller / Llantas</span></div>
+      <div class="grid-2">
+        <div>
+          <label for="tConcepto">Concepto</label>
+          <input id="tConcepto" type="text" placeholder="Ej. Cambio aceite / Lavado" />
+        </div>
+        <div>
+          <label for="tMonto">Monto ($ MXN)</label>
+          <input id="tMonto" type="number" step="0.01" placeholder="Ej. 150" />
+        </div>
+      </div>
+      <button class="btn-naranja" onclick="registrarTaller()">Descontar de Caja Taller</button>
+    </div>
+
+    <!-- BITÁCORA -->
+    <div class="card">
+      <div class="card-title">
+        <span id="bitacoraTitulo">Bitácora (0 mov.)</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-azul btn-sm" onclick="exportarCSV()">📥 CSV</button>
+          <button class="btn-rojo btn-sm" onclick="resetearTodo()">Reset</button>
+        </div>
+      </div>
+      <div class="filtros">
+        <button class="filtro-btn active" onclick="setFiltro('todos', this)">Todos</button>
+        <button class="filtro-btn" onclick="setFiltro('hoy', this)">Hoy</button>
+        <button class="filtro-btn" onclick="setFiltro('ayer', this)">Ayer</button>
+        <button class="filtro-btn" onclick="setFiltro('semana', this)">Semana</button>
+        <button class="filtro-btn" onclick="setFiltro('viajes', this)">Solo Viajes</button>
+      </div>
+      <div id="listaBitacora"></div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "control_prestamos_v1";
+    const STORAGE_KEY = "corolla_hev_full_v1";
+    const MOVS_INICIALES = [{"id": 145, "fecha": "16/12/26, 9:32 a.m.", "tipo": "🟣 Vuelta Personal (0 min • Descuento Comisión)", "km": 31.0, "odometro": "57963.0 → 57994.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 32.4, "taller": 27.9, "comision": -60.3, "credito": 0.0}, {"id": 144, "fecha": "15/12/26, 10:20 p.m.", "tipo": "🟣 Vuelta Personal (0 min • Descuento Comisión)", "km": 86.0, "odometro": "57877.0 → 57963.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 89.9, "taller": 77.4, "comision": -167.3, "credito": 0.0}, {"id": 143, "fecha": "15/12/26, 12:02 p.m.", "tipo": "🟣 Vuelta Personal (0 min • Descuento Comisión)", "km": 238.0, "odometro": "57639.0 → 57877.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 248.79, "taller": 214.2, "comision": -462.99, "credito": 0.0}, {"id": 142, "fecha": "14/12/26, 8:18 a.m.", "tipo": "⚡ Viaje Rápido (Cerrado en Zona) (0 min)", "km": 73.0, "odometro": "57566.0 → 57639.0", "cobrado": 400.0, "propina": 0.0, "metodo": "cash", "gasolina": 76.31, "taller": 65.7, "comision": 116.1, "credito": 141.9}, {"id": 141, "fecha": "13/12/26, 11:33 p.m.", "tipo": "⚡ Viaje Rápido (Cerrado en Zona) (0 min)", "km": 6.0, "odometro": "57560.0 → 57566.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 6.27, "taller": 5.4, "comision": -5.25, "credito": -6.42}, {"id": 140, "fecha": "13/12/26, 7:00 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (5 min) • Propina $20", "km": 9.0, "odometro": "57551.0 → 57560.0", "cobrado": 80.0, "propina": 20.0, "metodo": "cash", "gasolina": 9.41, "taller": 8.1, "comision": 48.12, "credito": 34.37}, {"id": 139, "fecha": "13/12/26, 6:26 a.m.", "tipo": "⚡ Viaje Rápido (Cerrado en Zona) (0 min)", "km": 16.0, "odometro": "57535.0 → 57551.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 16.73, "taller": 14.4, "comision": -14.01, "credito": -17.12}, {"id": 138, "fecha": "13/12/26, 12:14 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (5 min)", "km": 7.0, "odometro": "57528.0 → 57535.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 7.32, "taller": 6.3, "comision": 29.87, "credito": 36.51}, {"id": 137, "fecha": "12/12/26, 4:43 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (6 min)", "km": 40.0, "odometro": "57488.0 → 57528.0", "cobrado": 450.0, "propina": 0.0, "metodo": "bank", "gasolina": 41.81, "taller": 36.0, "comision": 167.48, "credito": 204.7}, {"id": 136, "fecha": "12/12/26, 3:20 p.m.", "tipo": "🟣 Vuelta Personal (2 min • Descuento Comisión)", "km": 49.0, "odometro": "57439.0 → 57488.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 51.22, "taller": 44.1, "comision": -95.32, "credito": 0.0}, {"id": 135, "fecha": "12/12/26, 1:50 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (5 min)", "km": 42.0, "odometro": "57397.0 → 57439.0", "cobrado": 400.0, "propina": 0.0, "metodo": "cash", "gasolina": 43.9, "taller": 37.8, "comision": 143.23, "credito": 175.06}, {"id": 134, "fecha": "12/12/26, 11:51 a.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (3 min)", "km": 30.0, "odometro": "57367.0 → 57397.0", "cobrado": 400.0, "propina": 0.0, "metodo": "cash", "gasolina": 31.36, "taller": 27.0, "comision": 153.74, "credito": 187.9}, {"id": 133, "fecha": "12/12/26, 11:01 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (5 min)", "km": 18.0, "odometro": "57349.0 → 57367.0", "cobrado": 100.0, "propina": 0.0, "metodo": "cash", "gasolina": 18.82, "taller": 16.2, "comision": 29.24, "credito": 35.74}, {"id": 132, "fecha": "12/12/26, 9:16 a.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (5 min)", "km": 43.0, "odometro": "57306.0 → 57349.0", "cobrado": 350.0, "propina": 0.0, "metodo": "cash", "gasolina": 44.95, "taller": 38.7, "comision": 119.86, "credito": 146.49}, {"id": 131, "fecha": "12/12/26, 8:14 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (13 min)", "km": 51.0, "odometro": "57255.0 → 57306.0", "cobrado": 350.0, "propina": 0.0, "metodo": "cash", "gasolina": 53.31, "taller": 45.9, "comision": 112.85, "credito": 137.93}, {"id": 130, "fecha": "12/12/26, 7:05 a.m.", "tipo": "⛽ Carga Gasolina (33.202L @ $23.99/L) • Calibrado a 22.95 km/L", "km": 0.0, "odometro": "57286.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": -796.52, "taller": 0.0, "comision": 0.0, "credito": 0.0}, {"id": 129, "fecha": "12/12/26, 1:08 a.m.", "tipo": "⚡ Viaje Rápido (Cerrado en Zona) (0 min)", "km": 35.0, "odometro": "57220.0 → 57255.0", "cobrado": 500.0, "propina": 0.0, "metodo": "cash", "gasolina": 39.02, "taller": 31.5, "comision": 193.27, "credito": 236.22}, {"id": 128, "fecha": "11/12/26, 11:50 p.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (9 min)", "km": 3.0, "odometro": "57217.0 → 57220.0", "cobrado": 120.0, "propina": 0.0, "metodo": "cash", "gasolina": 3.34, "taller": 2.7, "comision": 51.28, "credito": 62.68}, {"id": 127, "fecha": "11/12/26, 11:31 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (11 min)", "km": 34.0, "odometro": "57183.0 → 57217.0", "cobrado": 350.0, "propina": 0.0, "metodo": "cash", "gasolina": 37.9, "taller": 30.6, "comision": 126.67, "credito": 154.82}, {"id": 126, "fecha": "11/12/26, 8:04 p.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (0 min)", "km": 2.0, "odometro": "57181.0 → 57183.0", "cobrado": 100.0, "propina": 0.0, "metodo": "cash", "gasolina": 2.23, "taller": 1.8, "comision": 43.19, "credito": 52.78}, {"id": 125, "fecha": "11/12/26, 8:04 p.m.", "tipo": "🚕 Servicio (Cerrado tras vuelta en zona) (8 min)", "km": 3.0, "odometro": "57113.0 → 57181.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 3.34, "taller": 2.7, "comision": 33.28, "credito": 40.68}, {"id": 124, "fecha": "11/12/26, 8:04 p.m.", "tipo": "🟣 Vuelta Personal (8 min • Descuento Comisión)", "km": 65.0, "odometro": "57116.0 → 57181.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 72.46, "taller": 58.5, "comision": -130.96, "credito": 0.0}, {"id": 123, "fecha": "11/12/26, 5:34 p.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (4 min)", "km": 5.0, "odometro": "57108.0 → 57113.0", "cobrado": 80.0, "propina": 0.0, "metodo": "bank", "gasolina": 5.57, "taller": 4.5, "comision": 31.47, "credito": 38.46}, {"id": 122, "fecha": "11/12/26, 4:40 p.m.", "tipo": "🔄 Viaje Redondo + Espera (14 min)", "km": 46.0, "odometro": "57062.0 → 57108.0", "cobrado": 800.0, "propina": 0.0, "metodo": "cash", "gasolina": 51.28, "taller": 41.4, "comision": 318.29, "credito": 389.03}, {"id": 121, "fecha": "11/12/26, 11:46 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (6 min)", "km": 36.0, "odometro": "57026.0 → 57062.0", "cobrado": 400.0, "propina": 0.0, "metodo": "cash", "gasolina": 40.13, "taller": 32.4, "comision": 147.36, "credito": 180.11}, {"id": 120, "fecha": "11/12/26, 10:17 a.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (1 min)", "km": 14.0, "odometro": "57012.0 → 57026.0", "cobrado": 200.0, "propina": 0.0, "metodo": "bank", "gasolina": 15.61, "taller": 12.6, "comision": 77.31, "credito": 94.49}, {"id": 119, "fecha": "11/12/26, 10:16 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (7 min)", "km": 46.0, "odometro": "56966.0 → 57012.0", "cobrado": 350.0, "propina": 0.0, "metodo": "cash", "gasolina": 51.28, "taller": 41.4, "comision": 115.79, "credito": 141.53}, {"id": 118, "fecha": "11/12/26, 9:06 a.m.", "tipo": "🟣 Vuelta Personal (1 min • Descuento Comisión)", "km": 7.0, "odometro": "56959.0 → 56966.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 7.8, "taller": 6.3, "comision": -14.1, "credito": 0.0}, {"id": 117, "fecha": "11/12/26, 8:28 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (1 min)", "km": 4.0, "odometro": "56955.0 → 56959.0", "cobrado": 100.0, "propina": 0.0, "metodo": "bank", "gasolina": 4.46, "taller": 3.6, "comision": 41.37, "credito": 50.57}, {"id": 116, "fecha": "11/12/26, 8:26 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (2 min)", "km": 20.0, "odometro": "56935.0 → 56955.0", "cobrado": 200.0, "propina": 0.0, "metodo": "cash", "gasolina": 22.3, "taller": 18.0, "comision": 71.87, "credito": 87.84}, {"id": 115, "fecha": "11/12/26, 8:24 a.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (1 min)", "km": 2.0, "odometro": "56933.0 → 56935.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 2.23, "taller": 1.8, "comision": 34.19, "credito": 41.78}, {"id": 114, "fecha": "11/12/26, 8:17 a.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (1 min)", "km": 41.0, "odometro": "56887.0 → 56928.0", "cobrado": 200.0, "propina": 0.0, "metodo": "cash", "gasolina": 45.71, "taller": 36.9, "comision": 52.83, "credito": 64.57}, {"id": 113, "fecha": "11/12/26, 8:15 a.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (1 min)", "km": 17.0, "odometro": "56870.0 → 56887.0", "cobrado": 200.0, "propina": 0.0, "metodo": "bank", "gasolina": 18.95, "taller": 15.3, "comision": 74.59, "credito": 91.16}, {"id": 112, "fecha": "11/12/26, 8:12 a.m.", "tipo": "🟣 Vuelta Personal (0 min • Descuento Comisión)", "km": 62.0, "odometro": "56808.0 → 56870.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 69.12, "taller": 55.8, "comision": -124.92, "credito": 0.0}, {"id": 111, "fecha": "11/12/26, 8:11 a.m.", "tipo": "🟣 Vuelta Personal (0 min • Descuento Comisión)", "km": 51.0, "odometro": "56757.0 → 56808.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 56.85, "taller": 45.9, "comision": -102.75, "credito": 0.0}, {"id": 110, "fecha": "10/12/26, 12:42 p.m.", "tipo": "🟣 Vuelta Personal (Hueco ODO)", "km": 2.0, "odometro": "56755.0 → 56757.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 2.23, "taller": 1.8, "comision": -4.03, "credito": 0.0}, {"id": 109, "fecha": "10/12/26, 10:48 a.m.", "tipo": "⚡ Viaje Rápido (Cerrado en Zona) (0 min)", "km": 7.0, "odometro": "56748.0 → 56755.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 7.8, "taller": 6.3, "comision": 29.65, "credito": 36.24}, {"id": 108, "fecha": "10/12/26, 10:48 a.m.", "tipo": "🟣 Vuelta Personal (3 min • Descuento Comisión)", "km": 0.0, "odometro": "56748.0 → 56748.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 0.0, "taller": 0.0, "comision": 0.0, "credito": 0.0}, {"id": 107, "fecha": "10/12/26, 9:59 a.m.", "tipo": "🟣 Vuelta Personal (Hueco ODO)", "km": 52.0, "odometro": "56696.0 → 56748.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 57.97, "taller": 46.8, "comision": -104.77, "credito": 0.0}, {"id": 106, "fecha": "09/12/26, 8:44 p.m.", "tipo": "⚡ Viaje Rápido (Cerrado en Zona) (0 min)", "km": 53.0, "odometro": "56643.0 → 56696.0", "cobrado": 450.0, "propina": 0.0, "metodo": "cash", "gasolina": 59.08, "taller": 47.7, "comision": 154.45, "credito": 188.77}, {"id": 105, "fecha": "09/12/26, 6:40 p.m.", "tipo": "⚡ Viaje Rápido (Cerrado en Zona) (0 min)", "km": 29.0, "odometro": "56614.0 → 56643.0", "cobrado": 200.0, "propina": 0.0, "metodo": "cash", "gasolina": 32.33, "taller": 26.1, "comision": 63.71, "credito": 77.86}, {"id": 104, "fecha": "09/12/26, 12:16 p.m.", "tipo": "🟣 Vuelta Personal (0 min • Descuento Comisión)", "km": 71.0, "odometro": "56543.0 → 56614.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 79.15, "taller": 63.9, "comision": -143.05, "credito": 0.0}, {"id": 103, "fecha": "09/12/26, 7:44 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (14 min)", "km": 72.0, "odometro": "56471.0 → 56543.0", "cobrado": 500.0, "propina": 0.0, "metodo": "cash", "gasolina": 80.26, "taller": 64.8, "comision": 159.72, "credito": 195.21}, {"id": 102, "fecha": "09/12/26, 7:20 a.m.", "tipo": "⛽ Carga Gasolina (38.61L @ $23.99/L) • Calibrado a 21.52 km/L", "km": 0.0, "odometro": "56524.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": -926.25, "taller": 0.0, "comision": 0.0, "credito": 0.0}, {"id": 101, "fecha": "08/12/26, 10:05 p.m.", "tipo": "⚡ Viaje Rápido (Cerrado en Zona) (0 min)", "km": 33.0, "odometro": "56438.0 → 56471.0", "cobrado": 350.0, "propina": 0.0, "metodo": "cash", "gasolina": 36.57, "taller": 29.7, "comision": 127.68, "credito": 156.05}, {"id": 100, "fecha": "08/12/26, 9:08 p.m.", "tipo": "🟣 Vuelta Personal (0 min • Descuento Comisión)", "km": 67.0, "odometro": "56371.0 → 56438.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 74.24, "taller": 60.3, "comision": -134.54, "credito": 0.0}, {"id": 99, "fecha": "08/12/26, 9:07 p.m.", "tipo": "⚡ Viaje Rápido (Cerrado en Zona) (0 min)", "km": 43.0, "odometro": "56328.0 → 56371.0", "cobrado": 400.0, "propina": 0.0, "metodo": "bank", "gasolina": 47.65, "taller": 38.7, "comision": 141.14, "credito": 172.51}, {"id": 98, "fecha": "08/12/26, 2:38 p.m.", "tipo": "⚡ Viaje Rápido (Cerrado en Zona) (0 min)", "km": 3.0, "odometro": "56325.0 → 56329.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 3.32, "taller": 2.7, "comision": 33.29, "credito": 40.69}, {"id": 97, "fecha": "08/12/26, 2:37 p.m.", "tipo": "⚡ Viaje Rápido (Cerrado en Zona) (0 min)", "km": 10.0, "odometro": "56315.0 → 56325.0", "cobrado": 150.0, "propina": 0.0, "metodo": "bank", "gasolina": 11.08, "taller": 9.0, "comision": 58.46, "credito": 71.46}, {"id": 96, "fecha": "08/12/26, 1:44 p.m.", "tipo": "⚡ Viaje Rápido (Cerrado en Zona) (0 min)", "km": 8.0, "odometro": "56307.0 → 56315.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 8.86, "taller": 7.2, "comision": 28.77, "credito": 35.16}, {"id": 95, "fecha": "08/12/26, 10:33 a.m.", "tipo": "⚡ Viaje Rápido (Cerrado en Zona) (0 min)", "km": 6.0, "odometro": "56301.0 → 56307.0", "cobrado": 160.0, "propina": 0.0, "metodo": "bank", "gasolina": 6.65, "taller": 5.4, "comision": 66.58, "credito": 81.37}, {"id": 94, "fecha": "08/12/26, 8:27 a.m.", "tipo": "⚡ Viaje Rápido (Cerrado en Zona) (0 min)", "km": 45.0, "odometro": "56256.0 → 56301.0", "cobrado": 350.0, "propina": 0.0, "metodo": "cash", "gasolina": 49.86, "taller": 40.5, "comision": 116.84, "credito": 142.8}, {"id": 93, "fecha": "07/12/26, 8:56 p.m.", "tipo": "⚡ Viaje Rápido (Cerrado en Zona) (0 min)", "km": 4.0, "odometro": "56252.0 → 56256.0", "cobrado": 100.0, "propina": 0.0, "metodo": "cash", "gasolina": 4.43, "taller": 3.6, "comision": 41.39, "credito": 50.58}, {"id": 92, "fecha": "07/12/26, 4:36 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (1 min)", "km": 106.0, "odometro": "56146.0 → 56252.0", "cobrado": 450.0, "propina": 0.0, "metodo": "cash", "gasolina": 117.46, "taller": 95.4, "comision": 106.71, "credito": 130.43}, {"id": 91, "fecha": "07/12/26, 4:34 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (3 min)", "km": 49.0, "odometro": "56061.0 → 56146.0", "cobrado": 350.0, "propina": 0.0, "metodo": "cash", "gasolina": 54.3, "taller": 44.1, "comision": 113.22, "credito": 138.38}, {"id": 90, "fecha": "07/12/26, 4:33 p.m.", "tipo": "🟣 Vuelta Personal (3 min • Descuento Comisión)", "km": 36.0, "odometro": "56087.0 → 56123.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 39.89, "taller": 32.4, "comision": -72.29, "credito": 0.0}, {"id": 89, "fecha": "06/12/26, 9:20 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (7 min)", "km": 5.0, "odometro": "56056.0 → 56061.0", "cobrado": 100.0, "propina": 0.0, "metodo": "cash", "gasolina": 5.54, "taller": 4.5, "comision": 40.48, "credito": 49.48}, {"id": 88, "fecha": "06/12/26, 7:26 p.m.", "tipo": "🟣 Vuelta Personal (Hueco ODO)", "km": 7.0, "odometro": "56049.0 → 56056.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 7.76, "taller": 6.3, "comision": -14.06, "credito": 0.0}, {"id": 87, "fecha": "06/12/26, 7:31 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (1 min)", "km": 35.0, "odometro": "56014.0 → 56049.0", "cobrado": 400.0, "propina": 0.0, "metodo": "cash", "gasolina": 38.78, "taller": 31.5, "comision": 148.37, "credito": 181.34}, {"id": 86, "fecha": "05/12/26, 11:06 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (15 min) • Propina $200", "km": 204.0, "odometro": "55810.0 → 56014.0", "cobrado": 1600.0, "propina": 200.0, "metodo": "cash", "gasolina": 226.05, "taller": 183.6, "comision": 735.66, "credito": 654.69}, {"id": 85, "fecha": "05/12/26, 5:34 p.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (8 min)", "km": 23.0, "odometro": "55787.0 → 55810.0", "cobrado": 200.0, "propina": 0.0, "metodo": "cash", "gasolina": 25.49, "taller": 20.7, "comision": 69.22, "credito": 84.6}, {"id": 84, "fecha": "05/12/26, 4:56 p.m.", "tipo": "🟣 Vuelta Personal (0 min • Descuento Comisión)", "km": 2.0, "odometro": "55785.0 → 55787.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 2.22, "taller": 1.8, "comision": -4.02, "credito": 0.0}, {"id": 83, "fecha": "05/12/26, 12:13 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (6 min)", "km": 66.0, "odometro": "55719.0 → 55785.0", "cobrado": 450.0, "propina": 0.0, "metodo": "cash", "gasolina": 73.13, "taller": 59.4, "comision": 142.86, "credito": 174.61}, {"id": 82, "fecha": "04/12/26, 8:42 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (10 min)", "km": 67.0, "odometro": "55641.0 → 55719.0", "cobrado": 350.0, "propina": 0.0, "metodo": "cash", "gasolina": 74.24, "taller": 60.3, "comision": 96.96, "credito": 118.5}, {"id": 81, "fecha": "04/12/26, 8:41 p.m.", "tipo": "🟣 Vuelta Personal (10 min • Descuento Comisión)", "km": 11.0, "odometro": "55672.0 → 55683.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 12.19, "taller": 9.9, "comision": -22.09, "credito": 0.0}, {"id": 80, "fecha": "04/12/26, 7:34 p.m.", "tipo": "⛽ Carga Gasolina (30.257L @ $23.99/L) • Calibrado a 21.65 km/L", "km": 0.0, "odometro": "55693.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": -725.87, "taller": 0.0, "comision": 0.0, "credito": 0.0}, {"id": 79, "fecha": "04/12/26, 5:20 p.m.", "tipo": "🟣 Vuelta Personal (2 min • Descuento Comisión)", "km": 12.0, "odometro": "55629.0 → 55641.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 13.55, "taller": 10.8, "comision": -24.35, "credito": 0.0}, {"id": 78, "fecha": "04/12/26, 5:01 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (6 min)", "km": 7.0, "odometro": "55622.0 → 55629.0", "cobrado": 160.0, "propina": 0.0, "metodo": "cash", "gasolina": 7.9, "taller": 6.3, "comision": 65.61, "credito": 80.19}, {"id": 77, "fecha": "04/12/26, 3:18 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (8 min)", "km": 137.0, "odometro": "55485.0 → 55622.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 154.66, "taller": 123.3, "comision": -89.08, "credito": -108.88}, {"id": 76, "fecha": "04/12/26, 5:55 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (2 min)", "km": 35.0, "odometro": "55450.0 → 55485.0", "cobrado": 200.0, "propina": 0.0, "metodo": "cash", "gasolina": 39.51, "taller": 31.5, "comision": 58.04, "credito": 70.94}, {"id": 75, "fecha": "03/12/26, 5:48 p.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (9 min)", "km": 52.0, "odometro": "55398.0 → 55450.0", "cobrado": 350.0, "propina": 0.0, "metodo": "cash", "gasolina": 58.7, "taller": 46.8, "comision": 110.02, "credito": 134.47}, {"id": 74, "fecha": "03/12/26, 3:18 p.m.", "tipo": "🟣 Vuelta Personal (2 min • Descuento Comisión)", "km": 63.0, "odometro": "55335.0 → 55398.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 71.12, "taller": 56.7, "comision": -127.82, "credito": 0.0}, {"id": 73, "fecha": "03/12/26, 1:19 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (9 min)", "km": 6.0, "odometro": "55329.0 → 55335.0", "cobrado": 100.0, "propina": 0.0, "metodo": "cash", "gasolina": 6.77, "taller": 5.4, "comision": 39.52, "credito": 48.3}, {"id": 72, "fecha": "03/12/26, 12:15 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (7 min)", "km": 9.0, "odometro": "55320.0 → 55329.0", "cobrado": 150.0, "propina": 0.0, "metodo": "cash", "gasolina": 10.16, "taller": 8.1, "comision": 59.28, "credito": 72.46}, {"id": 71, "fecha": "03/12/26, 9:18 a.m.", "tipo": "🟣 Vuelta Personal (2 min • Descuento Comisión)", "km": 2.0, "odometro": "55318.0 → 55320.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 2.26, "taller": 1.8, "comision": -4.06, "credito": 0.0}, {"id": 70, "fecha": "02/12/26, 8:04 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (9 min)", "km": 36.0, "odometro": "55282.0 → 55318.0", "cobrado": 350.0, "propina": 0.0, "metodo": "cash", "gasolina": 40.64, "taller": 32.4, "comision": 124.63, "credito": 152.33}, {"id": 69, "fecha": "02/12/26, 6:46 p.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (4 min)", "km": 2.0, "odometro": "55280.0 → 55282.0", "cobrado": 100.0, "propina": 0.0, "metodo": "cash", "gasolina": 2.26, "taller": 1.8, "comision": 43.17, "credito": 52.77}, {"id": 68, "fecha": "02/12/26, 6:32 p.m.", "tipo": "🔄 Viaje Redondo + Espera (1 min)", "km": 3.0, "odometro": "55277.0 → 55280.0", "cobrado": 100.0, "propina": 0.0, "metodo": "cash", "gasolina": 3.39, "taller": 2.7, "comision": 42.26, "credito": 51.65}, {"id": 67, "fecha": "02/12/26, 6:18 p.m.", "tipo": "🚕 Servicio (Cerrado en Zona) (6 min)", "km": 40.0, "odometro": "55237.0 → 55277.0", "cobrado": 600.0, "propina": 0.0, "metodo": "cash", "gasolina": 45.16, "taller": 36.0, "comision": 233.48, "credito": 285.36}, {"id": 66, "fecha": "02/12/26, 3:28 p.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (4 min)", "km": 40.0, "odometro": "55197.0 → 55237.0", "cobrado": 500.0, "propina": 0.0, "metodo": "cash", "gasolina": 45.16, "taller": 36.0, "comision": 188.48, "credito": 230.36}, {"id": 65, "fecha": "02/12/26, 2:30 p.m.", "tipo": "🚕 Servicio (Cerrado en Zona) (5 min)", "km": 3.0, "odometro": "55194.0 → 55197.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 3.39, "taller": 2.7, "comision": 33.26, "credito": 40.65}, {"id": 64, "fecha": "02/12/26, 12:14 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (10 min)", "km": 8.0, "odometro": "55186.0 → 55194.0", "cobrado": 100.0, "propina": 0.0, "metodo": "cash", "gasolina": 9.03, "taller": 7.2, "comision": 37.7, "credito": 46.07}, {"id": 63, "fecha": "02/12/26, 11:41 a.m.", "tipo": "🟣 Vuelta Personal (4 min • Descuento Comisión)", "km": 70.0, "odometro": "55116.0 → 55186.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 79.03, "taller": 63.0, "comision": -142.03, "credito": 0.0}, {"id": 62, "fecha": "02/12/26, 6:51 a.m.", "tipo": "🏦 Pago Mensualidad Crédito ($7783.09)", "km": 0.0, "odometro": "55116.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 0.0, "taller": 0.0, "comision": 0.0, "credito": -7783.09}, {"id": 61, "fecha": "02/12/26, 6:44 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (10 min)", "km": 57.0, "odometro": "55059.0 → 55116.0", "cobrado": 500.0, "propina": 0.0, "metodo": "cash", "gasolina": 64.35, "taller": 51.3, "comision": 172.96, "credito": 211.39}, {"id": 60, "fecha": "02/12/26, 5:25 a.m.", "tipo": "🚚 Traslado Vacío a Base ($0) (2 min)", "km": 0.0, "odometro": "55059.0 → 55059.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 0.0, "taller": 0.0, "comision": 0.0, "credito": 0.0}, {"id": 59, "fecha": "01/12/26, 11:36 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (6 min)", "km": 2.0, "odometro": "55057.0 → 55059.0", "cobrado": 100.0, "propina": 0.0, "metodo": "cash", "gasolina": 2.26, "taller": 1.8, "comision": 43.17, "credito": 52.77}, {"id": 58, "fecha": "01/12/26, 8:10 p.m.", "tipo": "🟣 Vuelta Personal (8 min • Descuento Comisión)", "km": 65.0, "odometro": "54992.0 → 55057.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 73.38, "taller": 58.5, "comision": -131.88, "credito": 0.0}, {"id": 57, "fecha": "01/12/26, 3:35 p.m.", "tipo": "⛽ Carga Gasolina (31.287L @ $23.99/L) • Calibrado a 21.25 km/L", "km": 0.0, "odometro": "55038.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": -750.58, "taller": 0.0, "comision": 0.0, "credito": 0.0}, {"id": 56, "fecha": "01/12/26, 2:51 p.m.", "tipo": "🔧 Lavado", "km": 0.0, "odometro": "54992.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 0.0, "taller": -140.0, "comision": 0.0, "credito": 0.0}, {"id": 55, "fecha": "01/12/26, 11:43 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (8 min)", "km": 5.0, "odometro": "54987.0 → 54992.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 5.42, "taller": 4.5, "comision": 31.53, "credito": 38.54}, {"id": 54, "fecha": "01/12/26, 11:18 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (9 min)", "km": 4.0, "odometro": "54983.0 → 54987.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 4.34, "taller": 3.6, "comision": 32.43, "credito": 39.63}, {"id": 53, "fecha": "01/12/26, 10:25 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (4 min)", "km": 4.0, "odometro": "54979.0 → 54983.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 4.34, "taller": 3.6, "comision": 32.43, "credito": 39.63}, {"id": 52, "fecha": "01/12/26, 10:03 a.m.", "tipo": "🟣 Vuelta Personal (3 min • Descuento Comisión)", "km": 4.0, "odometro": "54975.0 → 54979.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 4.34, "taller": 3.6, "comision": -7.94, "credito": 0.0}, {"id": 51, "fecha": "01/12/26, 6:55 a.m.", "tipo": "🟣 Vuelta Personal (1 min • Descuento Comisión)", "km": 70.0, "odometro": "54905.0 → 54975.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 75.92, "taller": 63.0, "comision": -138.92, "credito": 0.0}, {"id": 50, "fecha": "30/11/26, 6:16 p.m.", "tipo": "🟣 Vuelta Personal (2 min • Descuento Comisión)", "km": 5.0, "odometro": "54900.0 → 54905.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 5.42, "taller": 4.5, "comision": -9.92, "credito": 0.0}, {"id": 49, "fecha": "30/11/26, 5:11 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (7 min)", "km": 9.0, "odometro": "54891.0 → 54900.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 9.76, "taller": 8.1, "comision": 27.96, "credito": 34.18}, {"id": 48, "fecha": "30/11/26, 3:11 p.m.", "tipo": "🚚 Traslado Vacío a Base ($0) (6 min)", "km": 10.0, "odometro": "54881.0 → 54891.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 10.85, "taller": 9.0, "comision": -8.93, "credito": -10.91}, {"id": 47, "fecha": "30/11/26, 2:40 p.m.", "tipo": "🔄 Viaje Redondo + Espera (14 min)", "km": 52.0, "odometro": "54829.0 → 54881.0", "cobrado": 905.04, "propina": 0.0, "metodo": "cash", "gasolina": 56.4, "taller": 46.8, "comision": 360.83, "credito": 441.02}, {"id": 46, "fecha": "30/11/26, 12:32 p.m.", "tipo": "🚚 Traslado Vacío a Base ($0) (7 min)", "km": 34.0, "odometro": "54795.0 → 54829.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 36.87, "taller": 30.6, "comision": -30.36, "credito": -37.11}, {"id": 45, "fecha": "30/11/26, 11:39 a.m.", "tipo": "🟣 Vuelta Personal (3 min • Descuento Comisión)", "km": 4.0, "odometro": "54791.0 → 54795.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 4.34, "taller": 3.6, "comision": -7.94, "credito": 0.0}, {"id": 44, "fecha": "30/11/26, 10:44 a.m.", "tipo": "🚕 Servicio (Cerrado en Zona) (8 min)", "km": 28.0, "odometro": "54763.0 → 54791.0", "cobrado": 400.0, "propina": 0.0, "metodo": "cash", "gasolina": 30.37, "taller": 25.2, "comision": 154.99, "credito": 189.44}, {"id": 43, "fecha": "30/11/26, 10:01 a.m.", "tipo": "🟣 Vuelta Personal (12 min • Descuento Comisión)", "km": 71.0, "odometro": "54692.0 → 54763.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 77.0, "taller": 63.9, "comision": -140.9, "credito": 0.0}, {"id": 42, "fecha": "30/11/26, 7:57 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (7 min)", "km": 14.0, "odometro": "54678.0 → 54692.0", "cobrado": 150.0, "propina": 0.0, "metodo": "cash", "gasolina": 15.18, "taller": 12.6, "comision": 55.0, "credito": 67.22}, {"id": 41, "fecha": "30/11/26, 7:15 a.m.", "tipo": "🟣 Vuelta Personal (3 min • Descuento Comisión)", "km": 2.0, "odometro": "54676.0 → 54678.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 2.17, "taller": 1.8, "comision": -3.97, "credito": 0.0}, {"id": 40, "fecha": "30/11/26, 1:18 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (13 min)", "km": 52.0, "odometro": "54624.0 → 54676.0", "cobrado": 700.0, "propina": 0.0, "metodo": "cash", "gasolina": 56.4, "taller": 46.8, "comision": 268.56, "credito": 328.24}, {"id": 39, "fecha": "29/11/26, 2:19 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (17 min)", "km": 10.0, "odometro": "54614.0 → 54624.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 10.85, "taller": 9.0, "comision": 27.07, "credito": 33.09}, {"id": 38, "fecha": "29/11/26, 1:31 p.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (3 min)", "km": 5.0, "odometro": "54609.0 → 54614.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 5.42, "taller": 4.5, "comision": 31.53, "credito": 38.54}, {"id": 37, "fecha": "29/11/26, 1:08 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (11 min)", "km": 48.0, "odometro": "54561.0 → 54609.0", "cobrado": 400.0, "propina": 0.0, "metodo": "cash", "gasolina": 52.06, "taller": 43.2, "comision": 137.13, "credito": 167.61}, {"id": 36, "fecha": "29/11/26, 11:19 a.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (5 min)", "km": 35.0, "odometro": "54526.0 → 54561.0", "cobrado": 450.0, "propina": 0.0, "metodo": "cash", "gasolina": 37.96, "taller": 31.5, "comision": 171.24, "credito": 209.3}, {"id": 35, "fecha": "29/11/26, 8:38 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (23 min)", "km": 63.0, "odometro": "54463.0 → 54526.0", "cobrado": 500.0, "propina": 0.0, "metodo": "cash", "gasolina": 68.33, "taller": 56.7, "comision": 168.74, "credito": 206.24}, {"id": 34, "fecha": "29/11/26, 6:53 a.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (13 min)", "km": 5.0, "odometro": "54458.0 → 54463.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 5.42, "taller": 4.5, "comision": 31.53, "credito": 38.54}, {"id": 33, "fecha": "28/11/26, 11:10 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (15 min)", "km": 35.0, "odometro": "54423.0 → 54458.0", "cobrado": 500.0, "propina": 0.0, "metodo": "cash", "gasolina": 37.96, "taller": 31.5, "comision": 193.74, "credito": 236.8}, {"id": 32, "fecha": "28/11/26, 10:09 p.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (3 min)", "km": 31.0, "odometro": "54392.0 → 54423.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 33.62, "taller": 27.9, "comision": -27.68, "credito": -33.84}, {"id": 31, "fecha": "28/11/26, 9:24 p.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (27 min)", "km": 59.0, "odometro": "54333.0 → 54392.0", "cobrado": 800.0, "propina": 0.0, "metodo": "cash", "gasolina": 63.99, "taller": 53.1, "comision": 307.31, "credito": 375.6}, {"id": 30, "fecha": "28/11/26, 8:58 p.m.", "tipo": "⛽ Carga Gasolina (34.852L @ $23.99/L) • Calibrado a 22.12 km/L", "km": 0.0, "odometro": "54373.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": -836.0, "taller": 0.0, "comision": 0.0, "credito": 0.0}, {"id": 29, "fecha": "28/11/26, 7:40 p.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (5 min)", "km": 54.0, "odometro": "54279.0 → 54333.0", "cobrado": 400.0, "propina": 0.0, "metodo": "cash", "gasolina": 64.13, "taller": 48.6, "comision": 129.27, "credito": 158.0}, {"id": 28, "fecha": "28/11/26, 6:16 p.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (5 min)", "km": 11.0, "odometro": "54268.0 → 54279.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 13.06, "taller": 9.9, "comision": 25.67, "credito": 31.37}, {"id": 27, "fecha": "28/11/26, 5:58 p.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (7 min)", "km": 9.0, "odometro": "54259.0 → 54268.0", "cobrado": 150.0, "propina": 0.0, "metodo": "cash", "gasolina": 10.69, "taller": 8.1, "comision": 59.05, "credito": 72.17}, {"id": 26, "fecha": "28/11/26, 5:16 p.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (21 min)", "km": 2.0, "odometro": "54257.0 → 54259.0", "cobrado": 50.0, "propina": 0.0, "metodo": "cash", "gasolina": 2.38, "taller": 1.8, "comision": 20.62, "credito": 25.2}, {"id": 25, "fecha": "28/11/26, 4:05 p.m.", "tipo": "🚕 Servicio (Interceptó nuevo viaje) (5 min)", "km": 5.0, "odometro": "54252.0 → 54257.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 5.94, "taller": 4.5, "comision": 31.3, "credito": 38.26}, {"id": 24, "fecha": "28/11/26, 3:18 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (4 min)", "km": 19.0, "odometro": "54233.0 → 54252.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 20.61, "taller": 17.1, "comision": -16.97, "credito": -20.74}, {"id": 23, "fecha": "28/11/26, 2:48 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (11 min)", "km": 4.0, "odometro": "54229.0 → 54233.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 4.75, "taller": 3.6, "comision": 32.24, "credito": 39.41}, {"id": 22, "fecha": "28/11/26, 12:23 p.m.", "tipo": "🟣 Vuelta Personal (0 min • Descuento Comisión)", "km": 6.0, "odometro": "54223.0 → 54229.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 6.51, "taller": 5.4, "comision": -11.91, "credito": 0.0}, {"id": 21, "fecha": "28/11/26, 8:30 a.m.", "tipo": "🟣 Vuelta Personal (4 min • Descuento Comisión)", "km": 185.0, "odometro": "54038.0 → 54223.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 200.64, "taller": 166.5, "comision": -367.14, "credito": 0.0}, {"id": 20, "fecha": "27/11/26, 9:37 a.m.", "tipo": "🚚 Traslado Vacío a Base ($0) (0 min)", "km": 0.0, "odometro": "54038.0 → 54038.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 0.0, "taller": 0.0, "comision": 0.0, "credito": 0.0}, {"id": 19, "fecha": "27/11/26, 9:37 a.m.", "tipo": "🟣 Vuelta Personal (46 min • Descuento Comisión)", "km": 74.0, "odometro": "53964.0 → 54038.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 80.26, "taller": 66.6, "comision": -146.86, "credito": 0.0}, {"id": 18, "fecha": "27/11/26, 7:00 a.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (10 min)", "km": 50.0, "odometro": "53914.0 → 53964.0", "cobrado": 350.0, "propina": 0.0, "metodo": "cash", "gasolina": 59.38, "taller": 45.0, "comision": 110.53, "credito": 135.09}, {"id": 17, "fecha": "26/11/26, 7:02 p.m.", "tipo": "🟣 Vuelta Personal (7 min • Descuento Comisión)", "km": 3.0, "odometro": "53911.0 → 53914.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 3.25, "taller": 2.7, "comision": -5.95, "credito": 0.0}, {"id": 16, "fecha": "26/11/26, 6:25 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (7 min)", "km": 26.0, "odometro": "53885.0 → 53911.0", "cobrado": 250.0, "propina": 0.0, "metodo": "cash", "gasolina": 30.88, "taller": 23.4, "comision": 88.08, "credito": 107.65}, {"id": 15, "fecha": "26/11/26, 5:41 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (9 min)", "km": 9.0, "odometro": "53876.0 → 53885.0", "cobrado": 50.0, "propina": 0.0, "metodo": "cash", "gasolina": 10.69, "taller": 8.1, "comision": 14.05, "credito": 17.17}, {"id": 14, "fecha": "26/11/26, 5:06 p.m.", "tipo": "🟣 Vuelta Personal (5 min • Descuento Comisión)", "km": 3.0, "odometro": "53873.0 → 53876.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 3.25, "taller": 2.7, "comision": -5.95, "credito": 0.0}, {"id": 13, "fecha": "26/11/26, 4:54 p.m.", "tipo": "🚕 Servicio (Cerrado en Zona) (8 min)", "km": 4.0, "odometro": "53869.0 → 53873.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 4.75, "taller": 3.6, "comision": 32.24, "credito": 39.41}, {"id": 12, "fecha": "26/11/26, 4:39 p.m.", "tipo": "🟣 Vuelta Personal (8 min • Descuento Comisión)", "km": 1.0, "odometro": "53868.0 → 53869.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 1.08, "taller": 0.9, "comision": -1.98, "credito": 0.0}, {"id": 11, "fecha": "26/11/26, 1:50 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (8 min)", "km": 7.0, "odometro": "53861.0 → 53868.0", "cobrado": 80.0, "propina": 0.0, "metodo": "cash", "gasolina": 8.31, "taller": 6.3, "comision": 29.42, "credito": 35.96}, {"id": 10, "fecha": "26/11/26, 12:41 p.m.", "tipo": "🚚 Traslado Vacío a Base ($0) (2 min)", "km": 1.0, "odometro": "53860.0 → 53861.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 1.08, "taller": 0.9, "comision": -0.89, "credito": -1.09}, {"id": 9, "fecha": "26/11/26, 12:36 p.m.", "tipo": "🔄 Viaje Redondo + Espera (21 min)", "km": 70.0, "odometro": "53790.0 → 53860.0", "cobrado": 900.0, "propina": 0.0, "metodo": "cash", "gasolina": 83.13, "taller": 63.0, "comision": 339.24, "credito": 414.63}, {"id": 8, "fecha": "26/11/26, 9:53 a.m.", "tipo": "🟣 Vuelta Personal (0 min • Descuento Comisión)", "km": 33.0, "odometro": "53757.0 → 53790.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 35.79, "taller": 29.7, "comision": -65.49, "credito": 0.0}, {"id": 7, "fecha": "26/11/26, 8:08 a.m.", "tipo": "🟣 Vuelta Personal (7 min • Descuento Comisión)", "km": 8.0, "odometro": "53749.0 → 53757.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 8.68, "taller": 7.2, "comision": -15.88, "credito": 0.0}, {"id": 6, "fecha": "26/11/26, 7:22 a.m.", "tipo": "🟣 Vuelta Personal (11 min • Descuento Comisión)", "km": 34.0, "odometro": "53715.0 → 53749.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 36.87, "taller": 30.6, "comision": -67.47, "credito": 0.0}, {"id": 5, "fecha": "25/11/26, 10:36 p.m.", "tipo": "🟣 Vuelta Personal (0 min • Descuento Comisión)", "km": 13.0, "odometro": "53702.0 → 53715.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 14.1, "taller": 11.7, "comision": -25.8, "credito": 0.0}, {"id": 4, "fecha": "25/11/26, 10:35 p.m.", "tipo": "🚕 Servicio Completo Ida/Vuelta (2 min)", "km": 24.0, "odometro": "53678.0 → 53702.0", "cobrado": 500.0, "propina": 0.0, "metodo": "cash", "gasolina": 28.5, "taller": 21.6, "comision": 202.45, "credito": 247.44}, {"id": 3, "fecha": "25/11/26, 10:29 p.m.", "tipo": "🚕 Servicio (Cerrado en Zona) (3 min)", "km": 32.0, "odometro": "53624.0 → 53656.0", "cobrado": 400.0, "propina": 0.0, "metodo": "cash", "gasolina": 38.0, "taller": 28.8, "comision": 149.94, "credito": 183.26}, {"id": 2, "fecha": "25/11/26, 3:47 p. m.", "tipo": "🚚 Traslado Vacío Operativo (40 min) - El Diez → Villa Juárez", "km": 22.7, "odometro": "53602.0 → 53624.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": 24.62, "taller": 20.43, "comision": -20.27, "credito": -24.78}, {"id": 1, "fecha": "25/11/26, 3:06 p. m.", "tipo": "⛽ Carga Tanque Lleno El Diez (14.082L @ $23.75/L)", "km": 0.0, "odometro": "53602.0", "cobrado": 0.0, "propina": 0.0, "metodo": "cash", "gasolina": -334.45, "taller": 0.0, "comision": 0.0, "credito": 0.0}];
 
-    const DATOS_INICIALES = {
-      p1: {
-        nombre: "Préstamo 1 (Inicia 1 Dic)",
-        fechaInicio: "2026-12-01",
-        plazoOriginal: 6,
-        letra: 7783.09,
-        pagosHechos: 1,
-        abonadoMesVigente: 0,
-        abonoExtraAcumulado: 0,
-        saldo: 38915.45
+    const ESTADO_INICIAL = {
+      kmPorLitro: 22.95,
+      precioLitro: 23.99,
+      costoTallerKm: 0.90,
+      ultimoOdo: 57994.0,
+      ultimoOdoGasLleno: 57286.0,
+      prestamos: {
+        p1: {
+          nombre: "Préstamo 1 (Inicia 1 Dic)",
+          fechaInicio: "2026-12-01",
+          plazoOriginal: 6,
+          letra: 7783.09,
+          pagosHechos: 1,
+          abonadoMesVigente: 0,
+          abonoExtraAcumulado: 0,
+          saldo: 38915.45
+        },
+        p2: {
+          nombre: "Préstamo 2 (Inicia 1 Ene)",
+          fechaInicio: "2027-01-01",
+          plazoOriginal: 60,
+          letra: 5297.95,
+          pagosHechos: 0,
+          abonadoMesVigente: 0,
+          abonoExtraAcumulado: 0,
+          saldo: 317877.00
+        }
       },
-      p2: {
-        nombre: "Préstamo 2 (Inicia 1 Ene)",
-        fechaInicio: "2027-01-01",
-        plazoOriginal: 60,
-        letra: 5297.95,
-        pagosHechos: 0,
-        abonadoMesVigente: 0,
-        abonoExtraAcumulado: 0,
-        saldo: 317877.00
-      }
+      movs: MOVS_INICIALES
     };
 
-    let prestamos = cargarDatos();
+    let state = cargarEstado();
+    let filtroActual = "todos";
 
-    function cargarDatos() {
+    function cargarEstado() {
       try {
-        const guardado = localStorage.getItem(STORAGE_KEY);
-        return guardado ? JSON.parse(guardado) : structuredClone(DATOS_INICIALES);
-      } catch {
-        return structuredClone(DATOS_INICIALES);
+        const s = localStorage.getItem(STORAGE_KEY);
+        if (s) return JSON.parse(s);
+      } catch (e) {}
+      return structuredClone(ESTADO_INICIAL);
+    }
+
+    function guardarEstado() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function fmt(n) {
+      return "$" + Number(n).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fechaAhoraTexto() {
+      const d = new Date();
+      return d.toLocaleDateString("es-MX", { day: "2-digit", month: "2-digit", year: "2-digit" }) +
+        ", " + d.toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit", hour12: true });
+    }
+
+    function calcularSaldosCajas() {
+      let gas = 0, taller = 0, comision = 0, credito = 0;
+      for (const m of state.movs) {
+        gas += Number(m.gasolina || 0);
+        taller += Number(m.taller || 0);
+        comision += Number(m.comision || 0);
+        credito += Number(m.credito || 0);
       }
-    }
-
-    function guardarDatos() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(prestamos));
-    }
-
-    function formatoMXN(num) {
-      return "$" + Number(num).toLocaleString("es-MX", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
+      return { gas, taller, comision, credito };
     }
 
     function calcularEstadoPrestamo(p) {
@@ -214,113 +423,333 @@
       return { mesesEliminados, plazoActual, mesesRestantes, fechaFinTexto };
     }
 
-    function renderizar() {
-      const contenedor = document.getElementById("listaPrestamos");
-      contenedor.innerHTML = "";
+    function toggleCamposViaje() {
+      const t = document.getElementById("vTipo").value;
+      const esCobro = t.startsWith("🚕") || t.startsWith("⚡") || t.startsWith("🔄");
+      document.getElementById("camposCobro").style.display = esCobro ? "grid" : "none";
+    }
 
-      let totalLetraMes = 0;
-      let totalAbonadoMes = 0;
+    function render() {
+      const cajas = calcularSaldosCajas();
+      document.getElementById("badgeOdo").textContent = "ODO: " + Number(state.ultimoOdo).toFixed(1) + " km";
+      document.getElementById("gOdo").value = Number(state.ultimoOdo).toFixed(1);
+      document.getElementById("cajaGas").textContent = fmt(cajas.gas);
+      document.getElementById("cajaTaller").textContent = fmt(cajas.taller);
+      document.getElementById("cajaComision").textContent = fmt(cajas.comision);
+      document.getElementById("cajaCredito").textContent = fmt(cajas.credito);
 
-      Object.entries(prestamos).forEach(([id, p]) => {
+      const costoGasKm = state.precioLitro / state.kmPorLitro;
+      document.getElementById("costoPorKmInfo").textContent =
+        "Gas: " + fmt(costoGasKm) + "/km · Taller: " + fmt(state.costoTallerKm) + "/km";
+      document.getElementById("infoRendimiento").textContent =
+        state.kmPorLitro.toFixed(2) + " km/L • " + fmt(state.precioLitro) + "/L";
+
+      // Render préstamos
+      const contP = document.getElementById("listaPrestamos");
+      contP.innerHTML = "";
+      let metaTotal = 0;
+      Object.values(state.prestamos).forEach(p => {
+        metaTotal += p.letra;
         const est = calcularEstadoPrestamo(p);
-        totalLetraMes += p.letra;
-        totalAbonadoMes += p.abonadoMesVigente;
-
         const faltaMes = Math.max(0, +(p.letra - p.abonadoMesVigente).toFixed(2));
-        const restanteParaEliminarMes = +(p.letra - (p.abonoExtraAcumulado % p.letra)).toFixed(2);
-
         const div = document.createElement("div");
         div.className = "prestamo";
         div.innerHTML = `
           <div class="prestamo-top">
             <div>
               <div class="prestamo-nombre">${p.nombre} • ${est.plazoActual} meses</div>
-              <div style="font-size:12px; color:#94a3b8; margin-top:2px;">
-                Letra: ${formatoMXN(p.letra)}/mes
-              </div>
+              <div style="font-size:11.5px; color:#94a3b8; margin-top:2px;">Letra: ${fmt(p.letra)}/mes</div>
             </div>
             <div class="prestamo-pagos">
               Pagos: ${p.pagosHechos} / ${est.plazoActual}<br>
-              <span style="font-size:12px; font-weight:400; color:#cbd5e1;">Saldo: ${formatoMXN(p.saldo)}</span>
+              <span style="font-size:11.5px; font-weight:400; color:#cbd5e1;">Saldo: ${fmt(p.saldo)}</span>
             </div>
           </div>
           <div class="prestamo-detalles">
-            <span>Mes vigente: ${formatoMXN(p.abonadoMesVigente)} (faltan ${formatoMXN(faltaMes)})</span>
+            <span>Mes vigente: ${fmt(p.abonadoMesVigente)} (faltan ${fmt(faltaMes)})</span>
           </div>
           <div class="prestamo-extra">
-            <span>Adelantado al final: <strong>${formatoMXN(p.abonoExtraAcumulado)}</strong> (${est.mesesEliminados} mes(es) menos)</span>
+            <span>Adelantado al final: <strong>${fmt(p.abonoExtraAcumulado)}</strong> (${est.mesesEliminados} mes(es) menos)</span>
             <span class="badge-fin">Termina: ${est.fechaFinTexto}</span>
           </div>
         `;
-        contenedor.appendChild(div);
+        contP.appendChild(div);
       });
 
-      const pct = totalLetraMes > 0 ? Math.min(100, (totalAbonadoMes / totalLetraMes) * 100) : 0;
-      const faltanMeta = Math.max(0, totalLetraMes - totalAbonadoMes);
-
-      document.getElementById("metaAbonado").textContent = formatoMXN(totalAbonadoMes);
-      document.getElementById("metaTotal").textContent = formatoMXN(totalLetraMes);
+      const pct = metaTotal > 0 ? Math.min(100, Math.max(0, (cajas.credito / metaTotal) * 100)) : 0;
+      const faltan = Math.max(0, metaTotal - cajas.credito);
+      document.getElementById("metaBoveda").textContent = fmt(cajas.credito);
+      document.getElementById("metaTotal").textContent = fmt(metaTotal);
       document.getElementById("barraProgreso").style.width = pct.toFixed(1) + "%";
       document.getElementById("metaPorcentaje").textContent = pct.toFixed(1) + "% de la letra del mes";
-      document.getElementById("metaFaltan").textContent = "Faltan " + formatoMXN(faltanMeta);
+      document.getElementById("metaFaltan").textContent = "Faltan " + fmt(faltan);
+
+      // Render bitácora filtrada
+      const filtrados = filtrarMovs();
+      document.getElementById("bitacoraTitulo").textContent = `Bitácora (${filtrados.length}/${state.movs.length} mov.)`;
+      const contB = document.getElementById("listaBitacora");
+      contB.innerHTML = "";
+      filtrados.slice(0, 60).forEach(m => {
+        const div = document.createElement("div");
+        div.className = "mov-item";
+        div.innerHTML = `
+          <div class="mov-info">
+            <div class="mov-tipo">${m.tipo}</div>
+            <div class="mov-meta">${m.fecha} • ${Number(m.km).toFixed(1)} km (ODO: ${m.odometro})</div>
+            <div class="mov-cajas">
+              ⛽ ${fmt(m.gasolina)} | 🔧 ${fmt(m.taller)} | 💰 ${fmt(m.comision)} | 🏦 ${fmt(m.credito)}
+            </div>
+          </div>
+          <div class="mov-der">
+            <div class="mov-cobro">${fmt(m.cobrado + (m.propina || 0))}</div>
+            <button class="btn-del" onclick="eliminarMov(${m.id})">🗑️</button>
+          </div>
+        `;
+        contB.appendChild(div);
+      });
+    }
+
+    function filtrarMovs() {
+      if (filtroActual === "todos") return state.movs;
+      if (filtroActual === "viajes") {
+        return state.movs.filter(m => m.tipo.startsWith("🚕") || m.tipo.startsWith("⚡") || m.tipo.startsWith("🔄"));
+      }
+      const hoy = new Date();
+      const dHoy = String(hoy.getDate()).padStart(2, "0") + "/" + String(hoy.getMonth() + 1).padStart(2, "0");
+      const ayer = new Date(hoy.getTime() - 86400000);
+      const dAyer = String(ayer.getDate()).padStart(2, "0") + "/" + String(ayer.getMonth() + 1).padStart(2, "0");
+      if (filtroActual === "hoy") return state.movs.filter(m => m.fecha.startsWith(dHoy));
+      if (filtroActual === "ayer") return state.movs.filter(m => m.fecha.startsWith(dAyer));
+      return state.movs.slice(0, 50);
+    }
+
+    function setFiltro(f, btn) {
+      filtroActual = f;
+      document.querySelectorAll(".filtro-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
     }
 
     function registrarAbonoAutomatico() {
       const id = document.getElementById("pagoPrestamoId").value;
       const inputMonto = document.getElementById("pagoMonto");
       const monto = parseFloat(inputMonto.value);
-      const p = prestamos[id];
+      const p = state.prestamos[id];
 
       if (!p || isNaN(monto) || monto <= 0) {
         alert("Ingresa un monto válido.");
         return;
       }
 
-      // 1. Primero garantiza cubrir lo que falte del mes vigente
       const faltaMesVigente = Math.max(0, +(p.letra - p.abonadoMesVigente).toFixed(2));
       const aplicadoMesVigente = Math.min(monto, faltaMesVigente);
       const sobranteFinal = +(monto - aplicadoMesVigente).toFixed(2);
 
-      // 2. Aplicar al mes vigente
       p.abonadoMesVigente = +(p.abonadoMesVigente + aplicadoMesVigente).toFixed(2);
       if (p.abonadoMesVigente >= p.letra) {
         p.pagosHechos += 1;
-        p.abonadoMesVigente = 0; // Listo para el siguiente mes
+        p.abonadoMesVigente = 0;
       }
-
-      // 3. Todo el sobrante se va directo a descontar de la última mensualidad
       if (sobranteFinal > 0) {
         p.abonoExtraAcumulado = +(p.abonoExtraAcumulado + sobranteFinal).toFixed(2);
       }
-
-      // 4. Descontar del saldo total
       p.saldo = Math.max(0, +(p.saldo - monto).toFixed(2));
 
-      guardarDatos();
-      renderizar();
+      state.movs.unshift({
+        id: Date.now(),
+        fecha: fechaAhoraTexto(),
+        tipo: `🏦 Abono ${p.nombre.split(" ")[0]} ${p.nombre.split(" ")[1]} (Mes: ${fmt(aplicadoMesVigente)} | Final: ${fmt(sobranteFinal)})`,
+        km: 0,
+        odometro: Number(state.ultimoOdo).toFixed(1),
+        cobrado: 0,
+        propina: 0,
+        metodo: "bank",
+        gasolina: 0,
+        taller: 0,
+        comision: 0,
+        credito: -monto
+      });
+
+      guardarEstado();
+      render();
 
       const est = calcularEstadoPrestamo(p);
       const aviso = document.getElementById("avisoPago");
       aviso.style.display = "block";
       aviso.innerHTML =
         `<strong>${p.nombre}</strong> actualizado:<br>` +
-        `• Aplicado al mes vigente: <strong>${formatoMXN(aplicadoMesVigente)}</strong><br>` +
-        `• Sobrante a la última mensualidad: <strong>${formatoMXN(sobranteFinal)}</strong><br>` +
+        `• Aplicado al mes vigente: <strong>${fmt(aplicadoMesVigente)}</strong><br>` +
+        `• Sobrante a la última mensualidad: <strong>${fmt(sobranteFinal)}</strong><br>` +
         `• Plazo: <strong>${p.pagosHechos} / ${est.plazoActual}</strong> · Termina: <strong>${est.fechaFinTexto}</strong>`;
-
       inputMonto.value = "";
     }
 
-    function reiniciarDatos() {
-      if (confirm("¿Seguro que quieres restaurar los valores iniciales de ambos préstamos?")) {
-        prestamos = structuredClone(DATOS_INICIALES);
-        guardarDatos();
-        renderizar();
-        document.getElementById("avisoPago").style.display = "none";
+    function registrarViaje() {
+      const tipoBase = document.getElementById("vTipo").value;
+      const odoFinal = parseFloat(document.getElementById("vOdoFinal").value);
+      const min = parseInt(document.getElementById("vMin").value) || 0;
+      const esCobro = tipoBase.startsWith("🚕") || tipoBase.startsWith("⚡") || tipoBase.startsWith("🔄");
+      const cobrado = esCobro ? (parseFloat(document.getElementById("vCobrado").value) || 0) : 0;
+      const propina = esCobro ? (parseFloat(document.getElementById("vPropina").value) || 0) : 0;
+      const metodo = document.getElementById("vMetodo").value;
+
+      if (isNaN(odoFinal) || odoFinal < state.ultimoOdo) {
+        alert("El odómetro final debe ser mayor o igual a " + state.ultimoOdo.toFixed(1));
+        return;
       }
+
+      const km = +(odoFinal - state.ultimoOdo).toFixed(1);
+      const gas = +(km * (state.precioLitro / state.kmPorLitro)).toFixed(2);
+      const taller = +(km * state.costoTallerKm).toFixed(2);
+
+      let comision = 0, credito = 0;
+      if (tipoBase.startsWith("🟣")) {
+        comision = +(-(gas + taller)).toFixed(2);
+        credito = 0;
+      } else {
+        const neto = cobrado - gas - taller;
+        comision = +(neto * 0.45 + propina).toFixed(2);
+        credito = +(neto * 0.55).toFixed(2);
+      }
+
+      const etiquetaProp = propina > 0 ? ` • Propina $${propina}` : "";
+      state.movs.unshift({
+        id: Date.now(),
+        fecha: fechaAhoraTexto(),
+        tipo: `${tipoBase} (${min} min)${etiquetaProp}`,
+        km,
+        odometro: `${state.ultimoOdo.toFixed(1)} → ${odoFinal.toFixed(1)}`,
+        cobrado,
+        propina,
+        metodo,
+        gasolina: gas,
+        taller,
+        comision,
+        credito
+      });
+
+      state.ultimoOdo = odoFinal;
+      document.getElementById("vOdoFinal").value = "";
+      document.getElementById("vCobrado").value = "0";
+      document.getElementById("vPropina").value = "0";
+
+      guardarEstado();
+      render();
     }
 
-    renderizar();
+    function registrarGasolina() {
+      const pesos = parseFloat(document.getElementById("gPesos").value);
+      const litros = parseFloat(document.getElementById("gLitros").value);
+      const odo = parseFloat(document.getElementById("gOdo").value);
+      const lleno = document.getElementById("gLleno").checked;
+
+      if (isNaN(pesos) || pesos <= 0 || isNaN(litros) || litros <= 0 || isNaN(odo)) {
+        alert("Completa pesos, litros y odómetro.");
+        return;
+      }
+
+      const precioL = +(pesos / litros).toFixed(2);
+      state.precioLitro = precioL;
+      let extraTxt = "";
+      if (lleno && odo > state.ultimoOdoGasLleno) {
+        const kmRec = odo - state.ultimoOdoGasLleno;
+        state.kmPorLitro = +(kmRec / litros).toFixed(2);
+        state.ultimoOdoGasLleno = odo;
+        extraTxt = ` • Calibrado a ${state.kmPorLitro.toFixed(2)} km/L`;
+      }
+
+      state.movs.unshift({
+        id: Date.now(),
+        fecha: fechaAhoraTexto(),
+        tipo: `⛽ Carga Gasolina (${litros}L @ $${precioL}/L)${extraTxt}`,
+        km: 0,
+        odometro: odo.toFixed(1),
+        cobrado: 0,
+        propina: 0,
+        metodo: "cash",
+        gasolina: -pesos,
+        taller: 0,
+        comision: 0,
+        credito: 0
+      });
+
+      if (odo > state.ultimoOdo) state.ultimoOdo = odo;
+      document.getElementById("gPesos").value = "";
+      document.getElementById("gLitros").value = "";
+      guardarEstado();
+      render();
+    }
+
+    function registrarTaller() {
+      const concepto = document.getElementById("tConcepto").value.trim() || "Gasto Taller";
+      const monto = parseFloat(document.getElementById("tMonto").value);
+      if (isNaN(monto) || monto <= 0) {
+        alert("Ingresa un monto válido.");
+        return;
+      }
+
+      state.movs.unshift({
+        id: Date.now(),
+        fecha: fechaAhoraTexto(),
+        tipo: `🔧 ${concepto}`,
+        km: 0,
+        odometro: Number(state.ultimoOdo).toFixed(1),
+        cobrado: 0,
+        propina: 0,
+        metodo: "cash",
+        gasolina: 0,
+        taller: -monto,
+        comision: 0,
+        credito: 0
+      });
+
+      document.getElementById("tConcepto").value = "";
+      document.getElementById("tMonto").value = "";
+      guardarEstado();
+      render();
+    }
+
+    function eliminarMov(id) {
+      if (!confirm("¿Eliminar este movimiento de la bitácora?")) return;
+      state.movs = state.movs.filter(m => m.id !== id);
+      guardarEstado();
+      render();
+    }
+
+    function exportarCSV() {
+      const headers = ["Fecha","Tipo","Km","Odometro","Cobrado","Propina","MetodoPago","Gasolina","Taller","Comision","Credito"];
+      const rows = state.movs.map(m => [
+        `"${m.fecha.replace(/"/g, '""')}"`,
+        `"${m.tipo.replace(/"/g, '""')}"`,
+        m.km,
+        `"${m.odometro}"`,
+        m.cobrado,
+        m.propina || 0,
+        m.metodo,
+        m.gasolina,
+        m.taller,
+        m.comision,
+        m.credito
+      ].join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "corolla_hev_export.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetearTodo() {
+      if (!confirm("¿Restaurar todos los datos a los 145 registros originales del CSV?")) return;
+      state = structuredClone(ESTADO_INICIAL);
+      guardarEstado();
+      render();
+    }
+
+    toggleCamposViaje();
+    render();
   </script>
 </body>
 </html>
