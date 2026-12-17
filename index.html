@@ -35,7 +35,7 @@
     body {
       background-color: var(--bg-main);
       color: var(--text-main);
-      padding-bottom: 84px;
+      padding-bottom: 32px;
       overflow-x: hidden;
     }
 
@@ -104,33 +104,19 @@
     .pill-btn.offline { border-color: var(--amber); color: #fcd34d; }
     .pill-btn.pending { border-color: var(--blue); color: #93c5fd; }
 
+    /* UNA SOLA COLUMNA CONTINUA */
     .app-container {
-      max-width: 480px;
+      max-width: 520px;
       margin: 0 auto;
       padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
     }
 
-    .tab-section { display: none; }
-    .tab-section.active { display: block; }
-
-    @media (min-width: 768px) {
-      body { padding-bottom: 20px; }
-      .app-container {
-        max-width: 1120px;
-        display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 16px;
-        align-items: start;
-      }
-      .bottom-nav { display: none !important; }
-      #sec-ruta { display: block !important; grid-column: 1; }
-      .right-column-desktop {
-        grid-column: 2;
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-      }
-      #sec-bovedas, #sec-tarifas { display: block !important; }
+    .tab-section {
+      display: block !important;
+      width: 100%;
     }
 
     .card {
@@ -425,34 +411,6 @@
     .pay-cash { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
     .pay-bank { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
 
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #0f172a;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 8px 4px;
-      z-index: 50;
-    }
-
-    .nav-item {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .nav-item.active { color: var(--emerald); }
-
     .badge-phase {
       background: rgba(16, 185, 129, 0.15);
       color: #6ee7b7;
@@ -612,8 +570,8 @@
 
   <main class="app-container">
 
-    <!-- COLUMNA 1: CONTROL DE RUTA Y TABLERO OPERATIVO -->
-    <section id="sec-ruta" class="tab-section active">
+    <!-- BLOQUE 1 (PRIMERA CAPTURA): CONTROL DE RUTA Y TABLERO OPERATIVO -->
+    <section id="sec-ruta" class="tab-section">
       <div class="card">
         <div class="card-header">
           <span class="card-title">Control Rápido por Odómetro</span>
@@ -823,224 +781,274 @@
       </div>
     </section>
 
-    <!-- COLUMNA DERECHA -->
-    <div class="right-column-desktop">
+    <!-- BLOQUE 2 (SEGUNDA CAPTURA, CONTINÚA DEBAJO): BÓVEDAS, ABONOS, GASOLINA, TALLER Y BITÁCORA -->
+    <section id="sec-bovedas" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="active-month-label">Meta Mensual Crédito</span>
+          <strong style="color:var(--emerald);" id="credit-goal-text">$0 / $7,783.09</strong>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="credit-progress-bar"></div>
+        </div>
+        <div style="font-size:11px; color:var(--text-muted); display:flex; justify-content:space-between; margin-bottom:12px;">
+          <span id="credit-pct">0% completado</span>
+          <span id="credit-rem">Faltan $7,783.09</span>
+        </div>
 
-      <!-- SECCIÓN 2: BÓVEDAS Y PLAN DUAL DE CRÉDITO -->
-      <section id="sec-bovedas" class="tab-section">
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title" id="active-month-label">Meta Mensual Crédito</span>
-            <strong style="color:var(--emerald);" id="credit-goal-text">$0 / $7,783.09</strong>
+        <div class="loan-card">
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <strong style="color:#60a5fa;">Préstamo 1 (Inicia 1 Dic • 6 meses)</strong>
+            <span id="loan1-count" style="font-weight:700;">Pagos: 1 / 6</span>
           </div>
-          <div class="progress-wrap">
-            <div class="progress-bar" id="credit-progress-bar"></div>
+          <div style="display:flex; justify-content:space-between; color:var(--text-muted);">
+            <span>Letra: <strong>$7,783.09</strong>/mes</span>
+            <span>Saldo: <strong id="loan1-bal" style="color:#fff;">$38,915.45</strong></span>
           </div>
-          <div style="font-size:11px; color:var(--text-muted); display:flex; justify-content:space-between; margin-bottom:12px;">
-            <span id="credit-pct">0% completado</span>
-            <span id="credit-rem">Faltan $7,783.09</span>
-          </div>
-
-          <div class="loan-card">
-            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-              <strong style="color:#60a5fa;">Préstamo 1 (Inicia 1 Dic • 6 meses)</strong>
-              <span id="loan1-count" style="font-weight:700;">Pagos: 1 / 6</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; color:var(--text-muted);">
-              <span>Letra: <strong>$7,783.09</strong>/mes</span>
-              <span>Saldo: <strong id="loan1-bal" style="color:#fff;">$38,915.45</strong></span>
-            </div>
-          </div>
-
-          <div class="loan-card">
-            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-              <strong style="color:#a78bfa;">Préstamo 2 (Inicia 1 Ene • 60 meses)</strong>
-              <span id="loan2-count" style="font-weight:700;">Pagos: 0 / 60</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; color:var(--text-muted);">
-              <span>Letra: <strong>$5,297.95</strong>/mes</span>
-              <span>Saldo: <strong id="loan2-bal" style="color:#fff;">$317,877.00</strong></span>
-            </div>
-          </div>
-
-          <button class="btn-action bg-purple" style="padding:11px; font-size:13px; margin-top:8px;" onclick="pagarMensualidadActual()">
-            ✅ Registrar Pago de Mensualidad del Mes
-          </button>
-
-          <div class="vault-grid" style="margin-top:12px; margin-bottom:0;">
-            <div class="vault-box">
-              <div class="vault-name">⛽ Caja Gasolina</div>
-              <div class="vault-amount" style="color:#60a5fa;" id="v-gas">-$238.60</div>
-            </div>
-            <div class="vault-box">
-              <div class="vault-name">🔧 Taller / Llantas</div>
-              <div class="vault-amount" style="color:#fbbf24;" id="v-maint">$1,805.53</div>
-            </div>
-            <div class="vault-box">
-              <div class="vault-name">👨‍✈️ Tu Comisión Libre</div>
-              <div class="vault-amount" style="color:#34d399;" id="v-comm">$3,117.09</div>
-            </div>
-            <div class="vault-box">
-              <div class="vault-name">🏦 Bóveda Crédito</div>
-              <div class="vault-amount" style="color:#a78bfa;" id="v-credit">-$2,168.98</div>
-            </div>
+          <div id="loan1-extra-wrap" style="font-size:11px; color:#93c5fd; margin-top:4px; display:none;">
+            Abonos extra registrados: <strong id="loan1-extra">$0.00</strong>
           </div>
         </div>
 
-        <!-- Registro de Recarga de Gasolina -->
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">⛽ Registrar Carga de Gasolina</span>
-            <span style="font-size:11px; color:var(--emerald);" id="current-kml-badge">21.65 km/L</span>
+        <div class="loan-card">
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <strong style="color:#a78bfa;">Préstamo 2 (Inicia 1 Ene • 60 meses)</strong>
+            <span id="loan2-count" style="font-weight:700;">Pagos: 0 / 60</span>
           </div>
-          <div class="row-2">
-            <div class="form-group">
-              <label>Pesos Pagados ($)</label>
-              <input type="number" id="fuel-pesos" placeholder="Ej. 725.87" oninput="previsualizarGasolina()">
-            </div>
-            <div class="form-group">
-              <label>Litros Cargados (L)</label>
-              <input type="number" id="fuel-liters" placeholder="Ej. 30.257" step="0.001" oninput="previsualizarGasolina()">
-            </div>
+          <div style="display:flex; justify-content:space-between; color:var(--text-muted);">
+            <span>Letra: <strong>$5,297.95</strong>/mes</span>
+            <span>Saldo: <strong id="loan2-bal" style="color:#fff;">$317,877.00</strong></span>
           </div>
-          <div class="row-2">
-            <div class="form-group">
-              <label>Odómetro Actual (ODO)</label>
-              <input type="number" id="fuel-odo" step="0.1">
-            </div>
-            <div class="form-group" style="display:flex; align-items:center; padding-top:18px;">
-              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:#fff;">
-                <input type="checkbox" id="fuel-full" checked style="width:18px; height:18px;">
-                ¿Tanque Lleno?
-              </label>
-            </div>
+          <div id="loan2-extra-wrap" style="font-size:11px; color:#c4b5fd; margin-top:4px; display:none;">
+            Abonos extra registrados: <strong id="loan2-extra">$0.00</strong>
           </div>
-          <div id="fuel-calc-preview" style="font-size:12px; color:#93c5fd; margin-bottom:10px;">
-            Ingresa pesos y litros para calcular $/L y rendimiento real.
-          </div>
-          <button class="btn-action bg-blue" style="padding:12px; font-size:14px;" onclick="registrarGasolina()">
-            Guardar Ticket y Descontar de Caja Gasolina
+        </div>
+
+        <div class="row-2" style="margin-top:8px;">
+          <button class="btn-action bg-purple" style="padding:11px; font-size:13px; margin-bottom:0;" onclick="pagarMensualidadActual()">
+            ✅ Pagar Mensualidad
+          </button>
+          <button class="btn-action bg-teal" style="padding:11px; font-size:13px; margin-bottom:0;" onclick="abrirModalAbono()">
+            ➕ Registrar Abono
           </button>
         </div>
 
-        <!-- Gasto de Taller -->
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">🔧 Registrar Gasto de Taller / Llantas</span>
+        <div class="vault-grid" style="margin-top:12px; margin-bottom:0;">
+          <div class="vault-box">
+            <div class="vault-name">⛽ Caja Gasolina</div>
+            <div class="vault-amount" style="color:#60a5fa;" id="v-gas">-$238.60</div>
           </div>
-          <div class="row-2">
-            <div class="form-group">
-              <label>Concepto</label>
-              <input type="text" id="maint-desc" placeholder="Ej. Cambio aceite / Lavado">
-            </div>
-            <div class="form-group">
-              <label>Monto ($ MXN)</label>
-              <input type="number" id="maint-cost" placeholder="Ej. 150">
-            </div>
+          <div class="vault-box">
+            <div class="vault-name">🔧 Taller / Llantas</div>
+            <div class="vault-amount" style="color:#fbbf24;" id="v-maint">$1,805.53</div>
           </div>
-          <button class="btn-action bg-amber" style="padding:11px; font-size:14px;" onclick="registrarMantenimiento()">
-            Descontar de Caja Taller
-          </button>
-        </div>
-
-        <!-- Historial y Exportación con Filtros y Edición Individual -->
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Bitácora (<span id="history-count-label">83</span> mov.)</span>
-            <div style="display:flex; gap:6px;">
-              <button class="mini-btn bg-blue" onclick="exportarCSV()">📥 CSV</button>
-              <button class="mini-btn bg-red" onclick="reiniciarTodo()">🗑️ Reset</button>
-            </div>
+          <div class="vault-box">
+            <div class="vault-name">👨‍✈️ Tu Comisión Libre</div>
+            <div class="vault-amount" style="color:#34d399;" id="v-comm">$3,117.09</div>
           </div>
-
-          <div class="filter-bar">
-            <button class="filter-chip active" onclick="cambiarFiltroBitacora('ALL', this)">Todos</button>
-            <button class="filter-chip" onclick="cambiarFiltroBitacora('TODAY', this)">Hoy</button>
-            <button class="filter-chip" onclick="cambiarFiltroBitacora('YESTERDAY', this)">Ayer</button>
-            <button class="filter-chip" onclick="cambiarFiltroBitacora('WEEK', this)">Semana</button>
-            <button class="filter-chip" onclick="cambiarFiltroBitacora('SERVICES', this)">Solo Viajes</button>
-          </div>
-
-          <div id="history-list" style="max-height:380px; overflow-y:auto;">
-            <div style="color:var(--text-muted); font-size:12px;">Cargando movimientos...</div>
+          <div class="vault-box">
+            <div class="vault-name">🏦 Bóveda Crédito</div>
+            <div class="vault-amount" style="color:#a78bfa;" id="v-credit">-$2,168.98</div>
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- SECCIÓN 3: TARIFAS BIDIRECCIONALES Y AJUSTES NUBE -->
-      <section id="sec-tarifas" class="tab-section">
-        <div class="card" id="card-tarifas-form">
-          <div class="card-header">
-            <span class="card-title">Tarifas Fijas Bidireccionales (↔)</span>
-          </div>
-          <input type="hidden" id="edit-route-index" value="-1">
+      <!-- Registro de Recarga de Gasolina -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">⛽ Registrar Carga de Gasolina</span>
+          <span style="font-size:11px; color:var(--emerald);" id="current-kml-badge">21.65 km/L</span>
+        </div>
+        <div class="row-2">
           <div class="form-group">
-            <label>Nombre de la Ruta</label>
-            <input type="text" id="route-name" placeholder="Ej. Villa Juárez ↔ Ley del Valle">
-          </div>
-          <div class="row-2">
-            <div class="form-group">
-              <label>Distancia (km)</label>
-              <input type="number" id="route-km" placeholder="22">
-            </div>
-            <div class="form-group">
-              <label>Tarifa Fija ($ MXN)</label>
-              <input type="number" id="route-price" placeholder="300">
-            </div>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button class="btn-action bg-emerald" style="padding:11px; font-size:14px; margin-bottom:0;" id="btn-save-route" onclick="guardarTarifa()">
-              + Guardar Tarifa Fija
-            </button>
-            <button class="btn-action bg-slate hidden" style="padding:11px; font-size:14px; margin-bottom:0; width:45%;" id="btn-cancel-route" onclick="cancelarEdicionTarifa()">
-              Cancelar
-            </button>
-          </div>
-          <div id="routes-list" style="margin-top:12px;"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Parámetros del Corolla y Nube</span>
-          </div>
-          <div class="row-2">
-            <div class="form-group">
-              <label>Precio Gasolina ($/L)</label>
-              <input type="number" id="cfg-gas-price" step="0.01" onchange="guardarConfig()">
-            </div>
-            <div class="form-group">
-              <label>Rendimiento (km/L)</label>
-              <input type="number" id="cfg-kml" step="0.1" onchange="guardarConfig()">
-            </div>
-          </div>
-          <div class="row-2">
-            <div class="form-group">
-              <label>Desgaste/Taller ($/km)</label>
-              <input type="number" id="cfg-maint-km" step="0.05" onchange="guardarConfig()">
-            </div>
-            <div class="form-group">
-              <label>Tu Comisión (% Libre)</label>
-              <input type="number" id="cfg-comm-pct" min="10" max="90" onchange="guardarConfig()">
-            </div>
+            <label>Pesos Pagados ($)</label>
+            <input type="number" id="fuel-pesos" placeholder="Ej. 725.87" oninput="previsualizarGasolina()">
           </div>
           <div class="form-group">
-            <label>URL Firebase Realtime Database (Auto-Sync WiFi)</label>
-            <input type="url" id="cfg-firebase-url" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com" onchange="guardarConfig()">
-          </div>
-          <button class="btn-action bg-blue" style="padding:11px; font-size:14px;" onclick="sincronizarFirebase(true)">
-            ☁️ Subir Datos Ahora a Firebase
-          </button>
-          <button class="btn-action bg-slate" style="padding:10px; font-size:13px;" onclick="restaurarDesdeFirebase()">
-            ⬇️ Descargar Respaldo desde Firebase
-          </button>
-          <div id="sync-log" style="font-size:11px; color:var(--text-muted); margin-top:6px;">
-            Modo Offline-First activo: todo se guarda primero en tu teléfono y sube automático al detectar Wi-Fi.
+            <label>Litros Cargados (L)</label>
+            <input type="number" id="fuel-liters" placeholder="Ej. 30.257" step="0.001" oninput="previsualizarGasolina()">
           </div>
         </div>
-      </section>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Odómetro Actual (ODO)</label>
+            <input type="number" id="fuel-odo" step="0.1">
+          </div>
+          <div class="form-group" style="display:flex; align-items:center; padding-top:18px;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:#fff;">
+              <input type="checkbox" id="fuel-full" checked style="width:18px; height:18px;">
+              ¿Tanque Lleno?
+            </label>
+          </div>
+        </div>
+        <div id="fuel-calc-preview" style="font-size:12px; color:#93c5fd; margin-bottom:10px;">
+          Ingresa pesos y litros para calcular $/L y rendimiento real.
+        </div>
+        <button class="btn-action bg-blue" style="padding:12px; font-size:14px;" onclick="registrarGasolina()">
+          Guardar Ticket y Descontar de Caja Gasolina
+        </button>
+      </div>
 
-    </div>
+      <!-- Gasto de Taller -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🔧 Registrar Gasto de Taller / Llantas</span>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Concepto</label>
+            <input type="text" id="maint-desc" placeholder="Ej. Cambio aceite / Lavado">
+          </div>
+          <div class="form-group">
+            <label>Monto ($ MXN)</label>
+            <input type="number" id="maint-cost" placeholder="Ej. 150">
+          </div>
+        </div>
+        <button class="btn-action bg-amber" style="padding:11px; font-size:14px;" onclick="registrarMantenimiento()">
+          Descontar de Caja Taller
+        </button>
+      </div>
+
+      <!-- Historial y Exportación con Filtros y Edición Individual -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Bitácora (<span id="history-count-label">83</span> mov.)</span>
+          <div style="display:flex; gap:6px;">
+            <button class="mini-btn bg-blue" onclick="exportarCSV()">📥 CSV</button>
+            <button class="mini-btn bg-red" onclick="reiniciarTodo()">🗑️ Reset</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-chip active" onclick="cambiarFiltroBitacora('ALL', this)">Todos</button>
+          <button class="filter-chip" onclick="cambiarFiltroBitacora('TODAY', this)">Hoy</button>
+          <button class="filter-chip" onclick="cambiarFiltroBitacora('YESTERDAY', this)">Ayer</button>
+          <button class="filter-chip" onclick="cambiarFiltroBitacora('WEEK', this)">Semana</button>
+          <button class="filter-chip" onclick="cambiarFiltroBitacora('SERVICES', this)">Solo Viajes</button>
+          <button class="filter-chip" onclick="cambiarFiltroBitacora('LOANS', this)">Abonos</button>
+        </div>
+
+        <div id="history-list" style="max-height:380px; overflow-y:auto;">
+          <div style="color:var(--text-muted); font-size:12px;">Cargando movimientos...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: TARIFAS BIDIRECCIONALES Y AJUSTES NUBE -->
+    <section id="sec-tarifas" class="tab-section">
+      <div class="card" id="card-tarifas-form">
+        <div class="card-header">
+          <span class="card-title">Tarifas Fijas Bidireccionales (↔)</span>
+        </div>
+        <input type="hidden" id="edit-route-index" value="-1">
+        <div class="form-group">
+          <label>Nombre de la Ruta</label>
+          <input type="text" id="route-name" placeholder="Ej. Villa Juárez ↔ Ley del Valle">
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Distancia (km)</label>
+            <input type="number" id="route-km" placeholder="22">
+          </div>
+          <div class="form-group">
+            <label>Tarifa Fija ($ MXN)</label>
+            <input type="number" id="route-price" placeholder="300">
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-action bg-emerald" style="padding:11px; font-size:14px; margin-bottom:0;" id="btn-save-route" onclick="guardarTarifa()">
+            + Guardar Tarifa Fija
+          </button>
+          <button class="btn-action bg-slate hidden" style="padding:11px; font-size:14px; margin-bottom:0; width:45%;" id="btn-cancel-route" onclick="cancelarEdicionTarifa()">
+            Cancelar
+          </button>
+        </div>
+        <div id="routes-list" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Parámetros del Corolla y Nube</span>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Precio Gasolina ($/L)</label>
+            <input type="number" id="cfg-gas-price" step="0.01" onchange="guardarConfig()">
+          </div>
+          <div class="form-group">
+            <label>Rendimiento (km/L)</label>
+            <input type="number" id="cfg-kml" step="0.1" onchange="guardarConfig()">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Desgaste/Taller ($/km)</label>
+            <input type="number" id="cfg-maint-km" step="0.05" onchange="guardarConfig()">
+          </div>
+          <div class="form-group">
+            <label>Tu Comisión (% Libre)</label>
+            <input type="number" id="cfg-comm-pct" min="10" max="90" onchange="guardarConfig()">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>URL Firebase Realtime Database (Auto-Sync WiFi)</label>
+          <input type="url" id="cfg-firebase-url" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com" onchange="guardarConfig()">
+        </div>
+        <button class="btn-action bg-blue" style="padding:11px; font-size:14px;" onclick="sincronizarFirebase(true)">
+          ☁️ Subir Datos Ahora a Firebase
+        </button>
+        <button class="btn-action bg-slate" style="padding:10px; font-size:13px;" onclick="restaurarDesdeFirebase()">
+          ⬇️ Descargar Respaldo desde Firebase
+        </button>
+        <div id="sync-log" style="font-size:11px; color:var(--text-muted); margin-top:6px;">
+          Modo Offline-First activo: todo se guarda primero en tu teléfono y sube automático al detectar Wi-Fi.
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <!-- MODAL: REGISTRAR ABONO / PAGO LIBRE A CRÉDITO -->
+  <div id="abono-modal" class="modal-backdrop hidden" onclick="if(event.target===this) cerrarModalAbono()">
+    <div class="modal-box">
+      <div class="modal-title">➕ Registrar Abono a Crédito</div>
+      <div class="modal-desc">Registra un abono parcial o extra desde tu Bóveda Crédito (se guarda en bitácora y actualiza el saldo).</div>
+
+      <div class="form-group">
+        <label>¿A qué se aplica el abono?</label>
+        <select id="abono-target">
+          <option value="loan1">Préstamo 1 (Descuenta saldo de Préstamo 1)</option>
+          <option value="loan2">Préstamo 2 (Descuenta saldo de Préstamo 2)</option>
+          <option value="vault_only">Solo descontar de Bóveda Crédito</option>
+          <option value="vault_add">Aportación extra (Sumar a Bóveda Crédito)</option>
+        </select>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>Monto del Abono ($)</label>
+          <input type="number" id="abono-amount" step="0.01" inputmode="decimal" placeholder="Ej. 1500">
+        </div>
+        <div class="form-group">
+          <label>Método</label>
+          <select id="abono-pay-method">
+            <option value="bank">💳 Transferencia</option>
+            <option value="cash">💵 Efectivo</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Nota / Concepto (Opcional)</label>
+        <input type="text" id="abono-note" placeholder="Ej. Abono anticipado quincena">
+      </div>
+
+      <div class="modal-btns">
+        <button class="btn-action bg-slate" style="padding:12px; font-size:14px; margin:0;" onclick="cerrarModalAbono()">Cancelar</button>
+        <button class="btn-action bg-emerald" style="padding:12px; font-size:14px; margin:0;" onclick="guardarAbonoCredito()">Guardar Abono</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL DE SELLO DE ODÓMETRO, BOTONES +KM, GPS, COBRO, PROPINA Y PAGO -->
   <div id="odo-modal" class="modal-backdrop hidden">
@@ -1225,22 +1233,6 @@
     </div>
   </div>
 
-  <!-- NAVEGACIÓN INFERIOR MÓVIL -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" onclick="cambiarTab('ruta', this)">
-      <span style="font-size:18px;">🧭</span>
-      <span>En Ruta</span>
-    </button>
-    <button class="nav-item" onclick="cambiarTab('bovedas', this)">
-      <span style="font-size:18px;">🏦</span>
-      <span>Crédito / Cajas</span>
-    </button>
-    <button class="nav-item" onclick="cambiarTab('tarifas', this)">
-      <span style="font-size:18px;">⚙️</span>
-      <span>Tarifas / Nube</span>
-    </button>
-  </nav>
-
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -1271,9 +1263,11 @@
           loan1Monthly: 7783.09,
           loan1TotalMonths: 6,
           loan1PaidMonths: 1,
+          loan1ExtraPaid: 0,
           loan2Monthly: 5297.95,
           loan2TotalMonths: 60,
-          loan2PaidMonths: 0
+          loan2PaidMonths: 0,
+          loan2ExtraPaid: 0
         },
         vaults: {
           gas: -238.60,
@@ -1326,7 +1320,6 @@
       payMethod: 'cash'
     };
 
-    // GPS EN SEGUNDO PLANO DURANTE TRAMOS ACTIVOS
     function iniciarRastreoGps() {
       live.gpsKmTramo = 0;
       live.gpsStartCoords = null;
@@ -1383,9 +1376,10 @@
             loans: { ...state.loans, ...(parsed.loans || {}) },
             vaults: { ...state.vaults, ...(parsed.vaults || {}) }
           };
+          if (typeof state.loans.loan1ExtraPaid !== 'number') state.loans.loan1ExtraPaid = 0;
+          if (typeof state.loans.loan2ExtraPaid !== 'number') state.loans.loan2ExtraPaid = 0;
         } catch (e) { console.error(e); }
       } else {
-        // Conserva URL de Firebase si ya la tenía en v14
         const prevV14 = localStorage.getItem('corolla_hev_flotilla_v14');
         if (prevV14) {
           try {
@@ -1684,6 +1678,68 @@
       }
     }, 1000);
 
+    // MODAL ABONO LIBRE
+    function abrirModalAbono() {
+      document.getElementById('abono-amount').value = '';
+      document.getElementById('abono-note').value = '';
+      document.getElementById('abono-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('abono-amount').focus(), 100);
+    }
+
+    function cerrarModalAbono() {
+      document.getElementById('abono-modal').classList.add('hidden');
+    }
+
+    function guardarAbonoCredito() {
+      const target = document.getElementById('abono-target').value;
+      const amount = parseFloat(document.getElementById('abono-amount').value);
+      const payMethod = document.getElementById('abono-pay-method').value;
+      const note = document.getElementById('abono-note').value.trim();
+
+      if (isNaN(amount) || amount <= 0) {
+        alert('Ingresa un monto de abono válido mayor a 0.');
+        return;
+      }
+
+      let label = '🏦 Abono Crédito';
+      let creditDelta = -amount;
+
+      if (target === 'loan1') {
+        state.loans.loan1ExtraPaid = (state.loans.loan1ExtraPaid || 0) + amount;
+        label = `🏦 Abono Préstamo 1 ($${amount.toFixed(2)})`;
+      } else if (target === 'loan2') {
+        state.loans.loan2ExtraPaid = (state.loans.loan2ExtraPaid || 0) + amount;
+        label = `🏦 Abono Préstamo 2 ($${amount.toFixed(2)})`;
+      } else if (target === 'vault_only') {
+        label = `🏦 Abono / Retiro Bóveda Crédito ($${amount.toFixed(2)})`;
+      } else if (target === 'vault_add') {
+        creditDelta = amount;
+        label = `🏦 Aportación Extra a Bóveda Crédito (+$${amount.toFixed(2)})`;
+      }
+
+      if (note) label += ` • ${note}`;
+
+      state.vaults.credit += creditDelta;
+      state.history.unshift({
+        date: new Date().toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }),
+        timestamp: Date.now(),
+        type: label,
+        km: '0',
+        odoRange: state.odometer.toFixed(1),
+        charged: '0.00',
+        gas: '0.00',
+        maint: '0.00',
+        comm: '0.00',
+        credit: creditDelta.toFixed(2),
+        payMethod: payMethod,
+        tip: '0.00',
+        loanTarget: target
+      });
+
+      cerrarModalAbono();
+      guardarEstado();
+    }
+
     function abrirModalOdo({ action, title, desc, refOdo, defaultOdo, askFare = false, isRoundTrip = false, allowEqualOdo = true, checkStartGap = false }) {
       modalContext = { action, refOdo, askFare, isRoundTrip, allowEqualOdo, checkStartGap, payMethod: live.payMethod || 'cash', returnMode: '50' };
       document.getElementById('modal-title').textContent = title;
@@ -1883,7 +1939,6 @@
         }
       }
 
-      // Resolver hueco de odómetro si estaba iniciando jornada
       if (modalContext.checkStartGap && (odoVal - modalContext.refOdo) > 0.2) {
         const gapAction = document.getElementById('modal-gap-type').value;
         const gapKm = odoVal - modalContext.refOdo;
@@ -2287,7 +2342,6 @@
       cerrarServicioCompleto(live.fareBase, '🚕 Servicio (Cerrado en Zona)', live.odoDrop, live.odoStart, live.tipBase, live.payMethod);
     }
 
-    // BALANCE CERO + PROPINA 100% PARA CHOFER + MÉTODO DE PAGO
     function cerrarServicioCompleto(totalCobrado, tipoEtiqueta, odoFinal, odoInicioRef, tipAmount = 0, payMethod = 'cash') {
       const totalKm = live.kmAB + live.kmBC + live.kmCA;
       const gasCost = totalKm * (state.config.gasPrice / state.config.kml);
@@ -2368,7 +2422,6 @@
       }
     }
 
-    // EDICIÓN Y ELIMINACIÓN DE REGISTROS INDIVIDUALES EN BITÁCORA
     function abrirModalEdicionLog(idx) {
       const item = state.history[idx];
       if (!item) return;
@@ -2406,7 +2459,7 @@
       const esVueltaPersonal = String(nuevoTipo).includes('Vuelta Personal') || String(nuevoTipo).includes('🟣');
       const esGasolina = String(nuevoTipo).includes('⛽') || (parseFloat(item.gas) < 0 && parseFloat(item.charged) === 0);
       const esTaller = String(nuevoTipo).includes('🔧') || (parseFloat(item.maint) < 0 && parseFloat(item.charged) === 0);
-      const esPagoCredito = String(nuevoTipo).includes('🏦 Pago Mensualidad');
+      const esPagoCredito = String(nuevoTipo).includes('🏦');
 
       if (esPagoCredito) {
         return { charged: '0.00', gas: '0.00', maint: '0.00', comm: '0.00', credit: item.credit };
@@ -2521,6 +2574,12 @@
       state.vaults.comm -= (parseFloat(item.comm) || 0);
       state.vaults.credit -= (parseFloat(item.credit) || 0);
 
+      if (item.loanTarget === 'loan1') {
+        state.loans.loan1ExtraPaid = Math.max(0, (state.loans.loan1ExtraPaid || 0) - Math.abs(parseFloat(item.credit) || 0));
+      } else if (item.loanTarget === 'loan2') {
+        state.loans.loan2ExtraPaid = Math.max(0, (state.loans.loan2ExtraPaid || 0) - Math.abs(parseFloat(item.credit) || 0));
+      }
+
       state.history.splice(idx, 1);
       guardarEstado();
     }
@@ -2564,7 +2623,7 @@
         alert('¡Felicidades! Ya liquidaste ambos préstamos.');
         return;
       }
-      if (!confirm(`¿Registrar el pago de la mensualidad actual por $${meta.toLocaleString('es-MX', { minimumFractionDigits: 2 })} MXN? Se descontará de tu Bóveda Crédito.`)) {
+      if (!confirm(`¿Registrar el pago de la mensualidad actual por $${meta.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} MXN? Se descontará de tu Bóveda Crédito.`)) {
         return;
       }
 
@@ -2588,13 +2647,6 @@
       });
 
       guardarEstado();
-    }
-
-    function cambiarTab(tab, el) {
-      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
-      document.getElementById('sec-' + tab).classList.add('active');
-      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-      el.classList.add('active');
     }
 
     function calibrarOdometro() {
@@ -2768,7 +2820,7 @@
     async function sincronizarFirebase(manual = false) {
       const url = state.config.firebaseUrl;
       if (!url) {
-        if (manual) alert('Pega primero la URL de tu Firebase Realtime Database en la pestaña Tarifas / Nube.');
+        if (manual) alert('Pega primero la URL de tu Firebase Realtime Database en la sección Tarifas / Nube.');
         return;
       }
       if (!navigator.onLine) {
@@ -2918,18 +2970,24 @@
       document.getElementById('credit-goal-text').textContent = `$${state.vaults.credit.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / $${meta.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       document.getElementById('credit-progress-bar').style.width = pct.toFixed(1) + '%';
       document.getElementById('credit-pct').textContent = pct.toFixed(1) + '% de la letra del mes';
-      document.getElementById('credit-rem').textContent = rem > 0 ? `Faltan $${rem.toLocaleString('es-MX', { minimumFractionDigits: 2 })}` : '¡Meta del mes cubierta!';
+      document.getElementById('credit-rem').textContent = rem > 0 ? `Faltan $${rem.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '¡Meta del mes cubierta!';
 
       const l = state.loans;
+      const extra1 = l.loan1ExtraPaid || 0;
       const rem1 = Math.max(0, l.loan1TotalMonths - l.loan1PaidMonths);
-      const bal1 = rem1 * l.loan1Monthly;
+      const bal1 = Math.max(0, (rem1 * l.loan1Monthly) - extra1);
       document.getElementById('loan1-count').textContent = `Pagos: ${l.loan1PaidMonths} / ${l.loan1TotalMonths}`;
       document.getElementById('loan1-bal').textContent = '$' + bal1.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('loan1-extra-wrap').style.display = extra1 > 0 ? 'block' : 'none';
+      document.getElementById('loan1-extra').textContent = '$' + extra1.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+      const extra2 = l.loan2ExtraPaid || 0;
       const rem2 = Math.max(0, l.loan2TotalMonths - l.loan2PaidMonths);
-      const bal2 = rem2 * l.loan2Monthly;
+      const bal2 = Math.max(0, (rem2 * l.loan2Monthly) - extra2);
       document.getElementById('loan2-count').textContent = `Pagos: ${l.loan2PaidMonths} / ${l.loan2TotalMonths}`;
       document.getElementById('loan2-bal').textContent = '$' + bal2.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('loan2-extra-wrap').style.display = extra2 > 0 ? 'block' : 'none';
+      document.getElementById('loan2-extra').textContent = '$' + extra2.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
       document.getElementById('current-kml-badge').textContent = `${state.config.kml} km/L • $${state.config.gasPrice}/L`;
 
@@ -2967,6 +3025,7 @@
       const filtrados = state.history.map((h, originalIdx) => ({ h, originalIdx })).filter(({ h }) => {
         if (currentFilter === 'ALL') return true;
         if (currentFilter === 'SERVICES') return parseFloat(h.charged) > 0;
+        if (currentFilter === 'LOANS') return String(h.type).includes('🏦');
         const f = obtenerFechaMovimiento(h);
         if (!f) return true;
         if (currentFilter === 'TODAY') return f >= inicioHoy;
