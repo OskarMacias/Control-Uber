@@ -549,44 +549,207 @@
       gap: 10px;
     }
 
-    /* === ESCALA GRANDE LEGIBLE PARA S24 ULTRA === */
-    body {
-      font-size: 16px !important;
+    /* === ESCALA EXTRA GRANDE TÁCTIL PARA S24 ULTRA === */
+    html {
+      font-size: 18px !important;
+      -webkit-text-size-adjust: 100%;
     }
 
-    .brand-title { font-size: 19px !important; }
-    #odo-display { font-size: 14px !important; }
-    .pill-btn { font-size: 14px !important; padding: 7px 12px !important; }
+    body {
+      font-size: 18px !important;
+      line-height: 1.45 !important;
+      padding-bottom: 48px !important;
+    }
 
-    .card { padding: 18px !important; }
-    .card-title { font-size: 16px !important; letter-spacing: 0.4px; }
-    .badge-phase { font-size: 13px !important; padding: 6px 12px !important; }
+    .topbar {
+      padding: 14px 16px !important;
+      gap: 10px !important;
+    }
 
-    .tele-label { font-size: 14px !important; }
-    .tele-val { font-size: 24px !important; }
+    .toyota-badge {
+      width: 44px !important;
+      height: 44px !important;
+    }
 
-    .earn-label { font-size: 13px !important; }
-    .earn-val { font-size: 26px !important; }
-    .earn-sub { font-size: 13px !important; }
+    .brand-title { font-size: 22px !important; }
+    #odo-display { font-size: 16px !important; margin-top: 2px; }
+    .pill-btn {
+      font-size: 15px !important;
+      padding: 10px 14px !important;
+      min-height: 44px !important;
+    }
 
-    .vault-name { font-size: 14px !important; }
-    .vault-amount { font-size: 24px !important; }
+    .app-container {
+      padding: 12px !important;
+    }
 
-    .loan-card { font-size: 15px !important; padding: 14px !important; }
-    .btn-action { font-size: 18px !important; padding: 16px !important; }
-    .btn-sub { font-size: 14px !important; }
+    .card {
+      padding: 18px !important;
+      margin-bottom: 18px !important;
+      border-radius: 18px !important;
+    }
 
-    label { font-size: 15px !important; }
-    input, select { font-size: 18px !important; padding: 13px 14px !important; }
+    .card-title {
+      font-size: 18px !important;
+      letter-spacing: 0.3px !important;
+    }
 
-    .filter-chip { font-size: 14px !important; padding: 7px 13px !important; }
-    .log-item { font-size: 16px !important; padding: 13px 0 !important; }
-    .log-item div { font-size: 14px !important; }
-    .pay-badge { font-size: 12px !important; padding: 3px 8px !important; }
+    .badge-phase {
+      font-size: 14px !important;
+      padding: 8px 14px !important;
+    }
 
-    .route-info strong { font-size: 17px !important; }
-    .route-info span { font-size: 14px !important; }
-    .mini-btn { font-size: 14px !important; padding: 7px 11px !important; }
+    /* Telemetría y Ganancias */
+    .tele-box {
+      padding: 14px 10px !important;
+    }
+    .tele-label { font-size: 15px !important; }
+    .tele-val { font-size: 28px !important; }
+    #stat-rev-km, #stat-cost-km, #stat-net-km {
+      font-size: 21px !important;
+    }
+
+    .earn-box {
+      padding: 16px 10px !important;
+    }
+    .earn-label { font-size: 15px !important; }
+    .earn-val { font-size: 30px !important; }
+    .earn-sub { font-size: 15px !important; margin-top: 6px !important; }
+
+    /* Bóvedas y Préstamos */
+    .vault-grid {
+      gap: 12px !important;
+    }
+    .vault-box {
+      padding: 16px 14px !important;
+    }
+    .vault-name { font-size: 16px !important; }
+    .vault-amount { font-size: 28px !important; }
+
+    .loan-card {
+      font-size: 17px !important;
+      padding: 16px !important;
+      margin-bottom: 12px !important;
+    }
+
+    .progress-wrap {
+      height: 18px !important;
+      margin: 10px 0 !important;
+    }
+
+    /* Botones principales extra grandes y cómodos */
+    .btn-action {
+      min-height: 68px !important;
+      padding: 18px 16px !important;
+      font-size: 20px !important;
+      border-radius: 16px !important;
+      margin-bottom: 14px !important;
+      touch-action: manipulation;
+    }
+    .btn-sub {
+      font-size: 16px !important;
+      margin-top: 4px !important;
+    }
+
+    /* Campos de texto, números y selectores */
+    label {
+      font-size: 17px !important;
+      margin-bottom: 7px !important;
+    }
+    input, select {
+      min-height: 58px !important;
+      font-size: 20px !important;
+      padding: 14px 16px !important;
+      border-radius: 12px !important;
+    }
+    input[type="checkbox"] {
+      width: 28px !important;
+      height: 28px !important;
+      min-height: 28px !important;
+      flex-shrink: 0;
+    }
+
+    /* Filtros y Bitácora */
+    .filter-bar {
+      gap: 8px !important;
+      margin-bottom: 14px !important;
+    }
+    .filter-chip {
+      min-height: 48px !important;
+      font-size: 16px !important;
+      padding: 10px 16px !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .log-item {
+      font-size: 18px !important;
+      padding: 16px 0 !important;
+    }
+    .log-item strong {
+      font-size: 18px !important;
+      line-height: 1.35;
+    }
+    .log-item div {
+      font-size: 16px !important;
+    }
+    .pay-badge {
+      font-size: 14px !important;
+      padding: 4px 10px !important;
+      margin-top: 4px;
+    }
+
+    /* Botones chicos (editar, borrar, CSV, Reset) */
+    .mini-btn {
+      min-height: 46px !important;
+      min-width: 46px !important;
+      font-size: 17px !important;
+      padding: 10px 14px !important;
+      border-radius: 10px !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .route-item {
+      padding: 14px !important;
+      margin-bottom: 10px !important;
+    }
+    .route-info strong { font-size: 19px !important; }
+    .route-info span { font-size: 16px !important; }
+
+    /* Modales y botones +KM / Efectivo / Transferencia */
+    .modal-box {
+      max-width: 96% !important;
+      padding: 20px !important;
+    }
+    .modal-title { font-size: 22px !important; }
+    .modal-desc { font-size: 16px !important; }
+    .modal-calc-hint { font-size: 16px !important; padding: 12px 14px !important; }
+    .km-chip {
+      min-height: 50px !important;
+      font-size: 16px !important;
+      padding: 10px 4px !important;
+    }
+    .gps-btn {
+      min-height: 52px !important;
+      font-size: 16px !important;
+      padding: 12px !important;
+    }
+    .pay-opt-btn {
+      min-height: 54px !important;
+      font-size: 17px !important;
+      padding: 12px !important;
+    }
+    .week-nav-btn {
+      min-height: 48px !important;
+      font-size: 16px !important;
+      padding: 10px 14px !important;
+    }
+    .week-day-row {
+      padding: 14px !important;
+    }
   </style>
 </head>
 <body>
@@ -870,10 +1033,10 @@
         </div>
 
         <div class="row-2" style="margin-top:8px;">
-          <button class="btn-action bg-purple" style="padding:11px; font-size:13px; margin-bottom:0;" onclick="pagarMensualidadActual()">
+          <button class="btn-action bg-purple" style="margin-bottom:0;" onclick="pagarMensualidadActual()">
             ✅ Pagar Mensualidad
           </button>
-          <button class="btn-action bg-teal" style="padding:11px; font-size:13px; margin-bottom:0;" onclick="abrirModalAbono()">
+          <button class="btn-action bg-teal" style="margin-bottom:0;" onclick="abrirModalAbono()">
             ➕ Registrar Abono
           </button>
         </div>
@@ -929,7 +1092,7 @@
         <div id="fuel-calc-preview" style="font-size:12px; color:#93c5fd; margin-bottom:10px;">
           Ingresa pesos y litros para calcular $/L y rendimiento real.
         </div>
-        <button class="btn-action bg-blue" style="padding:12px; font-size:14px;" onclick="registrarGasolina()">
+        <button class="btn-action bg-blue" onclick="registrarGasolina()">
           Guardar Ticket y Descontar de Caja Gasolina
         </button>
       </div>
@@ -949,7 +1112,7 @@
             <input type="number" id="maint-cost" placeholder="Ej. 150">
           </div>
         </div>
-        <button class="btn-action bg-amber" style="padding:11px; font-size:14px;" onclick="registrarMantenimiento()">
+        <button class="btn-action bg-amber" onclick="registrarMantenimiento()">
           Descontar de Caja Taller
         </button>
       </div>
@@ -1001,10 +1164,10 @@
           </div>
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn-action bg-emerald" style="padding:11px; font-size:14px; margin-bottom:0;" id="btn-save-route" onclick="guardarTarifa()">
+          <button class="btn-action bg-emerald" style="margin-bottom:0;" id="btn-save-route" onclick="guardarTarifa()">
             + Guardar Tarifa Fija
           </button>
-          <button class="btn-action bg-slate hidden" style="padding:11px; font-size:14px; margin-bottom:0; width:45%;" id="btn-cancel-route" onclick="cancelarEdicionTarifa()">
+          <button class="btn-action bg-slate hidden" style="margin-bottom:0; width:45%;" id="btn-cancel-route" onclick="cancelarEdicionTarifa()">
             Cancelar
           </button>
         </div>
@@ -1039,10 +1202,10 @@
           <label>URL Firebase Realtime Database (Auto-Sync WiFi)</label>
           <input type="url" id="cfg-firebase-url" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com" onchange="guardarConfig()">
         </div>
-        <button class="btn-action bg-blue" style="padding:11px; font-size:14px;" onclick="sincronizarFirebase(true)">
+        <button class="btn-action bg-blue" onclick="sincronizarFirebase(true)">
           ☁️ Subir Datos Ahora a Firebase
         </button>
-        <button class="btn-action bg-slate" style="padding:10px; font-size:13px;" onclick="restaurarDesdeFirebase()">
+        <button class="btn-action bg-slate" onclick="restaurarDesdeFirebase()">
           ⬇️ Descargar Respaldo desde Firebase
         </button>
         <div id="sync-log" style="font-size:11px; color:var(--text-muted); margin-top:6px;">
@@ -1089,8 +1252,8 @@
       </div>
 
       <div class="modal-btns">
-        <button class="btn-action bg-slate" style="padding:12px; font-size:14px; margin:0;" onclick="cerrarModalAbono()">Cancelar</button>
-        <button class="btn-action bg-emerald" style="padding:12px; font-size:14px; margin:0;" onclick="guardarAbonoCredito()">Guardar Abono</button>
+        <button class="btn-action bg-slate" style="margin:0;" onclick="cerrarModalAbono()">Cancelar</button>
+        <button class="btn-action bg-emerald" style="margin:0;" onclick="guardarAbonoCredito()">Guardar Abono</button>
       </div>
     </div>
   </div>
@@ -1193,8 +1356,8 @@
       </div>
 
       <div class="modal-btns">
-        <button class="btn-action bg-slate" style="padding:12px; font-size:14px; margin:0;" onclick="cerrarModal()">Cancelar</button>
-        <button class="btn-action bg-emerald" style="padding:12px; font-size:14px; margin:0;" onclick="confirmarModal()">Confirmar</button>
+        <button class="btn-action bg-slate" style="margin:0;" onclick="cerrarModal()">Cancelar</button>
+        <button class="btn-action bg-emerald" style="margin:0;" onclick="confirmarModal()">Confirmar</button>
       </div>
     </div>
   </div>
@@ -1246,8 +1409,8 @@
       </div>
 
       <div class="modal-btns">
-        <button class="btn-action bg-slate" style="padding:12px; font-size:14px; margin:0;" onclick="cerrarModalEdicionLog()">Cancelar</button>
-        <button class="btn-action bg-emerald" style="padding:12px; font-size:14px; margin:0;" onclick="guardarEdicionLog()">Guardar Cambios</button>
+        <button class="btn-action bg-slate" style="margin:0;" onclick="cerrarModalEdicionLog()">Cancelar</button>
+        <button class="btn-action bg-emerald" style="margin:0;" onclick="guardarEdicionLog()">Guardar Cambios</button>
       </div>
     </div>
   </div>
@@ -1273,7 +1436,7 @@
       <div id="weekly-days-list" style="max-height:54vh; overflow-y:auto; padding-right:2px;"></div>
 
       <div class="modal-btns" style="margin-top:12px;">
-        <button class="btn-action bg-slate" style="padding:12px; font-size:14px; margin:0; width:100%;" onclick="cerrarModalDesgloseSemanal()">Cerrar</button>
+        <button class="btn-action bg-slate" style="margin:0; width:100%;" onclick="cerrarModalDesgloseSemanal()">Cerrar</button>
       </div>
     </div>
   </div>
@@ -3095,8 +3258,8 @@
                 <strong>${h.type}${payBadge}</strong>
                 <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
                   <span style="color:var(--emerald); font-weight:700;">$${h.charged}</span>
-                  <button class="mini-btn bg-blue" style="padding:3px 7px; font-size:11px;" onclick="abrirModalEdicionLog(${originalIdx})" title="Editar registro">✏️</button>
-                  <button class="mini-btn bg-red" style="padding:3px 7px; font-size:11px;" onclick="eliminarRegistroBitacora(${originalIdx})" title="Eliminar registro">🗑️</button>
+                  <button class="mini-btn bg-blue" onclick="abrirModalEdicionLog(${originalIdx})" title="Editar registro">✏️</button>
+                  <button class="mini-btn bg-red" onclick="eliminarRegistroBitacora(${originalIdx})" title="Eliminar registro">🗑️</button>
                 </div>
               </div>
               <div style="font-size:11px; color:var(--text-muted); margin:3px 0;">
