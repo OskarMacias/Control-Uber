@@ -36,7 +36,7 @@
       width: 100% !important;
       max-width: 100% !important;
       margin: 0 !important;
-      padding: 0 0 32px 0 !important;
+      padding: 0 0 60px 0 !important;
       background-color: var(--bg-main);
       color: var(--text-main);
       overflow-x: hidden;
@@ -50,43 +50,43 @@
       background: rgba(11, 17, 32, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 18px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
     }
 
     .toyota-badge {
-      width: 34px;
-      height: 34px;
+      width: 58px;
+      height: 58px;
       background: #1f2937;
       border: 1px solid #4b5563;
-      border-radius: 10px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px;
+      padding: 6px;
     }
 
     .brand-title {
-      font-size: 15px;
+      font-size: 28px;
       font-weight: 800;
       color: #f9fafb;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
     }
 
     .status-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -94,26 +94,25 @@
       background: var(--bg-input);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 5px 9px;
+      padding: 12px 18px;
       border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 19px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
     }
 
     .pill-btn.online { border-color: var(--emerald); color: #6ee7b7; }
     .pill-btn.offline { border-color: var(--amber); color: #fcd34d; }
     .pill-btn.pending { border-color: var(--blue); color: #93c5fd; }
 
-    /* FORZADO AL 100% DEL ANCHO EN CUALQUIER RESOLUCIÓN / PWA */
     .app-container {
       width: 100% !important;
       max-width: 100% !important;
       margin: 0 !important;
-      padding: 10px !important;
+      padding: 16px !important;
       display: flex;
       flex-direction: column;
       gap: 0;
@@ -128,51 +127,51 @@
       width: 100%;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 14px;
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 22px;
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      gap: 8px;
+      margin-bottom: 16px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .card-title {
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 22px;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: var(--text-muted);
     }
 
     .odo-strip {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .tele-box {
       background: var(--bg-input);
-      border-radius: 12px;
-      padding: 10px 8px;
+      border-radius: 16px;
+      padding: 18px 12px;
       text-align: center;
       border: 1px solid rgba(255,255,255,0.06);
     }
 
-    .tele-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
-    .tele-val { font-size: 17px; font-weight: 800; color: var(--text-main); }
+    .tele-label { font-size: 18px; color: var(--text-muted); margin-bottom: 6px; }
+    .tele-val { font-size: 38px; font-weight: 800; color: var(--text-main); }
 
     .earn-box {
       background: rgba(16, 185, 129, 0.08);
       border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 12px;
-      padding: 11px 9px;
+      border-radius: 16px;
+      padding: 20px 12px;
       text-align: center;
     }
 
@@ -190,21 +189,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       background: #1f2937;
       border: 1px solid #374151;
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin-bottom: 12px;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
     }
 
     .week-nav-btn {
       background: #374151;
       color: #f9fafb;
       border: none;
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 13px;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 19px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -220,9 +219,9 @@
       align-items: center;
       background: #1f2937;
       border: 1px solid #374151;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 10px;
     }
 
     .week-day-row.is-today {
@@ -240,10 +239,10 @@
     }
 
     .earn-label {
-      font-size: 11px;
+      font-size: 18px;
       font-weight: 700;
       color: #a7f3d0;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
@@ -251,7 +250,7 @@
     .earn-box.blue-box .earn-label { color: #93c5fd; }
 
     .earn-val {
-      font-size: 20px;
+      font-size: 42px;
       font-weight: 800;
       color: #34d399;
     }
@@ -259,17 +258,18 @@
     .earn-box.blue-box .earn-val { color: #60a5fa; }
 
     .earn-sub {
-      font-size: 11px;
+      font-size: 18px;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 6px;
     }
 
     .btn-action {
       width: 100%;
       border: none;
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 15px;
+      border-radius: 18px;
+      padding: 22px 18px;
+      min-height: 90px;
+      font-size: 26px;
       font-weight: 800;
       color: #fff;
       cursor: pointer;
@@ -277,13 +277,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 16px;
       transition: transform 0.1s ease;
+      touch-action: manipulation;
     }
 
     .btn-action:active { transform: scale(0.98); }
-    .btn-sub { font-size: 12px; font-weight: 500; opacity: 0.92; }
+    .btn-sub { font-size: 19px; font-weight: 500; opacity: 0.94; text-align: center; }
 
     .bg-emerald { background: linear-gradient(135deg, #059669, #10b981); }
     .bg-teal { background: linear-gradient(135deg, #0d9488, #14b8a6); }
@@ -293,56 +294,65 @@
     .bg-red { background: linear-gradient(135deg, #dc2626, #ef4444); }
     .bg-slate { background: #374151; }
 
-    .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 20px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
 
     input, select {
       width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 11px 12px;
-      border-radius: 10px;
-      font-size: 15px;
+      padding: 18px 18px;
+      min-height: 70px;
+      border-radius: 14px;
+      font-size: 24px;
       outline: none;
     }
 
+    input[type="checkbox"] {
+      width: 34px !important;
+      height: 34px !important;
+      min-height: 34px !important;
+      flex-shrink: 0;
+    }
+
     input:focus, select:focus { border-color: var(--emerald); }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
 
     .vault-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
     .vault-box {
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 16px;
+      padding: 20px 16px;
     }
 
-    .vault-name { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
-    .vault-amount { font-size: 19px; font-weight: 800; }
+    .vault-name { font-size: 19px; color: var(--text-muted); margin-bottom: 6px; }
+    .vault-amount { font-size: 38px; font-weight: 800; }
 
     .loan-card {
       background: rgba(31, 41, 55, 0.85);
       border: 1px solid #4b5563;
-      border-radius: 12px;
-      padding: 11px;
-      margin-bottom: 8px;
-      font-size: 12px;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      font-size: 20px;
+      line-height: 1.45;
     }
 
     .progress-wrap {
       background: var(--bg-input);
       border-radius: 999px;
-      height: 14px;
+      height: 22px;
       overflow: hidden;
-      margin: 8px 0;
+      margin: 12px 0;
       border: 1px solid var(--border);
     }
 
@@ -356,33 +366,38 @@
     .route-item {
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin-bottom: 8px;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .route-info strong { display: block; font-size: 14px; }
-    .route-info span { font-size: 12px; color: var(--text-muted); }
-    .route-actions { display: flex; gap: 6px; }
+    .route-info strong { display: block; font-size: 22px; }
+    .route-info span { font-size: 19px; color: var(--text-muted); }
+    .route-actions { display: flex; gap: 8px; }
 
     .mini-btn {
       border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
+      border-radius: 12px;
+      padding: 12px 16px;
+      min-height: 54px;
+      min-width: 54px;
+      font-size: 20px;
       font-weight: 700;
       cursor: pointer;
       color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .filter-bar {
       display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
@@ -390,9 +405,10 @@
       background: var(--bg-input);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 5px 10px;
+      padding: 12px 18px;
+      min-height: 54px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 19px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -403,16 +419,17 @@
       color: #6ee7b7;
     }
 
-    .log-item { border-bottom: 1px solid var(--border); padding: 10px 0; font-size: 13px; }
+    .log-item { border-bottom: 1px solid var(--border); padding: 18px 0; font-size: 21px; }
     .log-item:last-child { border-bottom: none; }
+    .log-item strong { font-size: 21px; line-height: 1.35; }
 
     .pay-badge {
       display: inline-block;
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 16px;
       font-weight: 700;
-      margin-left: 4px;
+      margin-left: 6px;
     }
     .pay-cash { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
     .pay-bank { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
@@ -421,9 +438,9 @@
       background: rgba(16, 185, 129, 0.15);
       color: #6ee7b7;
       border: 1px solid var(--emerald);
-      padding: 4px 10px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 18px;
       font-weight: 700;
     }
 
@@ -443,44 +460,45 @@
 
     .modal-box {
       width: 100%;
-      max-width: 420px;
+      max-width: 96%;
       background: #111827;
       border: 1px solid #4b5563;
-      border-radius: 18px;
-      padding: 18px;
+      border-radius: 22px;
+      padding: 24px;
       box-shadow: 0 20px 40px rgba(0,0,0,0.6);
       max-height: 92vh;
       overflow-y: auto;
     }
 
     .modal-title {
-      font-size: 17px;
+      font-size: 26px;
       font-weight: 800;
       color: #fff;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .modal-desc {
-      font-size: 13px;
+      font-size: 20px;
       color: var(--text-muted);
-      margin-bottom: 12px;
-      line-height: 1.4;
+      margin-bottom: 16px;
+      line-height: 1.45;
     }
 
     .quick-km-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-top: 8px;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .km-chip {
       background: #1f2937;
       border: 1px solid #4b5563;
       color: #e5e7eb;
-      padding: 7px 4px;
-      border-radius: 8px;
-      font-size: 12px;
+      padding: 14px 4px;
+      min-height: 58px;
+      border-radius: 10px;
+      font-size: 19px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -493,13 +511,14 @@
 
     .gps-btn {
       width: 100%;
-      margin-top: 8px;
+      margin-top: 10px;
       background: rgba(59, 130, 246, 0.16);
       border: 1px solid var(--blue);
       color: #93c5fd;
-      padding: 8px;
-      border-radius: 9px;
-      font-size: 12px;
+      padding: 14px;
+      min-height: 60px;
+      border-radius: 12px;
+      font-size: 20px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -507,16 +526,17 @@
     .pay-toggle-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
     }
 
     .pay-opt-btn {
-      padding: 10px;
-      border-radius: 10px;
+      padding: 16px;
+      min-height: 64px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg-input);
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: 20px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -536,220 +556,33 @@
     .modal-calc-hint {
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 12px;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 19px;
       color: #6ee7b7;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .modal-btns {
       display: grid;
       grid-template-columns: 1fr 1.4fr;
-      gap: 10px;
+      gap: 12px;
     }
 
-    /* === ESCALA EXTRA GRANDE TÁCTIL PARA S24 ULTRA === */
-    html {
-      font-size: 18px !important;
+    /* AJUSTES EXTRA PARA FORZAR LEGIBILIDAD EN S24 ULTRA */
+    html, body {
+      font-size: 20px !important;
+      line-height: 1.45 !important;
       -webkit-text-size-adjust: 100%;
     }
-
-    body {
+    #odo-display { font-size: 20px !important; margin-top: 4px; }
+    #stat-rev-km, #stat-cost-km, #stat-net-km { font-size: 28px !important; }
+    #history-list div { font-size: 19px !important; }
+    #fuel-calc-preview, #sync-log, #week-range-badge, #perf-sample-label, #current-kml-badge {
       font-size: 18px !important;
-      line-height: 1.45 !important;
-      padding-bottom: 48px !important;
     }
-
-    .topbar {
-      padding: 14px 16px !important;
-      gap: 10px !important;
-    }
-
-    .toyota-badge {
-      width: 44px !important;
-      height: 44px !important;
-    }
-
-    .brand-title { font-size: 22px !important; }
-    #odo-display { font-size: 16px !important; margin-top: 2px; }
-    .pill-btn {
-      font-size: 15px !important;
-      padding: 10px 14px !important;
-      min-height: 44px !important;
-    }
-
-    .app-container {
-      padding: 12px !important;
-    }
-
-    .card {
-      padding: 18px !important;
-      margin-bottom: 18px !important;
-      border-radius: 18px !important;
-    }
-
-    .card-title {
-      font-size: 18px !important;
-      letter-spacing: 0.3px !important;
-    }
-
-    .badge-phase {
-      font-size: 14px !important;
-      padding: 8px 14px !important;
-    }
-
-    /* Telemetría y Ganancias */
-    .tele-box {
-      padding: 14px 10px !important;
-    }
-    .tele-label { font-size: 15px !important; }
-    .tele-val { font-size: 28px !important; }
-    #stat-rev-km, #stat-cost-km, #stat-net-km {
-      font-size: 21px !important;
-    }
-
-    .earn-box {
-      padding: 16px 10px !important;
-    }
-    .earn-label { font-size: 15px !important; }
-    .earn-val { font-size: 30px !important; }
-    .earn-sub { font-size: 15px !important; margin-top: 6px !important; }
-
-    /* Bóvedas y Préstamos */
-    .vault-grid {
-      gap: 12px !important;
-    }
-    .vault-box {
-      padding: 16px 14px !important;
-    }
-    .vault-name { font-size: 16px !important; }
-    .vault-amount { font-size: 28px !important; }
-
-    .loan-card {
-      font-size: 17px !important;
-      padding: 16px !important;
-      margin-bottom: 12px !important;
-    }
-
-    .progress-wrap {
-      height: 18px !important;
-      margin: 10px 0 !important;
-    }
-
-    /* Botones principales extra grandes y cómodos */
-    .btn-action {
-      min-height: 68px !important;
-      padding: 18px 16px !important;
-      font-size: 20px !important;
-      border-radius: 16px !important;
-      margin-bottom: 14px !important;
-      touch-action: manipulation;
-    }
-    .btn-sub {
-      font-size: 16px !important;
-      margin-top: 4px !important;
-    }
-
-    /* Campos de texto, números y selectores */
-    label {
-      font-size: 17px !important;
-      margin-bottom: 7px !important;
-    }
-    input, select {
-      min-height: 58px !important;
-      font-size: 20px !important;
-      padding: 14px 16px !important;
-      border-radius: 12px !important;
-    }
-    input[type="checkbox"] {
-      width: 28px !important;
-      height: 28px !important;
-      min-height: 28px !important;
-      flex-shrink: 0;
-    }
-
-    /* Filtros y Bitácora */
-    .filter-bar {
-      gap: 8px !important;
-      margin-bottom: 14px !important;
-    }
-    .filter-chip {
-      min-height: 48px !important;
-      font-size: 16px !important;
-      padding: 10px 16px !important;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .log-item {
-      font-size: 18px !important;
-      padding: 16px 0 !important;
-    }
-    .log-item strong {
-      font-size: 18px !important;
-      line-height: 1.35;
-    }
-    .log-item div {
-      font-size: 16px !important;
-    }
-    .pay-badge {
-      font-size: 14px !important;
-      padding: 4px 10px !important;
-      margin-top: 4px;
-    }
-
-    /* Botones chicos (editar, borrar, CSV, Reset) */
-    .mini-btn {
-      min-height: 46px !important;
-      min-width: 46px !important;
-      font-size: 17px !important;
-      padding: 10px 14px !important;
-      border-radius: 10px !important;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .route-item {
-      padding: 14px !important;
-      margin-bottom: 10px !important;
-    }
-    .route-info strong { font-size: 19px !important; }
-    .route-info span { font-size: 16px !important; }
-
-    /* Modales y botones +KM / Efectivo / Transferencia */
-    .modal-box {
-      max-width: 96% !important;
-      padding: 20px !important;
-    }
-    .modal-title { font-size: 22px !important; }
-    .modal-desc { font-size: 16px !important; }
-    .modal-calc-hint { font-size: 16px !important; padding: 12px 14px !important; }
-    .km-chip {
-      min-height: 50px !important;
-      font-size: 16px !important;
-      padding: 10px 4px !important;
-    }
-    .gps-btn {
-      min-height: 52px !important;
-      font-size: 16px !important;
-      padding: 12px !important;
-    }
-    .pay-opt-btn {
-      min-height: 54px !important;
-      font-size: 17px !important;
-      padding: 12px !important;
-    }
-    .week-nav-btn {
-      min-height: 48px !important;
-      font-size: 16px !important;
-      padding: 10px 14px !important;
-    }
-    .week-day-row {
-      padding: 14px !important;
-    }
+    #credit-goal-text { font-size: 21px !important; }
+    #credit-pct, #credit-rem { font-size: 18px !important; }
   </style>
 </head>
 <body>
@@ -758,7 +591,7 @@
   <header class="topbar">
     <div class="brand-wrap">
       <div class="toyota-badge" title="Toyota Corolla HEV">
-        <svg viewBox="0 0 100 68" width="26" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 100 68" width="38" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
           <ellipse cx="50" cy="34" rx="45" ry="29" stroke="#E5E7EB" stroke-width="5.5"/>
           <ellipse cx="50" cy="34" rx="14" ry="28" stroke="#E5E7EB" stroke-width="5"/>
           <ellipse cx="50" cy="21" rx="31" ry="13" stroke="#E5E7EB" stroke-width="5"/>
@@ -766,7 +599,7 @@
       </div>
       <div>
         <div class="brand-title">COROLLA HEV • 2022</div>
-        <div style="font-size:11px; color:var(--text-muted);" id="odo-display" onclick="calibrarOdometro()">
+        <div style="color:var(--text-muted);" id="odo-display" onclick="calibrarOdometro()">
           ODO Tablero: <strong id="odo-val" style="color:#fff;">55,785.0</strong> km ✎
         </div>
       </div>
@@ -798,16 +631,16 @@
         </div>
 
         <!-- RESUMEN DE TRAMOS SELLADOS -->
-        <div id="cycle-summary" class="hidden" style="background:var(--bg-input); padding:11px; border-radius:12px; font-size:12px; margin-bottom:12px; border:1px solid var(--border);">
-          <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+        <div id="cycle-summary" class="hidden" style="background:var(--bg-input); padding:16px; border-radius:14px; font-size:19px; margin-bottom:16px; border:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
             <span style="color:var(--text-muted);">ODO Salida Base:</span>
             <strong id="sum-odo-start" style="color:#fff;">55,785.0 km</strong>
           </div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
             <span style="color:var(--text-muted);">Acercamiento (A → B):</span>
             <strong id="sum-ab">Pendiente...</strong>
           </div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
             <span style="color:var(--text-muted);">Con Cliente (B → C):</span>
             <strong id="sum-bc" style="color:var(--emerald);">Pendiente...</strong>
           </div>
@@ -865,7 +698,7 @@
 
         <!-- FASE 3: OPCIONES AL DEJAR AL CLIENTE -->
         <div id="controls-post-drop" class="hidden">
-          <div style="background:rgba(16,185,129,0.1); border:1px solid var(--emerald); border-radius:10px; padding:10px; font-size:12px; margin-bottom:10px;" id="post-drop-info">
+          <div style="background:rgba(16,185,129,0.1); border:1px solid var(--emerald); border-radius:14px; padding:14px; font-size:19px; margin-bottom:14px;" id="post-drop-info">
             Cobro registrado: $0.00
           </div>
           <button class="btn-action bg-amber" onclick="iniciarEsperaRedondo()">
@@ -888,10 +721,10 @@
 
         <!-- FASE 4: ESPERANDO CLIENTE -->
         <div id="controls-waiting" class="hidden">
-          <div style="text-align:center; padding:10px; background:var(--bg-input); border-radius:10px; margin-bottom:10px;">
-            <div style="font-size:12px; color:var(--amber);">Tiempo de espera acumulado (<span id="wait-clock-live">00:00</span>):</div>
-            <div style="font-size:22px; font-weight:800;" id="wait-fee-live">$0.00 MXN</div>
-            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Al cerrar el viaje podrás elegir si cobrarlo o perdonarlo</div>
+          <div style="text-align:center; padding:16px; background:var(--bg-input); border-radius:14px; margin-bottom:14px;">
+            <div style="font-size:19px; color:var(--amber);">Tiempo de espera acumulado (<span id="wait-clock-live">00:00</span>):</div>
+            <div style="font-size:36px; font-weight:800;" id="wait-fee-live">$0.00 MXN</div>
+            <div style="font-size:18px; color:var(--text-muted); margin-top:4px;">Al cerrar el viaje podrás elegir si cobrarlo o perdonarlo</div>
           </div>
           <button class="btn-action bg-emerald" onclick="iniciarRegresoCliente()">
             <span>🔄 Iniciar Regreso con Cliente</span>
@@ -936,10 +769,10 @@
       <div class="card">
         <div class="card-header">
           <span class="card-title">👨‍✈️ Ganancia Libre y Cartera Hoy</span>
-          <span style="font-size:11px; color:var(--emerald); font-weight:700;" id="week-range-badge">Lun → Dom</span>
+          <span style="color:var(--emerald); font-weight:700;" id="week-range-badge">Lun → Dom</span>
         </div>
 
-        <div class="row-2" style="margin-bottom:10px;">
+        <div class="row-2" style="margin-bottom:14px;">
           <div class="earn-box">
             <div class="earn-label">Tu Ganancia Hoy</div>
             <div class="earn-val" id="earn-today">$0.00</div>
@@ -969,21 +802,21 @@
       <!-- TARJETA: RENTABILIDAD POR KM Y RENDIMIENTO -->
       <div class="card">
         <div class="card-header">
-          <span class="card-title">📊 Rentabilidad Operativa (Servicios Pagados)</span>
-          <span style="font-size:11px; color:var(--text-muted);" id="perf-sample-label">Histórico</span>
+          <span class="card-title">📊 Rentabilidad Operativa</span>
+          <span style="color:var(--text-muted);" id="perf-sample-label">Histórico</span>
         </div>
         <div class="row-3">
           <div class="tele-box">
             <div class="tele-label">Ingreso / km</div>
-            <div class="tele-val" id="stat-rev-km" style="color:#34d399; font-size:15px;">$0.00</div>
+            <div class="tele-val" id="stat-rev-km" style="color:#34d399;">$0.00</div>
           </div>
           <div class="tele-box">
             <div class="tele-label">Costo Auto / km</div>
-            <div class="tele-val" id="stat-cost-km" style="color:#fbbf24; font-size:15px;">$2.01</div>
+            <div class="tele-val" id="stat-cost-km" style="color:#fbbf24;">$2.01</div>
           </div>
           <div class="tele-box">
             <div class="tele-label">Utilidad / km</div>
-            <div class="tele-val" id="stat-net-km" style="color:#60a5fa; font-size:15px;">$0.00</div>
+            <div class="tele-val" id="stat-net-km" style="color:#60a5fa;">$0.00</div>
           </div>
         </div>
       </div>
@@ -999,13 +832,13 @@
         <div class="progress-wrap">
           <div class="progress-bar" id="credit-progress-bar"></div>
         </div>
-        <div style="font-size:11px; color:var(--text-muted); display:flex; justify-content:space-between; margin-bottom:12px;">
+        <div style="color:var(--text-muted); display:flex; justify-content:space-between; margin-bottom:16px;">
           <span id="credit-pct">0% completado</span>
           <span id="credit-rem">Faltan $7,783.09</span>
         </div>
 
         <div class="loan-card">
-          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
             <strong style="color:#60a5fa;">Préstamo 1 (Inicia 1 Dic • 6 meses)</strong>
             <span id="loan1-count" style="font-weight:700;">Pagos: 1 / 6</span>
           </div>
@@ -1013,13 +846,13 @@
             <span>Letra: <strong>$7,783.09</strong>/mes</span>
             <span>Saldo: <strong id="loan1-bal" style="color:#fff;">$38,915.45</strong></span>
           </div>
-          <div id="loan1-extra-wrap" style="font-size:11px; color:#93c5fd; margin-top:4px; display:none;">
+          <div id="loan1-extra-wrap" style="font-size:18px; color:#93c5fd; margin-top:6px; display:none;">
             Abonos extra registrados: <strong id="loan1-extra">$0.00</strong>
           </div>
         </div>
 
         <div class="loan-card">
-          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
             <strong style="color:#a78bfa;">Préstamo 2 (Inicia 1 Ene • 60 meses)</strong>
             <span id="loan2-count" style="font-weight:700;">Pagos: 0 / 60</span>
           </div>
@@ -1027,21 +860,21 @@
             <span>Letra: <strong>$5,297.95</strong>/mes</span>
             <span>Saldo: <strong id="loan2-bal" style="color:#fff;">$317,877.00</strong></span>
           </div>
-          <div id="loan2-extra-wrap" style="font-size:11px; color:#c4b5fd; margin-top:4px; display:none;">
+          <div id="loan2-extra-wrap" style="font-size:18px; color:#c4b5fd; margin-top:6px; display:none;">
             Abonos extra registrados: <strong id="loan2-extra">$0.00</strong>
           </div>
         </div>
 
-        <div class="row-2" style="margin-top:8px;">
-          <button class="btn-action bg-purple" style="margin-bottom:0;" onclick="pagarMensualidadActual()">
+        <div style="margin-top:14px;">
+          <button class="btn-action bg-purple" onclick="pagarMensualidadActual()">
             ✅ Pagar Mensualidad
           </button>
-          <button class="btn-action bg-teal" style="margin-bottom:0;" onclick="abrirModalAbono()">
+          <button class="btn-action bg-teal" onclick="abrirModalAbono()">
             ➕ Registrar Abono
           </button>
         </div>
 
-        <div class="vault-grid" style="margin-top:12px; margin-bottom:0;">
+        <div class="vault-grid" style="margin-top:14px; margin-bottom:0;">
           <div class="vault-box">
             <div class="vault-name">⛽ Caja Gasolina</div>
             <div class="vault-amount" style="color:#60a5fa;" id="v-gas">-$238.60</div>
@@ -1065,7 +898,7 @@
       <div class="card">
         <div class="card-header">
           <span class="card-title">⛽ Registrar Carga de Gasolina</span>
-          <span style="font-size:11px; color:var(--emerald);" id="current-kml-badge">21.65 km/L</span>
+          <span style="color:var(--emerald);" id="current-kml-badge">21.65 km/L</span>
         </div>
         <div class="row-2">
           <div class="form-group">
@@ -1082,14 +915,14 @@
             <label>Odómetro Actual (ODO)</label>
             <input type="number" id="fuel-odo" step="0.1">
           </div>
-          <div class="form-group" style="display:flex; align-items:center; padding-top:18px;">
-            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:#fff;">
-              <input type="checkbox" id="fuel-full" checked style="width:18px; height:18px;">
+          <div class="form-group" style="display:flex; align-items:center; padding-top:26px;">
+            <label style="display:flex; align-items:center; gap:12px; cursor:pointer; color:#fff;">
+              <input type="checkbox" id="fuel-full" checked>
               ¿Tanque Lleno?
             </label>
           </div>
         </div>
-        <div id="fuel-calc-preview" style="font-size:12px; color:#93c5fd; margin-bottom:10px;">
+        <div id="fuel-calc-preview" style="color:#93c5fd; margin-bottom:14px;">
           Ingresa pesos y litros para calcular $/L y rendimiento real.
         </div>
         <button class="btn-action bg-blue" onclick="registrarGasolina()">
@@ -1121,7 +954,7 @@
       <div class="card">
         <div class="card-header">
           <span class="card-title">Bitácora (<span id="history-count-label">83</span> mov.)</span>
-          <div style="display:flex; gap:6px;">
+          <div style="display:flex; gap:8px;">
             <button class="mini-btn bg-blue" onclick="exportarCSV()">📥 CSV</button>
             <button class="mini-btn bg-red" onclick="reiniciarTodo()">🗑️ Reset</button>
           </div>
@@ -1136,8 +969,8 @@
           <button class="filter-chip" onclick="cambiarFiltroBitacora('LOANS', this)">Abonos</button>
         </div>
 
-        <div id="history-list" style="max-height:380px; overflow-y:auto;">
-          <div style="color:var(--text-muted); font-size:12px;">Cargando movimientos...</div>
+        <div id="history-list" style="max-height:460px; overflow-y:auto;">
+          <div style="color:var(--text-muted);">Cargando movimientos...</div>
         </div>
       </div>
     </section>
@@ -1163,7 +996,7 @@
             <input type="number" id="route-price" placeholder="300">
           </div>
         </div>
-        <div style="display:flex; gap:8px;">
+        <div style="display:flex; gap:10px;">
           <button class="btn-action bg-emerald" style="margin-bottom:0;" id="btn-save-route" onclick="guardarTarifa()">
             + Guardar Tarifa Fija
           </button>
@@ -1171,7 +1004,7 @@
             Cancelar
           </button>
         </div>
-        <div id="routes-list" style="margin-top:12px;"></div>
+        <div id="routes-list" style="margin-top:16px;"></div>
       </div>
 
       <div class="card">
@@ -1208,7 +1041,7 @@
         <button class="btn-action bg-slate" onclick="restaurarDesdeFirebase()">
           ⬇️ Descargar Respaldo desde Firebase
         </button>
-        <div id="sync-log" style="font-size:11px; color:var(--text-muted); margin-top:6px;">
+        <div id="sync-log" style="color:var(--text-muted); margin-top:8px;">
           Modo Offline-First activo: todo se guarda primero en tu teléfono y sube automático al detectar Wi-Fi.
         </div>
       </div>
@@ -1279,9 +1112,8 @@
         </button>
       </div>
 
-      <!-- DETECCIÓN AUTOMÁTICA DE HUECO DE ODÓMETRO -->
-      <div id="modal-gap-section" class="hidden" style="background:rgba(245,158,11,0.12); border:1px solid var(--amber); border-radius:10px; padding:10px; margin-bottom:12px;">
-        <div style="font-size:12px; font-weight:700; color:#fcd34d; margin-bottom:6px;" id="modal-gap-title">
+      <div id="modal-gap-section" class="hidden" style="background:rgba(245,158,11,0.12); border:1px solid var(--amber); border-radius:12px; padding:14px; margin-bottom:14px;">
+        <div style="font-size:19px; font-weight:700; color:#fcd34d; margin-bottom:8px;" id="modal-gap-title">
           ⚠️ Detectamos 0.0 km sin registrar antes de arrancar:
         </div>
         <select id="modal-gap-type">
@@ -1291,18 +1123,18 @@
         </select>
       </div>
 
-      <div id="modal-round-section" class="hidden" style="background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.35); border-radius:12px; padding:11px; margin-bottom:12px;">
-        <div style="font-size:12px; font-weight:700; color:#93c5fd; margin-bottom:8px;">🔄 Ajuste de Viaje Redondo</div>
-        <div class="form-group" style="margin-bottom:8px;">
+      <div id="modal-round-section" class="hidden" style="background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.35); border-radius:14px; padding:14px; margin-bottom:14px;">
+        <div style="font-size:20px; font-weight:700; color:#93c5fd; margin-bottom:10px;">🔄 Ajuste de Viaje Redondo</div>
+        <div class="form-group" style="margin-bottom:10px;">
           <label>Tarifa de Regreso</label>
           <div class="pay-toggle-row">
             <button type="button" class="pay-opt-btn selected-bank" id="btn-ret-50" onclick="seleccionarTipoRegreso('50')">50% Regreso</button>
             <button type="button" class="pay-opt-btn" id="btn-ret-100" onclick="seleccionarTipoRegreso('100')">100% Completo</button>
           </div>
         </div>
-        <div class="form-group" style="margin-bottom:8px;">
-          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:#f9fafb; margin-bottom:0;">
-            <input type="checkbox" id="modal-charge-wait" checked style="width:18px; height:18px;" onchange="recalcularTotalRedondoModal()">
+        <div class="form-group" style="margin-bottom:10px;">
+          <label style="display:flex; align-items:center; gap:12px; cursor:pointer; color:#f9fafb; margin-bottom:0;">
+            <input type="checkbox" id="modal-charge-wait" checked onchange="recalcularTotalRedondoModal()">
             <span id="modal-wait-label">Cobrar tiempo de espera (+$0.00)</span>
           </label>
         </div>
@@ -1316,7 +1148,7 @@
             <input type="number" id="modal-round-tip-input" placeholder="0" step="5" inputmode="decimal" oninput="actualizarVistaPreviaModal()">
           </div>
         </div>
-        <div class="form-group" style="margin-top:8px; margin-bottom:0;">
+        <div class="form-group" style="margin-top:10px; margin-bottom:0;">
           <label>Método de Pago</label>
           <div class="pay-toggle-row">
             <button type="button" class="pay-opt-btn selected-cash" id="btn-rpay-cash" onclick="seleccionarMetodoPago('cash')">💵 Efectivo</button>
@@ -1418,24 +1250,24 @@
   <!-- MODAL DESGLOSE DIARIO POR SEMANA -->
   <div id="weekly-breakdown-modal" class="modal-backdrop hidden" onclick="if(event.target===this) cerrarModalDesgloseSemanal()">
     <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
         <div class="modal-title" style="margin:0;">📅 Ganancias por Día</div>
-        <button class="week-nav-btn" style="padding:4px 10px;" onclick="cerrarModalDesgloseSemanal()">✕</button>
+        <button class="week-nav-btn" onclick="cerrarModalDesgloseSemanal()">✕</button>
       </div>
-      <div class="modal-desc" style="margin-bottom:10px;">Desglose diario de ganancia libre, efectivo y transferencias.</div>
+      <div class="modal-desc" style="margin-bottom:12px;">Desglose diario de ganancia libre, efectivo y transferencias.</div>
 
       <div class="week-nav-bar">
         <button class="week-nav-btn" onclick="cambiarSemanaModal(-1)">◀ Ant.</button>
         <div style="text-align:center;">
-          <div id="modal-week-label" style="font-size:13px; font-weight:800; color:#34d399;">Lun – Dom</div>
-          <div id="modal-week-total-sub" style="font-size:11px; color:#9ca3af;">Total semana: $0.00</div>
+          <div id="modal-week-label" style="font-size:20px; font-weight:800; color:#34d399;">Lun – Dom</div>
+          <div id="modal-week-total-sub" style="font-size:18px; color:#9ca3af;">Total semana: $0.00</div>
         </div>
         <button class="week-nav-btn" id="btn-next-week" onclick="cambiarSemanaModal(1)">Sig. ▶</button>
       </div>
 
       <div id="weekly-days-list" style="max-height:54vh; overflow-y:auto; padding-right:2px;"></div>
 
-      <div class="modal-btns" style="margin-top:12px;">
+      <div class="modal-btns" style="margin-top:14px;">
         <button class="btn-action bg-slate" style="margin:0; width:100%;" onclick="cerrarModalDesgloseSemanal()">Cerrar</button>
       </div>
     </div>
@@ -1833,7 +1665,7 @@
       listEl.innerHTML = diasData.map(d => {
         const sinMov = d.servicios === 0 && Math.abs(d.ganancia) < 0.01;
         const rowClass = `week-day-row${d.esHoy ? ' is-today' : ''}${sinMov ? ' is-empty' : ''}`;
-        const badgeHoy = d.esHoy ? `<span style="background:#10b981; color:#052e16; font-size:10px; font-weight:800; padding:1px 6px; border-radius:6px; margin-left:6px;">HOY</span>` : '';
+        const badgeHoy = d.esHoy ? `<span style="background:#10b981; color:#052e16; font-size:15px; font-weight:800; padding:2px 8px; border-radius:6px; margin-left:6px;">HOY</span>` : '';
         const colorGan = d.ganancia < 0 ? '#f87171' : (sinMov ? '#9ca3af' : '#34d399');
 
         let detalleCartera = 'Sin servicios registrados';
@@ -1849,14 +1681,14 @@
         return `
           <div class="${rowClass}">
             <div>
-              <div style="font-size:13px; font-weight:800; color:#f9fafb;">
-                ${d.nombre} <span style="color:#9ca3af; font-weight:600; font-size:12px;">(${fmt(d.fecha)})</span>${badgeHoy}
+              <div style="font-size:21px; font-weight:800; color:#f9fafb;">
+                ${d.nombre} <span style="color:#9ca3af; font-weight:600; font-size:18px;">(${fmt(d.fecha)})</span>${badgeHoy}
               </div>
-              <div style="font-size:11px; color:#9ca3af; margin-top:3px;">${detalleCartera}</div>
+              <div style="font-size:18px; color:#9ca3af; margin-top:4px;">${detalleCartera}</div>
             </div>
             <div style="text-align:right;">
-              <div style="font-size:15px; font-weight:800; color:${colorGan};">${fmtMoney(d.ganancia)}</div>
-              <div style="font-size:10px; color:#9ca3af;">Ganancia libre</div>
+              <div style="font-size:24px; font-weight:800; color:${colorGan};">${fmtMoney(d.ganancia)}</div>
+              <div style="font-size:16px; color:#9ca3af;">Ganancia libre</div>
             </div>
           </div>
         `;
@@ -1886,7 +1718,6 @@
       }
     }, 1000);
 
-    // MODAL ABONO LIBRE
     function abrirModalAbono() {
       document.getElementById('abono-amount').value = '';
       document.getElementById('abono-note').value = '';
@@ -3246,7 +3077,7 @@
 
       const hList = document.getElementById('history-list');
       if (filtrados.length === 0) {
-        hList.innerHTML = '<div style="color:var(--text-muted); font-size:12px;">Sin movimientos en este filtro.</div>';
+        hList.innerHTML = '<div style="color:var(--text-muted);">Sin movimientos en este filtro.</div>';
       } else {
         hList.innerHTML = filtrados.map(({ h, originalIdx }) => {
           const payBadge = parseFloat(h.charged) > 0
@@ -3254,18 +3085,18 @@
             : '';
           return `
             <div class="log-item">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
                 <strong>${h.type}${payBadge}</strong>
-                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                  <span style="color:var(--emerald); font-weight:700;">$${h.charged}</span>
+                <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                  <span style="color:var(--emerald); font-weight:800; font-size:21px;">$${h.charged}</span>
                   <button class="mini-btn bg-blue" onclick="abrirModalEdicionLog(${originalIdx})" title="Editar registro">✏️</button>
                   <button class="mini-btn bg-red" onclick="eliminarRegistroBitacora(${originalIdx})" title="Eliminar registro">🗑️</button>
                 </div>
               </div>
-              <div style="font-size:11px; color:var(--text-muted); margin:3px 0;">
+              <div style="color:var(--text-muted); margin:6px 0;">
                 ${h.date} • ${h.km} km (ODO: ${h.odoRange})
               </div>
-              <div style="font-size:11px;">
+              <div>
                 ⛽ $${h.gas} | 🔧 $${h.maint} | 👨‍✈️ $${h.comm} | 🏦 $${h.credit}
               </div>
             </div>
