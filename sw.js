@@ -1,4 +1,4 @@
-const CACHE_NAME = 'corolla-hev-v16';
+const CACHE_NAME = 'corolla-hev-v17';
 const ASSETS = [
   './',
   './index.html',
